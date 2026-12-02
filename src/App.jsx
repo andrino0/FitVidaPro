@@ -102,7 +102,6 @@ function App() {
             <h3>{feature.title}</h3><p>{feature.text}</p>
           </article>)}
         </div>
-        <p className="feature-footnote">Algumas funções avançadas dependem de desenvolvimento e validação. A disponibilidade será informada conforme o aplicativo evoluir.</p>
       </section>
 
       <section className="free-section">

@@ -205,7 +205,7 @@ export default function App() {
     const latestVersion = latestRelease.tag_name.replace(/^v/, "");
     if (!isNewerVersion(latestVersion, appPackage.version)) return;
     const noticeId = `update-${latestVersion}`;
-    const downloadUrl = "https://andrino0.github.io/FitVidaPro/#download";
+    const downloadUrl = `https://github.com/andrino0/FitVidaPro/releases/download/v${latestVersion}/FitVidaPro.apk`;
     const lastNotified = localStorage.getItem(`fitvidapro-last-update-notified-${session.user.id}`);
     const existingNotice = notifications.find(item => item.id === noticeId);
     if (existingNotice) {
@@ -220,7 +220,7 @@ export default function App() {
     const next = [{
       id: noticeId,
       title: "Atualização disponível",
-      body: `FitVidaPro ${latestVersion} já está disponível. Toque em "Baixar e instalar" para atualizar.`,
+      body: `FitVidaPro ${latestVersion} já está disponível. Toque em "Ver atualização" para baixar o APK.`,
       category: "update",
       url: downloadUrl,
       downloadUrl,
@@ -297,7 +297,7 @@ export default function App() {
           <div className="notification-heading"><div><span className="eyebrow">FITVIDAPRO</span><h2>Notificações</h2></div><button onClick={() => setNotificationsOpen(false)} aria-label="Fechar">×</button></div>
           <div className="notification-tools"><button onClick={markAllRead}>Marcar todas como lidas</button><button onClick={clearNotifications}>Limpar histórico</button></div>
           
-          {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleString("pt-BR")}</small>{item.category === "update" && <p><a href={item.downloadUrl || item.url || "https://andrino0.github.io/FitVidaPro/#download"} target="_blank" rel="noreferrer" download>Ver atualização</a></p>}</div></article>)}</div>}
+          {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleString("pt-BR")}</small>{item.category === "update" && <p><a href={item.downloadUrl || item.url || "https://github.com/andrino0/FitVidaPro/releases/latest/download/FitVidaPro.apk"} target="_blank" rel="noreferrer" download>Ver atualização</a></p>}</div></article>)}</div>}
           <div className="notification-preferences"><h3>Preferências de avisos</h3><label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>
           <p className="app-version">Versão instalada: {appPackage.version}</p>
         </section>

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 const PIX_KEY = "53991086944";
+const APP_DOWNLOAD_URL = "https://github.com/andrino0/FitVidaPro/releases/latest/download/FitVidaPro.apk";
 
 const features = [
   { icon: "▦", title: "Leitor de código de barras", tag: "Mais praticidade", text: "Registre alimentos industrializados com rapidez e consulte suas informações nutricionais." },
@@ -83,7 +84,7 @@ function App() {
           <div className="eyebrow"><span className="pulse-dot"/> SAÚDE • NUTRIÇÃO • EVOLUÇÃO</div>
           <h1>Mais recursos para cuidar de você. <em>Sem mensalidade.</em></h1>
           <p className="hero-lead">Ferramentas que muitas vezes aparecem em planos Premium, reunidas em uma proposta acessível: ajudar você a cuidar da saúde sem barreiras.</p>
-          <div className="hero-actions"><a className="button-primary" href="#recursos">Conheça os recursos <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a></div>
+          <div className="hero-actions"><a className="button-primary" href="#recursos">Conheça os recursos <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a><a className="button-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">↓ Download Android</a></div>
           <div className="hero-points"><span>✓ Alimentação</span><span>✓ Atividade física</span><span>✓ Acompanhamento</span></div>
         </div>
       </section>
@@ -107,6 +108,14 @@ function App() {
         <div className="free-symbol"><BrandSymbol/></div>
         <div><div className="eyebrow">NOSSO COMPROMISSO</div><h2>Cuidar da saúde não deveria depender de uma assinatura.</h2><p>O FitVidaPro está sendo criado para oferecer ferramentas úteis de alimentação, atividade física e bem-estar com acesso gratuito às funções essenciais.</p></div>
         <div className="free-stamp"><strong>R$ 0</strong><span>de mensalidade</span></div>
+      </section>
+
+      <section className="download-section" id="download">
+        <div className="eyebrow">APLICATIVO ANDROID</div>
+        <h2>Leve o FitVidaPro com você.</h2>
+        <p>Estamos preparando o arquivo de instalação (APK) e realizando os testes. O endereço oficial de download já está reservado e será ativado assim que a primeira versão estiver pronta.</p>
+        <a className="button-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">↓ Download do FitVidaPro para Android</a>
+        <small>O download estará disponível após a publicação da primeira versão.</small>
       </section>
 
       <SupportSection />

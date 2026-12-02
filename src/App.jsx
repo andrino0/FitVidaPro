@@ -5,7 +5,6 @@ const PIX_KEY = "53991086944";
 const features = [
   { icon: "▦", title: "Leitor de código de barras", tag: "Mais praticidade", text: "Registre alimentos industrializados com rapidez e consulte suas informações nutricionais." },
   { icon: "◎", title: "Registro por fotografia", tag: "Recurso planejado", text: "Use fotos das refeições como apoio para identificar alimentos e estimar calorias." },
-  { icon: "▤", title: "Planejamento alimentar", tag: "Sem mensalidade", text: "Organize refeições, cardápios e receitas para deixar sua rotina mais simples." },
   { icon: "◒", title: "Calorias e nutrientes", tag: "Controle completo", text: "Acompanhe calorias, proteínas, carboidratos, gorduras e outros nutrientes." },
   { icon: "↗", title: "Relatórios e evolução", tag: "Acompanhe suas metas", text: "Visualize seu histórico de peso, medidas corporais e progresso ao longo do tempo." },
   { icon: "◷", title: "Água, sono e hábitos", tag: "Bem-estar diário", text: "Registre sua hidratação, sono e hábitos que ajudam a cuidar da saúde." },

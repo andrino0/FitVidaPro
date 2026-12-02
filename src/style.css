@@ -65,3 +65,11 @@
 .site-header .brand-logo{width:88px;height:88px}
 @media(max-width:800px){.site-header{height:100px}}
 @media(max-width:480px){.site-header{height:92px}.site-header .brand-logo{width:80px;height:80px}}
+
+
+/* Faixa com as cinco categorias ao lado da logomarca no cabeçalho */
+.site-header .brand{display:flex;align-items:center;gap:14px;min-width:0}
+.site-header .brand-logo{width:88px;height:88px;object-fit:contain;flex:0 0 auto}
+.site-header .brand-categories{display:block;width:min(440px,42vw);height:auto;max-height:88px;object-fit:contain;border-radius:10px}
+@media(max-width:800px){.site-header{height:100px}.site-header .brand-logo{width:70px;height:70px}.site-header .brand-categories{width:min(330px,48vw);max-height:70px}}
+@media(max-width:480px){.site-header{height:90px}.site-header .brand{gap:7px}.site-header .brand-logo{width:58px;height:58px}.site-header .brand-categories{width:calc(100vw - 150px);max-height:60px}}

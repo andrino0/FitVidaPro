@@ -115,7 +115,6 @@ function App() {
         <h2>Leve o FitVidaPro com você.</h2>
         <p>Estamos preparando o arquivo de instalação (APK) e realizando os testes. O endereço oficial de download já está reservado e será ativado assim que a primeira versão estiver pronta.</p>
         <a className="button-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">↓ Download do FitVidaPro para Android</a>
-        <small>O download estará disponível após a publicação da primeira versão.</small>
       </section>
 
       <SupportSection />

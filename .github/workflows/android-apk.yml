@@ -87,9 +87,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.9
-          name: FitVidaPro v1.0.9
-          body: Versão Android 1.0.9 com módulos iniciais de alimentação, atividades, evolução corporal, hábitos e relatórios. Os novos registros exigem a migração health_records no Supabase.
+          tag_name: v1.0.10
+          name: FitVidaPro v1.0.10
+          body: Versão Android 1.0.10: saudação inicial personalizada por usuário. Mantém os módulos de alimentação, atividades, evolução corporal, hábitos e relatórios.
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

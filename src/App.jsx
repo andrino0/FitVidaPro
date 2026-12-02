@@ -72,7 +72,7 @@ function App() {
     <main>
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="FitVidaPro início"><img className="brand-logo" src="./fitvidapro-logo.png" alt="Logomarca oficial FitVidaPro" /></a>
-        <img className="brand-categories" src="./fitvidapro-categorias-header.webp" alt="Atividade Física, Nutrição, Saúde, Evolução e Bem-estar" />
+        <img className="brand-categories" src="/FitVidaPro/fitvidapro-categorias-header.webp" alt="Atividade Física, Nutrição, Saúde, Evolução e Bem-estar" />
       </header>
 
       <section className="hero" id="inicio">

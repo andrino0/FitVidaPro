@@ -153,3 +153,70 @@
   .header-branding .brand-logo{width:58px;height:58px}
   .header-branding .brand-categories{width:100%;max-height:70px}
 }
+
+
+/* Ajuste definitivo do cabeçalho FitVidaPro */
+.site-header{
+  width:100%;
+  max-width:1180px;
+  height:112px;
+  margin:0 auto;
+  padding:0 28px;
+  display:flex;
+  align-items:center;
+  justify-content:stretch;
+  gap:0;
+}
+.site-header .header-branding{
+  width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:96px minmax(0,1fr);
+  align-items:center;
+  gap:0;
+}
+.site-header .header-branding .brand{
+  grid-column:1;
+  justify-self:start;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:96px;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+.site-header .header-branding .brand-logo{
+  display:block;
+  width:88px;
+  height:88px;
+  max-width:none;
+  object-fit:contain;
+  border-radius:12px;
+}
+.site-header .header-branding .brand-categories{
+  grid-column:2;
+  justify-self:center;
+  align-self:center;
+  display:block;
+  width:min(520px,100%);
+  max-width:100%;
+  height:auto;
+  max-height:96px;
+  object-fit:contain;
+  margin:0 auto;
+}
+@media(max-width:800px){
+  .site-header{height:100px;padding:0 18px}
+  .site-header .header-branding{grid-template-columns:76px minmax(0,1fr)}
+  .site-header .header-branding .brand{width:76px}
+  .site-header .header-branding .brand-logo{width:70px;height:70px}
+  .site-header .header-branding .brand-categories{width:min(390px,100%);max-height:78px}
+}
+@media(max-width:480px){
+  .site-header{height:92px;padding:0 14px}
+  .site-header .header-branding{grid-template-columns:62px minmax(0,1fr)}
+  .site-header .header-branding .brand{width:62px}
+  .site-header .header-branding .brand-logo{width:58px;height:58px}
+  .site-header .header-branding .brand-categories{width:100%;max-height:70px}
+}

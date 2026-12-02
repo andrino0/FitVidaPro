@@ -700,3 +700,13 @@
   .closing{padding:54px 20px 60px}
   .site-footer{gap:8px;padding:22px 16px 26px}
 }
+
+/* Centraliza o conjunto de botões do destaque principal */
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  margin-left:auto;
+  margin-right:auto;
+}

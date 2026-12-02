@@ -256,7 +256,7 @@ export default function App() {
         {active === "inicio" && <>
           <section className="welcome">
             <span className="eyebrow">SEU ESPAÇO DE BEM-ESTAR</span>
-            <h1>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos cuidar <em>de você?</em></h1>
+            <h1>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos começar?</h1>
             <p>Um passo de cada vez. Acompanhe seus hábitos e sua evolução.</p>
           </section>
           <section className="daily-card">

@@ -124,10 +124,11 @@ function App() {
       <SupportSection />
 
       <footer className="site-footer" id="sobre">
-        <a className="brand" href="#inicio"><img className="brand-logo" src="./fitvidapro-logo.png" alt="Logomarca FitVidaPro" /><span>Fit<span>Vida</span>Pro</span></a>
+        <a className="brand" href="#inicio"><span>Fit<span>Vida</span>Pro</span></a>
         <p>Saúde • Energia • Evolução</p>
         <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>
         <small>© {new Date().getFullYear()} FitVidaPro. Todos os direitos reservados.</small>
+        <small>Desenvolvido por Andrino Morales Botelho</small>
       </footer>
     </main>
   );

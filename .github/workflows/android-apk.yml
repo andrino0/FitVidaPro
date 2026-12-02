@@ -89,7 +89,7 @@ jobs:
         with:
           tag_name: v1.0.6
           name: FitVidaPro v1.0.6
-          body: Versão Android 1.0.6: botão para mostrar ou ocultar senha no cadastro e login; cabeçalho e rodapé padronizados com o site oficial.
+          body: Versão Android 1.0.6 com botão para mostrar ou ocultar senha no cadastro e login, além de cabeçalho e rodapé padronizados com o site oficial.
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

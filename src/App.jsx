@@ -84,7 +84,7 @@ function App() {
           <div className="eyebrow"><span className="pulse-dot"/> SAÚDE • NUTRIÇÃO • EVOLUÇÃO</div>
           <h1>Mais recursos para cuidar de você. <em>Sem mensalidade.</em></h1>
           <p className="hero-lead">Ferramentas que muitas vezes aparecem em planos Premium, reunidas em uma proposta acessível: ajudar você a cuidar da saúde sem barreiras.</p>
-          <div className="hero-actions"><a className="button-primary" href="#recursos">Conheça os recursos <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a><a className="button-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">↓ Download Android</a></div>
+          <div className="hero-actions"><a className="button-primary" href="#recursos">Conheça os recursos <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a></div>
           <div className="hero-points"><span>✓ Alimentação</span><span>✓ Atividade física</span><span>✓ Acompanhamento</span></div>
         </div>
       </section>

@@ -96,11 +96,6 @@ function App() {
         </div>
       </section>
 
-      <section className="promise-strip" id="proposta">
-        <div><strong>O que costuma ser Premium</strong><span>Queremos trazer para o acesso gratuito.</span></div>
-        <div className="promise-mark">Fit<span>Vida</span>Pro <small>MAIS RECURSOS. MENOS BARREIRAS.</small></div>
-      </section>
-
       <section className="features-section" id="recursos">
         <div className="section-intro">
           <div className="eyebrow">UM APP, VÁRIAS FERRAMENTAS</div>

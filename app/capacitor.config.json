@@ -2,5 +2,13 @@
   "appId": "com.andrino.fitvidapro",
   "appName": "FitVidaPro",
   "webDir": "dist",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#071525",
+      "showSpinner": false
+    }
+  }
 }

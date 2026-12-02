@@ -61,6 +61,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Preparar nome oficial do APK
+        if: github.event_name == 'workflow_dispatch'
+        run: cp app/android/app/build/outputs/apk/debug/app-debug.apk FitVidaPro.apk
+
       - name: Publicar APK oficial
         if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v3
@@ -68,7 +72,7 @@ jobs:
           tag_name: v1.0.0
           name: FitVidaPro v1.0.0
           body: Primeira versão pública do FitVidaPro para Android.
-          files: app/android/app/build/outputs/apk/debug/app-debug.apk
+          files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true
           make_latest: true

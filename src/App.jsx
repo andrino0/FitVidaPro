@@ -71,7 +71,7 @@ function App() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="FitVidaPro início"><BrandSymbol small/><span>Fit<span>Vida</span>Pro</span></a>
+        <a className="brand" href="#inicio" aria-label="FitVidaPro início"><img className="brand-logo" src="./fitvidapro-logo.svg" alt="Logomarca FitVidaPro" /><span>Fit<span>Vida</span>Pro</span></a>
         <nav><a href="#recursos">Recursos</a><a href="#proposta">Nossa proposta</a><a href="#sobre">Sobre</a><a href="#apoie">Apoie</a></nav>
         <a className="header-cta" href="#download">Baixar aplicativo <span>↓</span></a>
       </header>
@@ -133,7 +133,7 @@ function App() {
       </section>
 
       <footer className="site-footer" id="sobre">
-        <a className="brand" href="#inicio"><BrandSymbol small/><span>Fit<span>Vida</span>Pro</span></a>
+        <a className="brand" href="#inicio"><img className="brand-logo" src="./fitvidapro-logo.svg" alt="Logomarca FitVidaPro" /><span>Fit<span>Vida</span>Pro</span></a>
         <p>Saúde • Energia • Evolução</p>
         <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>
         <small>© {new Date().getFullYear()} FitVidaPro. Todos os direitos reservados.</small>

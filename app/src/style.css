@@ -91,3 +91,29 @@ button{cursor:pointer}
   .app-site-footer{gap:8px;padding:22px 8px 26px}
   .app-site-footer small{font-size:9px}
 }
+
+
+/* Central inicial de notificacoes */
+.header-actions{display:flex;align-items:center;gap:9px}
+.notification-bell{position:relative;width:39px;height:39px;border:1px solid #31516a;background:#10283b;color:#c7e6f5;border-radius:50%;font-size:21px}
+.notification-bell i{position:absolute;right:5px;top:4px;width:9px;height:9px;border-radius:50%;background:#ff6b6b;border:2px solid #10283b}
+.notification-backdrop{position:fixed;inset:0;z-index:30;background:#020914b8;display:flex;justify-content:flex-end;align-items:stretch}
+.notification-panel{width:min(100%,430px);height:100%;overflow:auto;background:#0b1d2d;border-left:1px solid #31516a;padding:22px 18px max(24px,env(safe-area-inset-bottom));box-shadow:-20px 0 60px #0006}
+.notification-heading{display:flex;align-items:center;justify-content:space-between}
+.notification-heading h2{font:800 23px Manrope,sans-serif;margin:5px 0 16px}
+.notification-heading>button{border:0;background:#183248;color:#eaf5fb;border-radius:50%;width:34px;height:34px;font-size:23px}
+.notification-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.notification-tools button{border:1px solid #31516a;background:#10283b;color:#b8ef3b;border-radius:9px;padding:8px 10px;font-size:11px}
+.notification-list{display:grid;gap:9px}
+.notification-item{display:flex;gap:11px;padding:13px;border:1px solid #36536a;border-radius:13px;background:#102b40}
+.notification-item.read{opacity:.65}
+.notification-dot{width:9px;height:9px;flex:0 0 9px;margin-top:5px;border-radius:50%;background:#b8ef3b}
+.notification-item strong{font-size:13px}
+.notification-item p{font-size:12px;line-height:1.5;color:#a8bbc8;margin:5px 0}
+.notification-item small{font-size:10px;color:#71899b}
+.notification-empty{color:#9db1c0;text-align:center;padding:24px 8px}
+.notification-preferences{margin-top:25px;padding-top:18px;border-top:1px solid #ffffff18;display:grid;gap:12px}
+.notification-preferences h3{font:700 16px Manrope,sans-serif;margin:0 0 3px}
+.notification-preferences label{display:flex;align-items:center;gap:9px;color:#b7c8d3;font-size:12px}
+.notification-preferences input{accent-color:#b8ef3b;width:16px;height:16px}
+@media(max-width:480px){.notification-panel{width:100%;border-left:0}.header-actions{gap:7px}.notification-bell{width:36px;height:36px}}

@@ -496,3 +496,34 @@
   .site-header .header-logo-image{max-width:80px;height:78px}
   .site-header .header-categories-image{max-height:72px}
 }
+
+
+/* Novo ajuste: cabeçalho um pouco maior, mantendo o alinhamento */
+.site-header{min-height:162px}
+.site-header .header-branding{
+  min-height:136px;
+  grid-template-columns:180px minmax(0,1fr) 180px;
+}
+.site-header .header-logo-link{width:180px}
+.site-header .header-logo-image{max-width:176px;height:132px}
+.site-header .header-categories-image{width:min(680px,100%);max-height:132px}
+@media(max-width:800px){
+  .site-header{min-height:125px}
+  .site-header .header-branding{
+    min-height:106px;
+    grid-template-columns:126px minmax(0,1fr) 126px;
+  }
+  .site-header .header-logo-link{width:124px}
+  .site-header .header-logo-image{max-width:120px;height:102px}
+  .site-header .header-categories-image{width:min(430px,100%);max-height:98px}
+}
+@media(max-width:480px){
+  .site-header{min-height:101px}
+  .site-header .header-branding{
+    min-height:89px;
+    grid-template-columns:89px minmax(0,1fr) 89px;
+  }
+  .site-header .header-logo-link{width:88px}
+  .site-header .header-logo-image{max-width:86px;height:85px}
+  .site-header .header-categories-image{max-height:78px}
+}

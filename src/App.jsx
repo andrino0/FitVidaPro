@@ -71,10 +71,9 @@ function App() {
   return (
     <main>
       <header className="site-header">
-        <div className="header-branding">
-          <a className="brand" href="#inicio" aria-label="FitVidaPro início"><img className="brand-logo" src="/FitVidaPro/fitvidapro-logo.png" alt="Logomarca oficial FitVidaPro" /></a>
-          <img className="brand-categories" src="/FitVidaPro/fitvidapro-categorias-header.webp" alt="Atividade Física, Nutrição, Saúde, Evolução e Bem-estar" />
-        </div>
+        <a className="header-art-link" href="#inicio" aria-label="FitVidaPro início">
+          <img className="header-art-image" src="/FitVidaPro/file_00000000e848820e8f001f86ff980936.png" alt="FitVidaPro — Saúde, Nutrição, Atividade Física, Evolução e Bem-estar" />
+        </a>
       </header>
 
       <section className="hero" id="inicio">

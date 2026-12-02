@@ -23,6 +23,7 @@ function AuthScreen() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -91,7 +92,12 @@ function AuthScreen() {
         <form onSubmit={submit} className="auth-form">
           {mode === "signup" && <label>Como podemos chamar você?<input autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Seu nome" required /></label>}
           <label>E-mail<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="voce@email.com" required /></label>
-          <label>Senha<input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" minLength={6} required /></label>
+          <label>Senha
+            <span className="password-field">
+              <input type={showPassword ? "text" : "password"} autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" minLength={6} required />
+              <button className="password-toggle" type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"} title={showPassword ? "Ocultar senha" : "Mostrar senha"}>{showPassword ? "◉" : "◎"}</button>
+            </span>
+          </label>
           {error && <p className="auth-error" role="alert">{error}</p>}
           {message && <p className="auth-message" role="status">{message}</p>}
           <button className="auth-submit" type="submit" disabled={busy}>{busy ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar minha conta"}</button>
@@ -99,7 +105,7 @@ function AuthScreen() {
         {mode === "login" && <button className="text-action" onClick={recoverPassword} disabled={busy}>Esqueci minha senha</button>}
         <div className="auth-switch">
           {mode === "login" ? "Ainda não tem conta?" : "Já tem uma conta?"}
-          <button onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); setMessage(""); }}>
+          <button onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); setMessage(""); setShowPassword(false); }}>
             {mode === "login" ? "Cadastre-se" : "Fazer login"}
           </button>
         </div>

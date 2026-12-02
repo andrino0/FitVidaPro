@@ -222,8 +222,8 @@ export default function App() {
           <img className="app-header-categories" src="./fitvidapro-categorias.png" alt="Atividade Física, Nutrição, Saúde, Evolução e Bem-estar" />
         </div>
         <div className="header-actions">
-          <button className="notification-bell" onClick={() => setNotificationsOpen(value => !value)} aria-label="Notificações" title="Notificações">♧{notifications.some(item => !item.read) && <i />}</button>
-          <button className="profile-button" onClick={signOut} aria-label="Sair da conta" title="Sair da conta">↪</button>
+          <button className="notification-bell" onClick={() => setNotificationsOpen(value => !value)} aria-label="Notificações" title="Notificações">🔔{notifications.some(item => !item.read) && <i />}</button>
+          <button className="profile-button" onClick={signOut} aria-label="Sair da conta" title="Sair da conta">Sair</button>
         </div>
       </header>
 

@@ -11,6 +11,17 @@ const sections = [
   { id: "perfil", label: "Perfil", icon: "○" }
 ];
 
+function isNewerVersion(candidate, current) {
+  const parts = value => value.split(".").map(part => Number.parseInt(part, 10) || 0);
+  const a = parts(candidate);
+  const b = parts(current);
+  for (let index = 0; index < Math.max(a.length, b.length); index += 1) {
+    if ((a[index] || 0) > (b[index] || 0)) return true;
+    if ((a[index] || 0) < (b[index] || 0)) return false;
+  }
+  return false;
+}
+
 function readData(userId) {
   try {
     return { ...initialData, ...JSON.parse(localStorage.getItem(`fitvidapro-data-${userId}`) || "{}") };
@@ -231,11 +242,13 @@ export default function App() {
         <section className="notification-panel" onClick={event => event.stopPropagation()} aria-label="Central de notificações">
           <div className="notification-heading"><div><span className="eyebrow">FITVIDAPRO</span><h2>Notificações</h2></div><button onClick={() => setNotificationsOpen(false)} aria-label="Fechar">×</button></div>
           <div className="notification-tools"><button onClick={markAllRead}>Marcar todas como lidas</button><button onClick={clearNotifications}>Limpar histórico</button></div>
+          {latestRelease && isNewerVersion(latestRelease.tag_name.replace(/^v/, ""), appPackage.version) && <div className="notification-update"><strong>Nova versão disponível</strong><p>FitVidaPro {latestRelease.tag_name.replace(/^v/, "")} já está disponível.</p><a href={latestRelease.html_url} target="_blank" rel="noreferrer">Ver atualização</a></div>}
           {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleString("pt-BR")}</small></div></article>)}</div>}
           <div className="notification-preferences"><h3>Preferências de avisos</h3><label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>
+          <p className="app-version">Versão instalada: {appPackage.version}</p>
         </section>
       </div>}
-      {latestRelease && latestRelease.tag_name.replace(/^v/, "") !== appPackage.version && <div className="update-banner"><div><strong>Nova versão disponível</strong><small>FitVidaPro {latestRelease.tag_name.replace(/^v/, "")}</small></div><a href={latestRelease.html_url} target="_blank" rel="noreferrer">Ver atualização</a></div>}
+      
       <main className="content">
         {active === "inicio" && <>
           <section className="welcome">

@@ -603,3 +603,31 @@
 .site-header .header-categories-image{width:min(437px,100%)}
 @media(max-width:800px){.site-header .header-categories-image{width:min(316px,100%)}}
 @media(max-width:480px){.site-header .header-categories-image{width:min(203px,100%)}}
+
+
+/* Corrige o corte inferior: exibe a imagem completa das categorias */
+.site-header .header-categories-image{
+  height:auto;
+  aspect-ratio:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:800px){
+  .site-header .header-categories-image{
+    height:auto;
+    aspect-ratio:auto;
+    max-height:none;
+    object-fit:contain;
+    object-position:center;
+  }
+}
+@media(max-width:480px){
+  .site-header .header-categories-image{
+    height:auto;
+    aspect-ratio:auto;
+    max-height:none;
+    object-fit:contain;
+    object-position:center;
+  }
+}

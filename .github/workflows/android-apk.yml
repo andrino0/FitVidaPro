@@ -48,29 +48,43 @@ jobs:
           node scripts/generate-android-icons.mjs
           npx cap sync android
 
-      - name: Compilar APK
+      - name: Configurar assinatura permanente
+        working-directory: app
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/fitvidapro-release.jks
+          keytool -list -keystore android/app/fitvidapro-release.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias fitvidapro
+          node scripts/configure-android-signing.mjs
+
+      - name: Compilar APK assinado
         working-directory: app/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Disponibilizar APK de teste
         uses: actions/upload-artifact@v4
         with:
-          name: FitVidaPro-Android-debug
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          name: FitVidaPro-Android-release
+          path: app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Preparar nome oficial do APK
-        run: cp app/android/app/build/outputs/apk/debug/app-debug.apk FitVidaPro.apk
+        run: cp app/android/app/build/outputs/apk/release/app-release.apk FitVidaPro.apk
 
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.2
-          name: FitVidaPro v1.0.2
-          body: Atualização do FitVidaPro com a arte final da logomarca no ícone do aplicativo.
+          tag_name: v1.0.3
+          name: FitVidaPro v1.0.3
+          body: Versão Android com assinatura permanente para permitir futuras atualizações por cima da instalação existente.
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

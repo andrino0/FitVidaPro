@@ -585,3 +585,9 @@
     object-fit:cover;object-position:center 20%;
   }
 }
+
+
+/* Refinamento: categorias ligeiramente menores para equilibrar com a logo */
+.site-header .header-categories-image{width:min(540px,100%)}
+@media(max-width:800px){.site-header .header-categories-image{width:min(390px,100%)}}
+@media(max-width:480px){.site-header .header-categories-image{width:min(250px,100%)}}

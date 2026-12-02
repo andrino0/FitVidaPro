@@ -98,7 +98,7 @@ export default function HealthWorkspace({ module, userId }) {
 
   const totals = useMemo(() => {
     const day = today();
-    const todayRecords = records.filter(row => (row.payload?.data || row.created_at?.slice(0, 10)) === day);
+    const todayRecords = records.filter(row => row.category === "alimentacao" && (row.payload?.data || row.created_at?.slice(0, 10)) === day);
     return {
       calories: todayRecords.reduce((sum, row) => sum + number(row.payload?.calorias), 0),
       protein: todayRecords.reduce((sum, row) => sum + number(row.payload?.proteina), 0),

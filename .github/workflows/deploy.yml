@@ -30,7 +30,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --prefer-online --no-audit --no-fund
         working-directory: source
 
       - name: Build

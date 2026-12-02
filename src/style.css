@@ -400,3 +400,40 @@
   .site-header .header-logo-image{max-width:72px;height:68px}
   .site-header .header-categories-image{width:100%;max-height:70px}
 }
+
+
+/* Proporção mais discreta do cabeçalho em relação ao título principal */
+.site-header{min-height:108px;padding:8px 24px}
+.site-header .header-branding{
+  min-height:92px;
+  grid-template-columns:140px minmax(0,1fr) 140px;
+}
+.site-header .header-logo-link{width:140px}
+.site-header .header-logo-image{
+  max-width:136px;
+  height:92px;
+}
+.site-header .header-categories-image{
+  width:min(500px,100%);
+  max-height:88px;
+}
+@media(max-width:800px){
+  .site-header{min-height:88px;padding:6px 16px}
+  .site-header .header-branding{
+    min-height:76px;
+    grid-template-columns:96px minmax(0,1fr) 96px;
+  }
+  .site-header .header-logo-link{width:96px}
+  .site-header .header-logo-image{max-width:92px;height:72px}
+  .site-header .header-categories-image{width:min(340px,100%);max-height:70px}
+}
+@media(max-width:480px){
+  .site-header{min-height:76px;padding:5px 10px}
+  .site-header .header-branding{
+    min-height:66px;
+    grid-template-columns:70px minmax(0,1fr) 70px;
+  }
+  .site-header .header-logo-link{width:70px}
+  .site-header .header-logo-image{max-width:68px;height:62px}
+  .site-header .header-categories-image{width:100%;max-height:60px}
+}

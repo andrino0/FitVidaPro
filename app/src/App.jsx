@@ -147,9 +147,20 @@ export default function App() {
 
   useEffect(() => {
     let alive = true;
-    fetch("https://api.github.com/repos/andrino0/FitVidaPro/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
-      .then(response => response.ok ? response.json() : null)
-      .then(release => { if (alive && release?.tag_name) setLatestRelease(release); })
+    fetch("https://api.github.com/repos/andrino0/FitVidaPro/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
+      .then(response => response.ok ? response.json() : [])
+      .then(releases => {
+        if (!alive || !Array.isArray(releases)) return;
+        const published = releases
+          .filter(release => !release.draft && !release.prerelease && /^v?\d+\.\d+\.\d+$/.test(release.tag_name || ""))
+          .sort((a, b) => {
+            const av = (a.tag_name || "").replace(/^v/, "").split(".").map(Number);
+            const bv = (b.tag_name || "").replace(/^v/, "").split(".").map(Number);
+            for (let i = 0; i < 3; i++) if (av[i] !== bv[i]) return bv[i] - av[i];
+            return 0;
+          });
+        if (published[0]?.tag_name) setLatestRelease(published[0]);
+      })
       .catch(() => {});
     supabase.auth.getSession().then(({ data: result }) => {
       if (alive) {

@@ -11,31 +11,36 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Download source
+        run: |
+          mkdir source
+          curl -fL --retry 3 https://codeload.github.com/andrino0/FitVidaPro/tar.gz/refs/heads/main -o source.tar.gz
+          tar -xzf source.tar.gz -C source --strip-components=1
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+
       - name: Install dependencies
         run: npm install
+        working-directory: source
+
       - name: Build
         run: npm run build
+        working-directory: source
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: source/dist
 
   deploy:
     environment:
@@ -47,3 +52,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        

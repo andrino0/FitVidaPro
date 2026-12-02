@@ -6,9 +6,15 @@
     <meta name="theme-color" content="#071525" />
     <meta name="description" content="FitVidaPro — saúde, nutrição, atividade física e evolução." />
     <title>FitVidaPro</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #071525; color: #eef6fb; font-family: Arial, sans-serif; }
+      #root { min-height: 100vh; }
+      .boot-fallback { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; text-align: center; }
+      .boot-fallback p { color: #b8ef3b; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><main class="boot-fallback"><div><h1>FitVidaPro</h1><p>Iniciando aplicativo...</p></div></main></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

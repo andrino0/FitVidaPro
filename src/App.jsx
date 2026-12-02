@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
+
+const PIX_KEY = "53991086944";
 
 const features = [
   { icon: "▦", title: "Leitor de código de barras", tag: "Mais praticidade", text: "Registre alimentos industrializados com rapidez e consulte suas informações nutricionais." },
@@ -30,13 +32,48 @@ function DumbbellMark() {
   return <svg viewBox="0 0 180 54" aria-hidden="true"><path d="M48 27h84" stroke="#d9e8f3" strokeWidth="10" strokeLinecap="round"/><path d="M38 10v34M25 15v24M142 10v34M155 15v24" stroke="#e8f3fb" strokeWidth="9" strokeLinecap="round"/><path d="M48 27h84" stroke="#7c9bb2" strokeWidth="2"/></svg>;
 }
 
+function SupportSection() {
+  const [copied, setCopied] = useState(false);
+
+  async function copyPixKey() {
+    try {
+      await navigator.clipboard.writeText(PIX_KEY);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copie a chave Pix:", PIX_KEY);
+    }
+  }
+
+  return (
+    <section className="support-section" id="apoie">
+      <div className="support-icon" aria-hidden="true">♡</div>
+      <div className="support-copy">
+        <div className="eyebrow">APOIO VOLUNTÁRIO</div>
+        <h2>Apoie o FitVidaPro</h2>
+        <p>O FitVidaPro quer manter seus recursos acessíveis a todos, sem mensalidade e sem funções essenciais bloqueadas. Se você gosta da iniciativa, pode contribuir espontaneamente com qualquer valor.</p>
+        <strong className="support-highlight">Pix voluntário de qualquer valor!</strong>
+      </div>
+      <div className="pix-card">
+        <span className="pix-label">CHAVE PIX • CELULAR</span>
+        <strong className="pix-number">53 99108-6944</strong>
+        <button className="pix-copy-button" type="button" onClick={copyPixKey}>
+          {copied ? "✓ Chave copiada!" : "▣ Copiar chave Pix"}
+        </button>
+        <small>Abra o aplicativo do seu banco, escolha Pix e cole a chave. Confira os dados do destinatário antes de confirmar.</small>
+      </div>
+      <p className="support-thanks">Toda contribuição é opcional. Obrigado por ajudar a manter o projeto gratuito!</p>
+    </section>
+  );
+}
+
 function App() {
   return (
     <main>
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="FitVidaPro início"><BrandSymbol small/><span>Fit<span>Vida</span>Pro</span></a>
-        <nav><a href="#recursos">Recursos</a><a href="#proposta">Nossa proposta</a><a href="#sobre">Sobre</a></nav>
-        <a className="header-cta" href="#recursos">Conheça os recursos <span>↗</span></a>
+        <nav><a href="#recursos">Recursos</a><a href="#proposta">Nossa proposta</a><a href="#sobre">Sobre</a><a href="#apoie">Apoie</a></nav>
+        <a className="header-cta" href="#download">Baixar aplicativo <span>↓</span></a>
       </header>
 
       <section className="hero" id="inicio">
@@ -44,7 +81,7 @@ function App() {
           <div className="eyebrow"><span className="pulse-dot"/> SAÚDE • NUTRIÇÃO • EVOLUÇÃO</div>
           <h1>Mais recursos para cuidar de você. <em>Sem mensalidade.</em></h1>
           <p className="hero-lead">Ferramentas que muitas vezes aparecem em planos Premium, reunidas em uma proposta acessível: ajudar você a cuidar da saúde sem barreiras.</p>
-          <div className="hero-actions"><a className="button-primary" href="#recursos">Veja o que estamos preparando <span>↓</span></a><span className="hero-note">Projeto em desenvolvimento</span></div>
+          <div className="hero-actions"><a className="button-primary" href="#download">Baixar o FitVidaPro <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a><span className="hero-note">Aplicativo em desenvolvimento</span></div>
           <div className="hero-points"><span>✓ Alimentação</span><span>✓ Atividade física</span><span>✓ Acompanhamento</span></div>
         </div>
         <div className="hero-art" aria-label="Identidade visual FitVidaPro">
@@ -86,14 +123,16 @@ function App() {
         <div className="free-stamp"><strong>R$ 0</strong><span>de mensalidade</span></div>
       </section>
 
-      <section className="closing" id="sobre">
-        <div className="eyebrow">FITVIDAPRO</div>
-        <h2>Cuide do seu corpo.<br/><em>Viva melhor.</em></h2>
-        <p>Estamos preparando um jeito mais simples e acessível de acompanhar sua jornada de saúde.</p>
-        <a className="button-primary" href="#inicio">Voltar ao início ↑</a>
+      <SupportSection />
+
+      <section className="closing" id="download">
+        <div className="eyebrow">APLICATIVO FITVIDAPRO</div>
+        <h2>Seu cuidado com a saúde.<br/><em>Sem mensalidade.</em></h2>
+        <p>Estamos preparando o aplicativo. O download será liberado aqui assim que a primeira versão estiver pronta.</p>
+        <span className="coming-soon">↓ DOWNLOAD DO APK EM BREVE</span>
       </section>
 
-      <footer className="site-footer">
+      <footer className="site-footer" id="sobre">
         <a className="brand" href="#inicio"><BrandSymbol small/><span>Fit<span>Vida</span>Pro</span></a>
         <p>Saúde • Energia • Evolução</p>
         <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>

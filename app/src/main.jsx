@@ -7,7 +7,7 @@ import "./style.css";
 class AppErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { failed: false };
+    this.state = { failed: false, errorDetails: "" };
   }
 
   static getDerivedStateFromError() {
@@ -16,6 +16,7 @@ class AppErrorBoundary extends React.Component {
 
   componentDidCatch(error) {
     console.error("Falha ao abrir o FitVidaPro:", error);
+    this.setState({ errorDetails: error?.stack || error?.message || String(error) });
   }
 
   render() {
@@ -24,7 +25,8 @@ class AppErrorBoundary extends React.Component {
         <main className="startup-error">
           <section>
             <h1>Não foi possível abrir o FitVidaPro</h1>
-            <p>O aplicativo encontrou uma falha ao iniciar. Feche e abra novamente. Se continuar, envie uma captura desta tela para o suporte.</p>
+            <p>O aplicativo encontrou uma falha ao iniciar. O detalhe abaixo vai ajudar a corrigir o problema.</p>
+            <pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",textAlign:"left",fontSize:11,color:"#ffd6a5",background:"#071525",padding:12,borderRadius:10}}>{this.state.errorDetails || "Erro de inicialização sem detalhes disponíveis."}</pre>
             <button onClick={() => window.location.reload()}>Tentar novamente</button>
           </section>
         </main>

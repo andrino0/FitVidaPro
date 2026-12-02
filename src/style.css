@@ -103,3 +103,53 @@
   .site-header .brand-logo{width:58px;height:58px}
   .site-header .brand-categories{width:100%;max-height:60px}
 }
+
+
+/* Composição final do cabeçalho: logo à esquerda e faixa centralizada à direita */
+.site-header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:112px;
+}
+.header-branding{
+  width:100%;
+  display:grid;
+  grid-template-columns:100px minmax(0,1fr);
+  align-items:center;
+}
+.header-branding .brand{
+  grid-column:1;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-width:0;
+  gap:0;
+}
+.header-branding .brand-logo{
+  width:88px;
+  height:88px;
+  object-fit:contain;
+  flex:0 0 auto;
+}
+.header-branding .brand-categories{
+  grid-column:2;
+  justify-self:center;
+  display:block;
+  width:min(520px,100%);
+  max-height:96px;
+  height:auto;
+  object-fit:contain;
+}
+@media(max-width:800px){
+  .site-header{height:100px;padding:0 18px}
+  .header-branding{grid-template-columns:74px minmax(0,1fr)}
+  .header-branding .brand-logo{width:70px;height:70px}
+  .header-branding .brand-categories{width:min(380px,100%);max-height:78px}
+}
+@media(max-width:480px){
+  .site-header{height:92px;padding:0 14px}
+  .header-branding{grid-template-columns:60px minmax(0,1fr)}
+  .header-branding .brand-logo{width:58px;height:58px}
+  .header-branding .brand-categories{width:100%;max-height:70px}
+}

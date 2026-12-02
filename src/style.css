@@ -591,3 +591,9 @@
 .site-header .header-categories-image{width:min(540px,100%)}
 @media(max-width:800px){.site-header .header-categories-image{width:min(390px,100%)}}
 @media(max-width:480px){.site-header .header-categories-image{width:min(250px,100%)}}
+
+
+/* Redução adicional de 10% nas categorias coloridas */
+.site-header .header-categories-image{width:min(486px,100%)}
+@media(max-width:800px){.site-header .header-categories-image{width:min(351px,100%)}}
+@media(max-width:480px){.site-header .header-categories-image{width:min(225px,100%)}}

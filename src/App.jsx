@@ -87,16 +87,6 @@ function App() {
           <div className="hero-actions"><a className="button-primary" href="#recursos">Conheça os recursos <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a><span className="hero-note">Aplicativo em desenvolvimento</span></div>
           <div className="hero-points"><span>✓ Alimentação</span><span>✓ Atividade física</span><span>✓ Acompanhamento</span></div>
         </div>
-        <div className="hero-art" aria-label="Identidade visual FitVidaPro">
-          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
-          <div className="art-arrow">↗</div>
-          <div className="art-emblem"><BrandSymbol/><DumbbellMark/></div>
-          <div className="art-wordmark">Fit<span>Vida</span>Pro</div>
-          <div className="art-caption">SAÚDE <b>•</b> ENERGIA <b>•</b> EVOLUÇÃO</div>
-          <div className="art-pulse">⌁ <span>♥</span> ⌁</div>
-          <div className="floating-chip chip-top">+ Mais possibilidades</div>
-          <div className="floating-chip chip-bottom">100% sem assinatura</div>
-        </div>
       </section>
 
       <section className="features-section" id="recursos">

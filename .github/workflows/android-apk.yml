@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Baixar código
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configurar Node.js
         uses: actions/setup-node@v4

@@ -68,9 +68,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.1
-          name: FitVidaPro v1.0.1
-          body: Atualização do FitVidaPro com a logomarca oficial no ícone do aplicativo.
+          tag_name: v1.0.2
+          name: FitVidaPro v1.0.2
+          body: Atualização do FitVidaPro com a arte final da logomarca no ícone do aplicativo.
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

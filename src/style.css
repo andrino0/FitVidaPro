@@ -631,3 +631,9 @@
     object-position:center;
   }
 }
+
+
+/* Teste: aumenta 20% somente as categorias coloridas, sem alterar a logo */
+.site-header .header-categories-image{width:min(524px,100%)}
+@media(max-width:800px){.site-header .header-categories-image{width:min(379px,100%)}}
+@media(max-width:480px){.site-header .header-categories-image{width:min(244px,100%)}}

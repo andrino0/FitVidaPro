@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import appPackage from "../package.json";
+import HealthWorkspace from "./HealthWorkspace.jsx";
 
 const initialData = { weight: "", water: 0, calories: "", goal: "" };
 const sections = [
@@ -8,6 +9,8 @@ const sections = [
   { id: "alimentacao", label: "Alimentação", icon: "◉" },
   { id: "atividade", label: "Atividade", icon: "✳" },
   { id: "evolucao", label: "Evolução", icon: "↗" },
+  { id: "habitos", label: "Hábitos", icon: "♡" },
+  { id: "relatorios", label: "Relatórios", icon: "▤" },
   { id: "perfil", label: "Perfil", icon: "○" }
 ];
 
@@ -271,25 +274,26 @@ export default function App() {
               <button className="quick-card" onClick={() => setActive("alimentacao")}><span className="quick-icon food">◉</span><strong>Alimentação</strong><small>Refeições e nutrientes</small><b>→</b></button>
               <button className="quick-card" onClick={() => setActive("atividade")}><span className="quick-icon move">✳</span><strong>Atividade física</strong><small>Exercícios e movimento</small><b>→</b></button>
               <button className="quick-card" onClick={() => setActive("evolucao")}><span className="quick-icon progress">↗</span><strong>Minha evolução</strong><small>Peso e medidas</small><b>→</b></button>
-              <button className="quick-card" onClick={() => setActive("perfil")}><span className="quick-icon habits">♡</span><strong>Hábitos e perfil</strong><small>Água, sono e objetivos</small><b>→</b></button>
+              <button className="quick-card" onClick={() => setActive("habitos")}><span className="quick-icon habits">♡</span><strong>Hábitos e bem-estar</strong><small>Água, sono e objetivos</small><b>→</b></button>
             </div>
           </section>
-          <p className="privacy-note">Sua conta está conectada. Seus registros desta versão ficam salvos neste dispositivo; a sincronização dos demais dados será ativada nas próximas etapas.</p>
+          <p className="privacy-note">Sua conta está conectada. Seus registros são vinculados à sua conta e sincronizados pelo FitVidaPro.</p>
         </>}
 
-        {active !== "inicio" && <section className="module-placeholder">
+        {active !== "inicio" && active !== "perfil" && <HealthWorkspace module={active} userId={session.user.id} />}
+        {active === "perfil" && <section className="module-placeholder">
           <span className="eyebrow">FITVIDAPRO</span>
-          <div className="module-symbol">{sections.find(item => item.id === active)?.icon}</div>
-          <h1>{sections.find(item => item.id === active)?.label}</h1>
-          <p>Esta área será desenvolvida na próxima etapa. Estamos construindo cada recurso com cuidado para manter o aplicativo simples e completo.</p>
-          {active === "perfil" && <form className="profile-form" onSubmit={saveProfile}>
+          <div className="module-symbol">○</div>
+          <h1>Meu perfil</h1>
+          <p>Gerencie seu nome, seus objetivos e os dados básicos da sua conta.</p>
+          <form className="profile-form" onSubmit={saveProfile}>
             <label>Nome de exibição<input value={profileName} onChange={e => setProfileName(e.target.value)} placeholder="Seu nome" /></label>
             <label>Objetivo pessoal<input placeholder="Ex.: melhorar minha saúde" value={data.goal} onChange={e => update({goal:e.target.value})}/></label>
             <label>Peso atual (kg)<input inputMode="decimal" placeholder="Ex.: 75,5" value={data.weight} onChange={e => update({weight:e.target.value})}/></label>
             <label>Calorias consumidas hoje<input inputMode="numeric" placeholder="Ex.: 1800" value={data.calories} onChange={e => update({calories:e.target.value})}/></label>
-            <button className="back-button" type="submit">Salvar nome do perfil</button>
+            <button className="back-button" type="submit">Salvar perfil</button>
             {profileMessage && <p>{profileMessage}</p>}
-          </form>}
+          </form>
           <button className="back-button" onClick={() => setActive("inicio")}>Voltar ao início</button>
         </section>}
         <footer className="app-site-footer">

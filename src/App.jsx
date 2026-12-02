@@ -73,7 +73,7 @@ function App() {
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="FitVidaPro início"><img className="brand-logo" src="./fitvidapro-logo.svg" alt="Logomarca FitVidaPro" /><span>Fit<span>Vida</span>Pro</span></a>
         <nav><a href="#recursos">Recursos</a><a href="#proposta">Nossa proposta</a><a href="#sobre">Sobre</a><a href="#apoie">Apoie</a></nav>
-        <a className="header-cta" href="#download">Baixar aplicativo <span>↓</span></a>
+        <a className="header-cta" href="#recursos">Conhecer recursos <span>↓</span></a>
       </header>
 
       <section className="hero" id="inicio">
@@ -81,7 +81,7 @@ function App() {
           <div className="eyebrow"><span className="pulse-dot"/> SAÚDE • NUTRIÇÃO • EVOLUÇÃO</div>
           <h1>Mais recursos para cuidar de você. <em>Sem mensalidade.</em></h1>
           <p className="hero-lead">Ferramentas que muitas vezes aparecem em planos Premium, reunidas em uma proposta acessível: ajudar você a cuidar da saúde sem barreiras.</p>
-          <div className="hero-actions"><a className="button-primary" href="#download">Baixar o FitVidaPro <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a><span className="hero-note">Aplicativo em desenvolvimento</span></div>
+          <div className="hero-actions"><a className="button-primary" href="#recursos">Conheça os recursos <span>↓</span></a><a className="button-secondary" href="#apoie">♡ Apoie o projeto</a><span className="hero-note">Aplicativo em desenvolvimento</span></div>
           <div className="hero-points"><span>✓ Alimentação</span><span>✓ Atividade física</span><span>✓ Acompanhamento</span></div>
         </div>
         <div className="hero-art" aria-label="Identidade visual FitVidaPro">
@@ -119,13 +119,6 @@ function App() {
       </section>
 
       <SupportSection />
-
-      <section className="closing" id="download">
-        <div className="eyebrow">APLICATIVO FITVIDAPRO</div>
-        <h2>Seu cuidado com a saúde.<br/><em>Sem mensalidade.</em></h2>
-        <p>Estamos preparando o aplicativo. O download será liberado aqui assim que a primeira versão estiver pronta.</p>
-        <span className="coming-soon">↓ DOWNLOAD DO APK EM BREVE</span>
-      </section>
 
       <footer className="site-footer" id="sobre">
         <a className="brand" href="#inicio"><img className="brand-logo" src="./fitvidapro-logo.svg" alt="Logomarca FitVidaPro" /><span>Fit<span>Vida</span>Pro</span></a>

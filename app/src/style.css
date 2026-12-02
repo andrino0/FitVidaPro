@@ -122,3 +122,11 @@ button{cursor:pointer}
 .update-banner div{display:grid;gap:3px}.update-banner strong{font-size:12px;color:#dff7ae}.update-banner small{font-size:10px;color:#a9bdca}
 .update-banner a{flex:0 0 auto;color:#10200a;background:#b8ef3b;text-decoration:none;font-weight:800;font-size:11px;padding:9px 12px;border-radius:9px}
 @media(max-width:480px){.update-banner{margin:10px 10px 0;padding:10px 12px}.update-banner a{font-size:10px}}
+
+
+/* Ações do cabeçalho: ícones claros e botão sair identificado */
+.header-actions{gap:8px}
+.notification-bell{display:grid;place-items:center;font-size:19px;line-height:1}
+.profile-button{width:auto;min-width:58px;height:38px;padding:0 12px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:.2px;color:#f0f7fb;background:#18364b;border:1px solid #42647b}
+.profile-button:active,.notification-bell:active{transform:scale(.97)}
+@media(max-width:480px){.profile-button{min-width:54px;width:auto;height:36px;padding:0 10px;font-size:11px}.notification-bell{width:36px;height:36px}}

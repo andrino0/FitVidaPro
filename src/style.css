@@ -73,3 +73,33 @@
 .site-header .brand-categories{display:block;width:min(440px,42vw);height:auto;max-height:88px;object-fit:contain;border-radius:10px}
 @media(max-width:800px){.site-header{height:100px}.site-header .brand-logo{width:70px;height:70px}.site-header .brand-categories{width:min(330px,48vw);max-height:70px}}
 @media(max-width:480px){.site-header{height:90px}.site-header .brand{gap:7px}.site-header .brand-logo{width:58px;height:58px}.site-header .brand-categories{width:calc(100vw - 150px);max-height:60px}}
+
+
+/* Cabeçalho: logo à esquerda e categorias centralizadas, sem menu textual */
+.site-header{
+  display:grid;
+  grid-template-columns:100px 1fr;
+  align-items:center;
+  gap:0;
+}
+.site-header .brand{grid-column:1;display:flex;align-items:center;gap:0}
+.site-header .brand-categories{
+  grid-column:2;
+  justify-self:center;
+  display:block;
+  width:min(440px,100%);
+  max-height:88px;
+  height:auto;
+  object-fit:contain;
+  border-radius:10px;
+}
+@media(max-width:800px){
+  .site-header{grid-template-columns:74px 1fr;padding:0 18px}
+  .site-header .brand-logo{width:70px;height:70px}
+  .site-header .brand-categories{width:min(330px,100%);max-height:70px}
+}
+@media(max-width:480px){
+  .site-header{grid-template-columns:60px 1fr;height:90px;padding:0 14px}
+  .site-header .brand-logo{width:58px;height:58px}
+  .site-header .brand-categories{width:100%;max-height:60px}
+}

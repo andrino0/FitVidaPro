@@ -80,10 +80,11 @@ export default function HealthWorkspace({ module, userId }) {
 
   async function load() {
     setBusy(true);
-    const { data, error } = await supabase.from("health_records")
+    let query = supabase.from("health_records")
       .select("id, category, payload, created_at")
-      .eq("user_id", userId).eq("category", module)
-      .order("created_at", { ascending: false }).limit(500);
+      .eq("user_id", userId);
+    if (module !== "relatorios") query = query.eq("category", module);
+    const { data, error } = await query.order("created_at", { ascending: false }).limit(500);
     if (error) setMessage("Não foi possível carregar os registros. Confira se a atualização do banco foi aplicada.");
     else setRecords(data || []);
     setBusy(false);
@@ -110,6 +111,7 @@ export default function HealthWorkspace({ module, userId }) {
     setSaving(true);
     setMessage("");
     const payload = { ...form };
+    if (module === "alimentacao" || module === "atividade" || module === "habitos") payload.tipo = payload.tipo || config.fields.find(field => field[0] === "tipo")?.[3]?.[0];
     Object.keys(payload).forEach(key => { if (payload[key] === "") delete payload[key]; });
     const { data, error } = await supabase.from("health_records")
       .insert({ user_id: userId, category: module, payload })
@@ -156,7 +158,7 @@ export default function HealthWorkspace({ module, userId }) {
   }
 
   if (module === "relatorios") {
-    const meals = records;
+    const meals = records.filter(row => row.category === "alimentacao");
     return <section className="health-module">
       <span className="eyebrow">SEU HISTÓRICO</span><h1>Relatórios e análises</h1>
       <p className="health-intro">Resumo dos registros disponíveis na sua conta. Os valores são estimativas e dependem dos dados informados.</p>
@@ -198,7 +200,7 @@ export default function HealthWorkspace({ module, userId }) {
     <div className="health-history-heading"><h2>Histórico</h2><span>{records.length} registros</span></div>
     {busy ? <p>Carregando seus dados...</p> : records.length === 0 ? <p className="health-empty">Seus registros aparecerão aqui depois que você salvar o primeiro.</p> :
       <div className="health-records">{records.map(row => <article key={row.id}>
-        <div><strong>{row.payload?.nome || row.payload?.tipo || row.payload?.peso + " kg" || "Registro"}</strong>
+        <div><strong>{row.payload?.nome || row.payload?.tipo || (row.payload?.peso ? row.payload.peso + " kg" : "Registro")}</strong>
           <small>{row.payload?.data || new Date(row.created_at).toLocaleDateString("pt-BR")} · {Object.entries(row.payload || {}).filter(([key,value]) => !["nome","tipo","data","observacoes"].includes(key) && value !== "").slice(0,5).map(([key,value]) => key + ": " + value).join(" · ")}</small>
           {row.payload?.observacoes && <p>{row.payload.observacoes}</p>}</div>
         <button onClick={() => remove(row.id)} aria-label="Excluir registro">Excluir</button>

@@ -143,6 +143,7 @@ export default function App() {
   const [notificationSettings, setNotificationSettings] = useState({ enabled: true, water: true, meals: true, activity: true, sleep: true, updates: true });
   const [latestRelease, setLatestRelease] = useState(null);
   const [notificationsReady, setNotificationsReady] = useState(false);
+  const [notificationsOwnerId, setNotificationsOwnerId] = useState(null);
 
   useEffect(() => {
     let alive = true;
@@ -178,6 +179,7 @@ export default function App() {
       const savedSettings = JSON.parse(localStorage.getItem(`fitvidapro-notification-settings-${userId}`) || "null");
       if (savedSettings) setNotificationSettings({ enabled: true, water: true, meals: true, activity: true, sleep: true, updates: true, ...savedSettings });
     } catch { setNotifications([]); }
+    setNotificationsOwnerId(userId);
     setNotificationsReady(true);
     setProfileName(session.user.user_metadata?.display_name || "");
     supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle()
@@ -187,7 +189,7 @@ export default function App() {
   }, [session?.user?.id]);
 
   useEffect(() => {
-    if (!session?.user?.id || !notificationsReady || !latestRelease || !Capacitor.isNativePlatform()) return;
+    if (!session?.user?.id || !notificationsReady || notificationsOwnerId !== session.user.id || !latestRelease || !Capacitor.isNativePlatform()) return;
     if (!notificationSettings.enabled || !notificationSettings.updates) return;
     const latestVersion = latestRelease.tag_name.replace(/^v/, "");
     if (!isNewerVersion(latestVersion, appPackage.version)) return;
@@ -208,7 +210,7 @@ export default function App() {
     localStorage.setItem(`fitvidapro-last-update-notified-${session.user.id}`, latestVersion);
     setNotifications(next);
     localStorage.setItem(`fitvidapro-notifications-${session.user.id}`, JSON.stringify(next));
-  }, [session?.user?.id, notificationsReady, latestRelease, notificationSettings.enabled, notificationSettings.updates, notifications]);
+  }, [session?.user?.id, notificationsReady, notificationsOwnerId, latestRelease, notificationSettings.enabled, notificationSettings.updates, notifications]);
 
   function update(patch) {
     if (!session?.user) return;

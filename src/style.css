@@ -710,3 +710,13 @@
   margin-left:auto;
   margin-right:auto;
 }
+
+
+/* Aumenta proporcionalmente o destaque da frase de abertura */
+.hero .eyebrow{
+  font-size:.9rem;
+  letter-spacing:.18em;
+}
+@media(max-width:480px){
+  .hero .eyebrow{font-size:.82rem;letter-spacing:.15em}
+}

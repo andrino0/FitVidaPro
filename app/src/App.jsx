@@ -205,7 +205,7 @@ export default function App() {
     const latestVersion = latestRelease.tag_name.replace(/^v/, "");
     if (!isNewerVersion(latestVersion, appPackage.version)) return;
     const noticeId = `update-${latestVersion}`;
-    const downloadUrl = `https://github.com/andrino0/FitVidaPro/releases/download/v${latestVersion}/FitVidaPro.apk`;
+    const downloadUrl = "https://github.com/andrino0/FitVidaPro/releases/latest/download/FitVidaPro.apk";
     const lastNotified = localStorage.getItem(`fitvidapro-last-update-notified-${session.user.id}`);
     const existingNotice = notifications.find(item => item.id === noticeId);
     if (existingNotice) {

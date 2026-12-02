@@ -1,5 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { SplashScreen } from "@capacitor/splash-screen";
 import App from "./App.jsx";
 import "./style.css";
 
@@ -42,7 +43,10 @@ try {
       </React.StrictMode>
     </AppErrorBoundary>
   );
+  // Evita que a tela nativa de abertura permaneça cobrindo o aplicativo.
+  SplashScreen.hide().catch(() => {});
 } catch (error) {
   console.error("Falha ao iniciar o FitVidaPro:", error);
   rootElement.innerHTML = '<main class="startup-error"><section><h1>Não foi possível abrir o FitVidaPro</h1><p>O aplicativo encontrou uma falha ao iniciar. Envie uma captura desta tela para o suporte.</p><button onclick="window.location.reload()">Tentar novamente</button></section></main>';
+  SplashScreen.hide().catch(() => {});
 }

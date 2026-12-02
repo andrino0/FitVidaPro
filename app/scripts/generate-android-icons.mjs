@@ -3,13 +3,13 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
-const svg = await fs.readFile(path.resolve(root, "../public/fitvidapro-logo.svg"));
+const logoImage = await fs.readFile(path.resolve(root, "../public/fitvidapro-logo-final.png"));
 const res = path.resolve(root, "android/app/src/main/res");
 const background = "#071A2B";
 
 async function makeLegacy(size, file) {
   const logoSize = Math.round(size * 0.76);
-  const logo = await sharp(svg).resize(logoSize, logoSize, { fit: "contain" }).png().toBuffer();
+  const logo = await sharp(logoImage).resize(logoSize, logoSize, { fit: "contain" }).png().toBuffer();
   await sharp({ create: { width: size, height: size, channels: 4, background } })
     .composite([{ input: logo, gravity: "center" }])
     .png().toFile(file);
@@ -17,7 +17,7 @@ async function makeLegacy(size, file) {
 
 async function makeForeground(size, file) {
   const logoSize = Math.round(size * 0.68);
-  const logo = await sharp(svg).resize(logoSize, logoSize, { fit: "contain" }).png().toBuffer();
+  const logo = await sharp(logoImage).resize(logoSize, logoSize, { fit: "contain" }).png().toBuffer();
   await sharp({ create: { width: size, height: size, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: logo, gravity: "center" }])
     .png().toFile(file);

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "./lib/supabase.js";
+import { Capacitor } from "@capacitor/core";
 import appPackage from "../package.json";
 import HealthWorkspace from "./HealthWorkspace.jsx";
 
@@ -141,6 +142,7 @@ export default function App() {
   const [notifications, setNotifications] = useState([]);
   const [notificationSettings, setNotificationSettings] = useState({ enabled: true, water: true, meals: true, activity: true, sleep: true, updates: true });
   const [latestRelease, setLatestRelease] = useState(null);
+  const [notificationsReady, setNotificationsReady] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -168,19 +170,45 @@ export default function App() {
   useEffect(() => {
     if (!session?.user) return;
     const userId = session.user.id;
+    setNotificationsReady(false);
     setData(readData(userId));
     try {
       const savedNotices = JSON.parse(localStorage.getItem(`fitvidapro-notifications-${userId}`) || "null");
       setNotifications(savedNotices || [{ id: "welcome", title: "Bem-vindo ao FitVidaPro!", body: "Sua jornada de saúde e bem-estar começa aqui. Configure seus lembretes quando essa função estiver disponível.", category: "system", createdAt: new Date().toISOString(), read: false }]);
       const savedSettings = JSON.parse(localStorage.getItem(`fitvidapro-notification-settings-${userId}`) || "null");
-      if (savedSettings) setNotificationSettings(savedSettings);
+      if (savedSettings) setNotificationSettings({ enabled: true, water: true, meals: true, activity: true, sleep: true, updates: true, ...savedSettings });
     } catch { setNotifications([]); }
+    setNotificationsReady(true);
     setProfileName(session.user.user_metadata?.display_name || "");
     supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle()
       .then(({ data: profile }) => {
         if (profile?.display_name) setProfileName(profile.display_name);
       });
   }, [session?.user?.id]);
+
+  useEffect(() => {
+    if (!session?.user?.id || !notificationsReady || !latestRelease || !Capacitor.isNativePlatform()) return;
+    if (!notificationSettings.enabled || !notificationSettings.updates) return;
+    const latestVersion = latestRelease.tag_name.replace(/^v/, "");
+    if (!isNewerVersion(latestVersion, appPackage.version)) return;
+    const noticeId = `update-${latestVersion}`;
+    const lastNotified = localStorage.getItem(`fitvidapro-last-update-notified-${session.user.id}`);
+    if (lastNotified === latestVersion || notifications.some(item => item.id === noticeId)) return;
+    const next = [{
+      id: noticeId,
+      title: "Atualização disponível",
+      body: `FitVidaPro ${latestVersion} já está disponível. Toque para acessar o download.`,
+      category: "update",
+      url: latestRelease.html_url,
+      downloadUrl: "https://github.com/andrino0/FitVidaPro/releases/latest/download/FitVidaPro.apk",
+      version: latestVersion,
+      createdAt: new Date().toISOString(),
+      read: false
+    }, ...notifications];
+    localStorage.setItem(`fitvidapro-last-update-notified-${session.user.id}`, latestVersion);
+    setNotifications(next);
+    localStorage.setItem(`fitvidapro-notifications-${session.user.id}`, JSON.stringify(next));
+  }, [session?.user?.id, notificationsReady, latestRelease, notificationSettings.enabled, notificationSettings.updates, notifications]);
 
   function update(patch) {
     if (!session?.user) return;
@@ -245,8 +273,8 @@ export default function App() {
         <section className="notification-panel" onClick={event => event.stopPropagation()} aria-label="Central de notificações">
           <div className="notification-heading"><div><span className="eyebrow">FITVIDAPRO</span><h2>Notificações</h2></div><button onClick={() => setNotificationsOpen(false)} aria-label="Fechar">×</button></div>
           <div className="notification-tools"><button onClick={markAllRead}>Marcar todas como lidas</button><button onClick={clearNotifications}>Limpar histórico</button></div>
-          {latestRelease && isNewerVersion(latestRelease.tag_name.replace(/^v/, ""), appPackage.version) && <div className="notification-update"><strong>Nova versão disponível</strong><p>FitVidaPro {latestRelease.tag_name.replace(/^v/, "")} já está disponível.</p><a href={latestRelease.html_url} target="_blank" rel="noreferrer">Ver atualização</a></div>}
-          {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleString("pt-BR")}</small></div></article>)}</div>}
+          
+          {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleString("pt-BR")}</small>{item.category === "update" && <p><a href={item.downloadUrl || "https://github.com/andrino0/FitVidaPro/releases/latest/download/FitVidaPro.apk"} target="_blank" rel="noreferrer">Baixar atualização</a></p>}</div></article>)}</div>}
           <div className="notification-preferences"><h3>Preferências de avisos</h3><label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>
           <p className="app-version">Versão instalada: {appPackage.version}</p>
         </section>

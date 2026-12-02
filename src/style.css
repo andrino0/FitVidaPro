@@ -720,3 +720,14 @@
 @media(max-width:480px){
   .hero .eyebrow{font-size:.82rem;letter-spacing:.15em}
 }
+
+
+/* Área oficial de download do aplicativo Android */
+.download-section{max-width:900px;margin:0 auto 76px;padding:42px 28px;text-align:center;border:1px solid #a8ef0055;border-radius:22px;background:linear-gradient(130deg,#0b2c45,#103b3d 70%,#153d2c)}
+.download-section h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.055em;margin:12px 0}
+.download-section p{max-width:680px;margin:0 auto 22px;color:#bdd0d8;line-height:1.65;font-size:.9rem}
+.button-download{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:10px;background:linear-gradient(110deg,#b5f500,#d9ff45);color:#102334;font-weight:900;font-size:.9rem;box-shadow:0 9px 28px #a8ef0028}
+.button-download:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.download-section small{display:block;margin-top:13px;color:#91aaba;font-size:.72rem}
+@media(max-width:800px){.download-section{margin:0 20px 54px;padding:30px 22px}}
+@media(max-width:480px){.download-section{margin:0 18px 42px;padding:26px 18px}.download-section .button-download{width:100%;font-size:.82rem}}

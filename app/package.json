@@ -11,7 +11,7 @@
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
-    "@capacitor/splash-screen": "^7.4.3",
+    "@capacitor/splash-screen": "^7.0.2",
     "@supabase/supabase-js": "2.119.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

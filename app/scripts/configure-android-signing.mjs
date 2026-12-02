@@ -6,7 +6,7 @@ let gradle = fs.readFileSync(gradlePath, "utf8");
 if (!gradle.includes("versionCode")) throw new Error("Não encontrei versionCode no build.gradle");
 if (!gradle.includes("versionName")) throw new Error("Não encontrei versionName no build.gradle");
 
-gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 6");
+gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 7");
 gradle = gradle.replace(/versionName\s+["'][^"']+["']/, 'versionName "1.0.8"');
 
 if (!gradle.includes("signingConfigs")) {
@@ -36,4 +36,4 @@ if (!gradle.includes("signingConfig signingConfigs.release")) {
 }
 
 fs.writeFileSync(gradlePath, gradle);
-console.log("Assinatura permanente configurada; versão 1.0.7 (versionCode 6).");
+console.log("Assinatura permanente configurada; versão 1.0.8 (versionCode 7).");

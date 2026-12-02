@@ -1,12 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "./lib/supabase.js";
 
-const initialData = {
-  weight: "",
-  water: 0,
-  calories: "",
-  goal: ""
-};
-
+const initialData = { weight: "", water: 0, calories: "", goal: "" };
 const sections = [
   { id: "inicio", label: "Início", icon: "⌂" },
   { id: "alimentacao", label: "Alimentação", icon: "◉" },
@@ -15,25 +10,169 @@ const sections = [
   { id: "perfil", label: "Perfil", icon: "○" }
 ];
 
-function readData() {
+function readData(userId) {
   try {
-    return { ...initialData, ...JSON.parse(localStorage.getItem("fitvidapro-data") || "{}") };
+    return { ...initialData, ...JSON.parse(localStorage.getItem(`fitvidapro-data-${userId}`) || "{}") };
   } catch {
-    return initialData;
+    return { ...initialData };
   }
 }
 
+function AuthScreen() {
+  const [mode, setMode] = useState("login");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  async function submit(event) {
+    event.preventDefault();
+    setBusy(true);
+    setMessage("");
+    setError("");
+    try {
+      if (mode === "signup") {
+        const { data, error: authError } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: { display_name: name.trim() },
+            emailRedirectTo: "https://andrino0.github.io/FitVidaPro/"
+          }
+        });
+        if (authError) throw authError;
+        if (data.session) {
+          setMessage("Cadastro realizado! Sua conta já está conectada.");
+        } else {
+          setMessage("Cadastro iniciado! Confira seu e-mail e toque no link de confirmação. Depois volte aqui e entre com sua conta.");
+        }
+      } else {
+        const { error: authError } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password
+        });
+        if (authError) throw authError;
+      }
+    } catch (err) {
+      setError(err.message || "Não foi possível concluir. Confira os dados e tente novamente.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function recoverPassword() {
+    if (!email.trim()) {
+      setError("Digite seu e-mail primeiro para receber o link de recuperação.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    setMessage("");
+    const { error: authError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: "https://andrino0.github.io/FitVidaPro/"
+    });
+    setBusy(false);
+    if (authError) setError(authError.message);
+    else setMessage("Se esse e-mail estiver cadastrado, você receberá as instruções de recuperação.");
+  }
+
+  return (
+    <main className="auth-page">
+      <section className="auth-card">
+        <div className="brand auth-brand">
+          <div className="brand-mark"><span>♥</span><i>✦</i></div>
+          <div><strong>FitVida<span>Pro</span></strong><small>SAÚDE • NUTRIÇÃO • EVOLUÇÃO</small></div>
+        </div>
+        <span className="eyebrow">SUA JORNADA COMEÇA AQUI</span>
+        <h1>{mode === "login" ? "Bem-vindo de volta!" : "Crie sua conta"}</h1>
+        <p className="auth-intro">Entre para acompanhar seus registros e sua evolução com segurança.</p>
+        <form onSubmit={submit} className="auth-form">
+          {mode === "signup" && <label>Como podemos chamar você?<input autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Seu nome" required /></label>}
+          <label>E-mail<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="voce@email.com" required /></label>
+          <label>Senha<input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" minLength={6} required /></label>
+          {error && <p className="auth-error" role="alert">{error}</p>}
+          {message && <p className="auth-message" role="status">{message}</p>}
+          <button className="auth-submit" type="submit" disabled={busy}>{busy ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar minha conta"}</button>
+        </form>
+        {mode === "login" && <button className="text-action" onClick={recoverPassword} disabled={busy}>Esqueci minha senha</button>}
+        <div className="auth-switch">
+          {mode === "login" ? "Ainda não tem conta?" : "Já tem uma conta?"}
+          <button onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); setMessage(""); }}>
+            {mode === "login" ? "Cadastre-se" : "Fazer login"}
+          </button>
+        </div>
+        <p className="auth-footnote">Seus dados pessoais ficam associados à sua própria conta.</p>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
-  const [data, setData] = useState(readData);
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [data, setData] = useState(initialData);
   const [active, setActive] = useState("inicio");
+  const [profileName, setProfileName] = useState("");
+  const [profileMessage, setProfileMessage] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    supabase.auth.getSession().then(({ data: result }) => {
+      if (alive) {
+        setSession(result.session);
+        setAuthLoading(false);
+      }
+    }).catch(() => {
+      if (alive) setAuthLoading(false);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+    });
+    return () => {
+      alive = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!session?.user) return;
+    const userId = session.user.id;
+    setData(readData(userId));
+    setProfileName(session.user.user_metadata?.display_name || "");
+    supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle()
+      .then(({ data: profile }) => {
+        if (profile?.display_name) setProfileName(profile.display_name);
+      });
+  }, [session?.user?.id]);
 
   function update(patch) {
+    if (!session?.user) return;
     setData(current => {
       const next = { ...current, ...patch };
-      localStorage.setItem("fitvidapro-data", JSON.stringify(next));
+      localStorage.setItem(`fitvidapro-data-${session.user.id}`, JSON.stringify(next));
       return next;
     });
   }
+
+  async function saveProfile(event) {
+    event.preventDefault();
+    setProfileMessage("");
+    const { error } = await supabase.from("profiles").upsert({
+      id: session.user.id,
+      display_name: profileName.trim()
+    });
+    setProfileMessage(error ? "Não foi possível salvar o nome: " + error.message : "Nome do perfil salvo.");
+  }
+
+  async function signOut() {
+    await supabase.auth.signOut();
+    setActive("inicio");
+  }
+
+  if (authLoading) return <main className="auth-page"><p className="auth-loading">Carregando sua conta FitVidaPro...</p></main>;
+  if (!session) return <AuthScreen />;
 
   const waterPercent = Math.min(100, Math.round((data.water / 2000) * 100));
 
@@ -44,17 +183,16 @@ export default function App() {
           <div className="brand-mark"><span>♥</span><i>✦</i></div>
           <div><strong>FitVida<span>Pro</span></strong><small>SAÚDE • NUTRIÇÃO • EVOLUÇÃO</small></div>
         </div>
-        <button className="profile-button" onClick={() => setActive("perfil")} aria-label="Abrir perfil">○</button>
+        <button className="profile-button" onClick={signOut} aria-label="Sair da conta" title="Sair da conta">↪</button>
       </header>
 
       <main className="content">
         {active === "inicio" && <>
           <section className="welcome">
             <span className="eyebrow">SEU ESPAÇO DE BEM-ESTAR</span>
-            <h1>Olá! Vamos cuidar <em>de você?</em></h1>
+            <h1>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos cuidar <em>de você?</em></h1>
             <p>Um passo de cada vez. Acompanhe seus hábitos e sua evolução.</p>
           </section>
-
           <section className="daily-card">
             <div className="daily-heading"><div><span className="eyebrow">RESUMO DO DIA</span><h2>Seu progresso</h2></div><span className="date-pill">HOJE</span></div>
             <div className="metrics-grid">
@@ -64,7 +202,6 @@ export default function App() {
               <div className="metric"><span className="metric-icon lime">◎</span><span className="metric-name">Meta pessoal</span><strong>{data.goal || "—"}</strong><small>Defina no seu perfil</small></div>
             </div>
           </section>
-
           <section className="quick-section">
             <div className="section-heading"><div><span className="eyebrow">ACESSO RÁPIDO</span><h2>O que vamos fazer hoje?</h2></div></div>
             <div className="quick-grid">
@@ -74,7 +211,7 @@ export default function App() {
               <button className="quick-card" onClick={() => setActive("perfil")}><span className="quick-icon habits">♡</span><strong>Hábitos e perfil</strong><small>Água, sono e objetivos</small><b>→</b></button>
             </div>
           </section>
-          <p className="privacy-note">Seus primeiros registros ficam salvos neste dispositivo. A sincronização com sua conta será adicionada na próxima etapa.</p>
+          <p className="privacy-note">Sua conta está conectada. Seus registros desta versão ficam salvos neste dispositivo; a sincronização dos demais dados será ativada nas próximas etapas.</p>
         </>}
 
         {active !== "inicio" && <section className="module-placeholder">
@@ -82,7 +219,14 @@ export default function App() {
           <div className="module-symbol">{sections.find(item => item.id === active)?.icon}</div>
           <h1>{sections.find(item => item.id === active)?.label}</h1>
           <p>Esta área será desenvolvida na próxima etapa. Estamos construindo cada recurso com cuidado para manter o aplicativo simples e completo.</p>
-          {active === "perfil" && <div className="profile-form"><label>Objetivo pessoal<input placeholder="Ex.: melhorar minha saúde" value={data.goal} onChange={e => update({goal:e.target.value})}/></label><label>Peso atual (kg)<input inputMode="decimal" placeholder="Ex.: 75,5" value={data.weight} onChange={e => update({weight:e.target.value})}/></label><label>Calorias consumidas hoje<input inputMode="numeric" placeholder="Ex.: 1800" value={data.calories} onChange={e => update({calories:e.target.value})}/></label></div>}
+          {active === "perfil" && <form className="profile-form" onSubmit={saveProfile}>
+            <label>Nome de exibição<input value={profileName} onChange={e => setProfileName(e.target.value)} placeholder="Seu nome" /></label>
+            <label>Objetivo pessoal<input placeholder="Ex.: melhorar minha saúde" value={data.goal} onChange={e => update({goal:e.target.value})}/></label>
+            <label>Peso atual (kg)<input inputMode="decimal" placeholder="Ex.: 75,5" value={data.weight} onChange={e => update({weight:e.target.value})}/></label>
+            <label>Calorias consumidas hoje<input inputMode="numeric" placeholder="Ex.: 1800" value={data.calories} onChange={e => update({calories:e.target.value})}/></label>
+            <button className="back-button" type="submit">Salvar nome do perfil</button>
+            {profileMessage && <p>{profileMessage}</p>}
+          </form>}
           <button className="back-button" onClick={() => setActive("inicio")}>Voltar ao início</button>
         </section>}
       </main>

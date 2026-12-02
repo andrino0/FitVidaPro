@@ -185,9 +185,9 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div className="brand">
-          <div className="brand-mark"><span>♥</span><i>✦</i></div>
-          <div><strong>FitVida<span>Pro</span></strong><small>SAÚDE • NUTRIÇÃO • EVOLUÇÃO</small></div>
+        <div className="app-header-branding">
+          <img className="app-header-logo" src="./fitvidapro-logo-final.png" alt="Logomarca FitVidaPro" />
+          <img className="app-header-categories" src="./fitvidapro-categorias.png" alt="Atividade Física, Nutrição, Saúde, Evolução e Bem-estar" />
         </div>
         <button className="profile-button" onClick={signOut} aria-label="Sair da conta" title="Sair da conta">↪</button>
       </header>
@@ -235,6 +235,11 @@ export default function App() {
           </form>}
           <button className="back-button" onClick={() => setActive("inicio")}>Voltar ao início</button>
         </section>}
+        <footer className="app-site-footer">
+          <small>© 2026 FitVidaPro. Todos os direitos reservados.</small>
+          <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>
+          <small>Desenvolvido por Andrino Morales Botelho.</small>
+        </footer>
       </main>
 
       <nav className="bottom-nav" aria-label="Navegação principal">

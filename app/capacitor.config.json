@@ -1,0 +1,6 @@
+{
+  "appId": "com.andrino.fitvidapro",
+  "appName": "FitVidaPro",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

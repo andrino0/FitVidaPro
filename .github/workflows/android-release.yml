@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: fitvidapro-android-release
+  cancel-in-progress: true
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -87,9 +91,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.11
-          name: FitVidaPro v1.0.11
-          body: "Versão Android 1.0.11: download direto do APK ao tocar na notificação de atualização."
+          tag_name: v1.0.12
+          name: FitVidaPro v1.0.12
+          body: "Versão Android 1.0.12: atualização de versão e publicação ordenada para todos os aparelhos."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

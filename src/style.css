@@ -563,3 +563,25 @@
   .site-header .header-logo-image{height:82px;max-width:88px}
   .site-header .header-categories-image{height:82px;max-height:82px;max-width:100%}
 }
+
+
+/* Ajuste final pela área visível: recorta o espaço transparente das categorias */
+.site-header .header-categories-image{
+  display:block;width:min(600px,100%);height:auto;aspect-ratio:4.55 / 1;
+  max-height:none;object-fit:cover;object-position:center 22%;
+}
+@media(max-width:800px){
+  .site-header .header-categories-image{
+    width:min(430px,100%);aspect-ratio:4.4 / 1;height:auto;max-height:none;
+    object-fit:cover;object-position:center 22%;
+  }
+}
+@media(max-width:480px){
+  .site-header .header-branding{grid-template-columns:90px minmax(0,1fr) 0px}
+  .site-header .header-logo-link{width:88px;height:82px}
+  .site-header .header-logo-image{height:82px;max-width:88px}
+  .site-header .header-categories-image{
+    width:min(280px,100%);aspect-ratio:3.4 / 1;height:auto;max-height:none;
+    object-fit:cover;object-position:center 20%;
+  }
+}

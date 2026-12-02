@@ -597,3 +597,9 @@
 .site-header .header-categories-image{width:min(486px,100%)}
 @media(max-width:800px){.site-header .header-categories-image{width:min(351px,100%)}}
 @media(max-width:480px){.site-header .header-categories-image{width:min(225px,100%)}}
+
+
+/* Redução de mais 10% somente na imagem das bolinhas coloridas */
+.site-header .header-categories-image{width:min(437px,100%)}
+@media(max-width:800px){.site-header .header-categories-image{width:min(316px,100%)}}
+@media(max-width:480px){.site-header .header-categories-image{width:min(203px,100%)}}

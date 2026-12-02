@@ -58,3 +58,10 @@
   .hero{padding-top:48px}
   .hero-art{min-height:330px}
 }
+
+
+/* Logomarca maior no cabeçalho */
+.site-header{height:112px}
+.site-header .brand-logo{width:88px;height:88px}
+@media(max-width:800px){.site-header{height:100px}}
+@media(max-width:480px){.site-header{height:92px}.site-header .brand-logo{width:80px;height:80px}}

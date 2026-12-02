@@ -130,6 +130,10 @@ export default function App() {
 
   useEffect(() => {
     let alive = true;
+    fetch("https://api.github.com/repos/andrino0/FitVidaPro/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(response => response.ok ? response.json() : null)
+      .then(release => { if (alive && release?.tag_name) setLatestRelease(release); })
+      .catch(() => {});
     supabase.auth.getSession().then(({ data: result }) => {
       if (alive) {
         setSession(result.session);
@@ -183,7 +187,24 @@ export default function App() {
     setProfileMessage(error ? "Não foi possível salvar o nome: " + error.message : "Nome do perfil salvo.");
   }
 
-  function saveNotifications(next) {\n    setNotifications(next);\n    localStorage.setItem(`fitvidapro-notifications-${session.user.id}`, JSON.stringify(next));\n  }\n\n  function markAllRead() {\n    saveNotifications(notifications.map(item => ({ ...item, read: true })));\n  }\n\n  function clearNotifications() { saveNotifications([]); }\n\n  function changeNotificationSetting(key, value) {\n    const next = { ...notificationSettings, [key]: value };\n    setNotificationSettings(next);\n    localStorage.setItem(`fitvidapro-notification-settings-${session.user.id}`, JSON.stringify(next));\n  }\n\n  async function signOut() {
+  function saveNotifications(next) {
+    setNotifications(next);
+    localStorage.setItem(`fitvidapro-notifications-${session.user.id}`, JSON.stringify(next));
+  }
+
+  function markAllRead() {
+    saveNotifications(notifications.map(item => ({ ...item, read: true })));
+  }
+
+  function clearNotifications() { saveNotifications([]); }
+
+  function changeNotificationSetting(key, value) {
+    const next = { ...notificationSettings, [key]: value };
+    setNotificationSettings(next);
+    localStorage.setItem(`fitvidapro-notification-settings-${session.user.id}`, JSON.stringify(next));
+  }
+
+  async function signOut() {
     await supabase.auth.signOut();
     setActive("inicio");
   }
@@ -200,10 +221,22 @@ export default function App() {
           <img className="app-header-logo" src="./fitvidapro-logo-final.png" alt="Logomarca FitVidaPro" />
           <img className="app-header-categories" src="./fitvidapro-categorias.png" alt="Atividade Física, Nutrição, Saúde, Evolução e Bem-estar" />
         </div>
-        <div className="header-actions">\n          <button className="notification-bell" onClick={() => setNotificationsOpen(value => !value)} aria-label="Notificações" title="Notificações">♧{notifications.some(item => !item.read) && <i />}</button>\n          <button className="profile-button" onClick={signOut} aria-label="Sair da conta" title="Sair da conta">↪</button>\n        </div>
+        <div className="header-actions">
+          <button className="notification-bell" onClick={() => setNotificationsOpen(value => !value)} aria-label="Notificações" title="Notificações">♧{notifications.some(item => !item.read) && <i />}</button>
+          <button className="profile-button" onClick={signOut} aria-label="Sair da conta" title="Sair da conta">↪</button>
+        </div>
       </header>
 
-      {notificationsOpen && <div className="notification-backdrop" onClick={() => setNotificationsOpen(false)}>\n        <section className="notification-panel" onClick={event => event.stopPropagation()} aria-label="Central de notificações">\n          <div className="notification-heading"><div><span className="eyebrow">FITVIDAPRO</span><h2>Notificações</h2></div><button onClick={() => setNotificationsOpen(false)} aria-label="Fechar">×</button></div>\n          <div className="notification-tools"><button onClick={markAllRead}>Marcar todas como lidas</button><button onClick={clearNotifications}>Limpar histórico</button></div>\n          {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleString("pt-BR")}</small></div></article>)}</div>}\n          <div className="notification-preferences"><h3>Preferências de avisos</h3><label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>\n        </section>\n      </div>}\n      {latestRelease && latestRelease.tag_name.replace(/^v/, "") !== appPackage.version && <div className="update-banner"><div><strong>Nova versão disponível</strong><small>FitVidaPro {latestRelease.tag_name.replace(/^v/, "")}</small></div><a href={latestRelease.html_url} target="_blank" rel="noreferrer">Ver atualização</a></div>}\n      <main className="content">
+      {notificationsOpen && <div className="notification-backdrop" onClick={() => setNotificationsOpen(false)}>
+        <section className="notification-panel" onClick={event => event.stopPropagation()} aria-label="Central de notificações">
+          <div className="notification-heading"><div><span className="eyebrow">FITVIDAPRO</span><h2>Notificações</h2></div><button onClick={() => setNotificationsOpen(false)} aria-label="Fechar">×</button></div>
+          <div className="notification-tools"><button onClick={markAllRead}>Marcar todas como lidas</button><button onClick={clearNotifications}>Limpar histórico</button></div>
+          {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.createdAt).toLocaleString("pt-BR")}</small></div></article>)}</div>}
+          <div className="notification-preferences"><h3>Preferências de avisos</h3><label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>
+        </section>
+      </div>}
+      {latestRelease && latestRelease.tag_name.replace(/^v/, "") !== appPackage.version && <div className="update-banner"><div><strong>Nova versão disponível</strong><small>FitVidaPro {latestRelease.tag_name.replace(/^v/, "")}</small></div><a href={latestRelease.html_url} target="_blank" rel="noreferrer">Ver atualização</a></div>}
+      <main className="content">
         {active === "inicio" && <>
           <section className="welcome">
             <span className="eyebrow">SEU ESPAÇO DE BEM-ESTAR</span>

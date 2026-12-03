@@ -5,6 +5,7 @@
 - O app publicado continua usando o Supabase. Esta branch não troca o login nem a persistência da versão publicada.
 - As regras Firestore estão em `firestore.rules` e são restritas ao UID autenticado.
 - Nenhum dado do Supabase foi apagado, alterado ou copiado.
+- A validação automática usa o arquivo compactado da branch de integração, pois o checkout padrão não conseguiu buscar o commit de merge do pull request.
 
 ## Configuração já confirmada
 Projeto Firebase: `fitvidapro`

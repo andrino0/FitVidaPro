@@ -1,8 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
-import { supabase } from "./lib/supabase.js";
 import { Capacitor } from "@capacitor/core";
 import appPackage from "../package.json";
 import HealthWorkspace from "./HealthWorkspace.jsx";
+import {
+  auth,
+  getProfile,
+  observeAuth,
+  loginWithEmail,
+  registerWithEmail,
+  requestPasswordReset,
+  logout as firebaseLogout,
+  saveProfile as saveFirebaseProfile
+} from "./lib/firebase.js";
+import { migrateSignedInLegacyAccount } from "./lib/legacy-migration.js";
 
 const initialData = { weight: "", water: 0, calories: "", goal: "" };
 const sections = [
@@ -36,6 +46,7 @@ function readData(userId) {
 
 function AuthScreen() {
   const [mode, setMode] = useState("login");
+  const [legacyMode, setLegacyMode] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,27 +61,17 @@ function AuthScreen() {
     setMessage("");
     setError("");
     try {
-      if (mode === "signup") {
-        const { data, error: authError } = await supabase.auth.signUp({
-          email: email.trim(),
-          password,
-          options: {
-            data: { display_name: name.trim() },
-            emailRedirectTo: "https://andrino0.github.io/FitVidaPro/"
-          }
-        });
-        if (authError) throw authError;
-        if (data.session) {
-          setMessage("Cadastro realizado! Sua conta já está conectada.");
-        } else {
-          setMessage("Cadastro iniciado! Confira seu e-mail e toque no link de confirmação. Depois volte aqui e entre com sua conta.");
-        }
+      if (legacyMode) {
+        const result = await migrateSignedInLegacyAccount({ email, password });
+        setMessage(`Migração concluída: ${result.recordsVerified} registros conferidos. Entre com sua conta Firebase.`);
+        setLegacyMode(false);
+        setMode("login");
+        setPassword("");
+      } else if (mode === "signup") {
+        await registerWithEmail(email, password, name);
+        setMessage("Cadastro realizado! Sua conta FitVidaPro está conectada.");
       } else {
-        const { error: authError } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password
-        });
-        if (authError) throw authError;
+        await loginWithEmail(email, password);
       }
     } catch (err) {
       setError(err.message || "Não foi possível concluir. Confira os dados e tente novamente.");
@@ -87,12 +88,14 @@ function AuthScreen() {
     setBusy(true);
     setError("");
     setMessage("");
-    const { error: authError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: "https://andrino0.github.io/FitVidaPro/"
-    });
-    setBusy(false);
-    if (authError) setError(authError.message);
-    else setMessage("Se esse e-mail estiver cadastrado, você receberá as instruções de recuperação.");
+    try {
+      await requestPasswordReset(email);
+      setMessage("Se esse e-mail estiver cadastrado, você receberá as instruções de recuperação.");
+    } catch (err) {
+      setError(err.message || "Não foi possível enviar a recuperação.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -103,10 +106,10 @@ function AuthScreen() {
           <div><strong>FitVida<span>Pro</span></strong><small>SAÚDE • NUTRIÇÃO • EVOLUÇÃO</small></div>
         </div>
         <span className="eyebrow">SUA JORNADA COMEÇA AQUI</span>
-        <h1>{mode === "login" ? "Bem-vindo de volta!" : "Crie sua conta"}</h1>
-        <p className="auth-intro">Entre para acompanhar seus registros e sua evolução com segurança.</p>
+        <h1>{legacyMode ? "Migrar conta antiga" : mode === "login" ? "Bem-vindo de volta!" : "Crie sua conta"}</h1>
+        <p className="auth-intro">{legacyMode ? "Entre com seu e-mail e senha atuais do FitVidaPro. Vamos transferir seus registros para o Firebase sem apagar a origem." : "Entre para acompanhar seus registros e sua evolução com segurança."}</p>
         <form onSubmit={submit} className="auth-form">
-          {mode === "signup" && <label>Como podemos chamar você?<input autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Seu nome" required /></label>}
+          {!legacyMode && mode === "signup" && <label>Como podemos chamar você?<input autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Seu nome" required /></label>}
           <label>E-mail<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="voce@email.com" required /></label>
           <label>Senha
             <span className="password-field">
@@ -116,15 +119,16 @@ function AuthScreen() {
           </label>
           {error && <p className="auth-error" role="alert">{error}</p>}
           {message && <p className="auth-message" role="status">{message}</p>}
-          <button className="auth-submit" type="submit" disabled={busy}>{busy ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar minha conta"}</button>
+          <button className="auth-submit" type="submit" disabled={busy}>{busy ? "Transferindo e conferindo..." : legacyMode ? "Migrar meus dados" : mode === "login" ? "Entrar" : "Criar minha conta"}</button>
         </form>
-        {mode === "login" && <button className="text-action" onClick={recoverPassword} disabled={busy}>Esqueci minha senha</button>}
+        {!legacyMode && mode === "login" && <button className="text-action" onClick={recoverPassword} disabled={busy}>Esqueci minha senha</button>}
         <div className="auth-switch">
-          {mode === "login" ? "Ainda não tem conta?" : "Já tem uma conta?"}
-          <button onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); setMessage(""); setShowPassword(false); }}>
-            {mode === "login" ? "Cadastre-se" : "Fazer login"}
+          {legacyMode ? "Já transferiu seus dados?" : mode === "login" ? "Ainda não tem conta?" : "Já tem uma conta?"}
+          <button onClick={() => { setLegacyMode(false); setMode(mode === "login" ? "signup" : "login"); setError(""); setMessage(""); setShowPassword(false); }}>
+            {legacyMode ? "Fazer login Firebase" : mode === "login" ? "Cadastre-se" : "Fazer login"}
           </button>
         </div>
+        {!legacyMode && <button className="text-action" onClick={() => { setLegacyMode(true); setError(""); setMessage(""); setPassword(""); }}>Já tinha conta e registros no FitVidaPro? Migrar agora</button>}
         <p className="auth-footnote">Seus dados pessoais ficam associados à sua própria conta.</p>
       </section>
     </main>
@@ -164,20 +168,18 @@ export default function App() {
         if (published[0]?.tag_name) setLatestRelease(published[0]);
       })
       .catch(() => {});
-    supabase.auth.getSession().then(({ data: result }) => {
-      if (alive) {
-        setSession(result.session);
-        setAuthLoading(false);
-      }
-    }).catch(() => {
-      if (alive) setAuthLoading(false);
-    });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-    });
+    const syncAuth = nextUser => {
+      if (!alive || localStorage.getItem("fitvidapro-migration-in-progress") === "true") return;
+      setSession(nextUser ? { user: { ...nextUser, id: nextUser.uid } } : null);
+      setAuthLoading(false);
+    };
+    const unsubscribe = observeAuth(syncAuth);
+    const handleMigrationAuthReady = () => syncAuth(auth.currentUser);
+    window.addEventListener("fitvidapro-auth-updated", handleMigrationAuthReady);
     return () => {
       alive = false;
-      listener.subscription.unsubscribe();
+      unsubscribe();
+      window.removeEventListener("fitvidapro-auth-updated", handleMigrationAuthReady);
     };
   }, []);
 
@@ -220,11 +222,10 @@ export default function App() {
     } catch { setNotifications([]); }
     setNotificationsOwnerId(userId);
     setNotificationsReady(true);
-    setProfileName(session.user.user_metadata?.display_name || "");
-    supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle()
-      .then(({ data: profile }) => {
-        if (profile?.display_name) setProfileName(profile.display_name);
-      });
+    setProfileName(session.user.displayName || "");
+    getProfile(userId).then(profile => {
+      if (profile?.displayName) setProfileName(profile.displayName);
+    }).catch(() => {});
   }, [session?.user?.id]);
 
   useEffect(() => {
@@ -273,11 +274,12 @@ export default function App() {
   async function saveProfile(event) {
     event.preventDefault();
     setProfileMessage("");
-    const { error } = await supabase.from("profiles").upsert({
-      id: session.user.id,
-      display_name: profileName.trim()
-    });
-    setProfileMessage(error ? "Não foi possível salvar o nome: " + error.message : "Nome do perfil salvo.");
+    try {
+      await saveFirebaseProfile(session.user, { displayName: profileName.trim() });
+      setProfileMessage("Nome do perfil salvo.");
+    } catch (error) {
+      setProfileMessage("Não foi possível salvar o nome: " + error.message);
+    }
   }
 
   function saveNotifications(next) {
@@ -298,7 +300,7 @@ export default function App() {
   }
 
   async function signOut() {
-    await supabase.auth.signOut();
+    await firebaseLogout();
     setActive("inicio");
   }
 

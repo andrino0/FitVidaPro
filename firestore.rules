@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Perfil privado: cada pessoa acessa somente o próprio documento.
+    match /profiles/{userId} {
+      allow read, create, update, delete: if owns(userId);
+    }
+
+    // Registros de saúde ficam isolados por usuário.
+    match /users/{userId}/health_records/{recordId} {
+      allow read, create, update, delete: if owns(userId);
+    }
+
+    // Bloqueio padrão para qualquer coleção não prevista.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

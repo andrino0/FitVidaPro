@@ -170,7 +170,7 @@ export default function App() {
       .catch(() => {});
     const syncAuth = nextUser => {
       if (!alive || localStorage.getItem("fitvidapro-migration-in-progress") === "true") return;
-      setSession(nextUser ? { user: nextUser } : null);
+      setSession(nextUser ? { user: { ...nextUser, id: nextUser.uid } } : null);
       setAuthLoading(false);
     };
     const unsubscribe = observeAuth(syncAuth);

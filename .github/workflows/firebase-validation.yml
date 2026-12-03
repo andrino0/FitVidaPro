@@ -1,0 +1,31 @@
+name: Validate FitVidaPro Firebase preparation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "firestore.rules"
+      - "firebase.json"
+      - ".github/workflows/firebase-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: app
+        run: npm install --no-audit --no-fund
+      - name: Build web app
+        working-directory: app
+        run: npm run build

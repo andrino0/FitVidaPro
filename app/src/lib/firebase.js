@@ -72,10 +72,9 @@ export async function getProfile(uid) {
 export async function listHealthRecords(uid, category = null, maxItems = 500) {
   if (!uid || auth.currentUser?.uid !== uid) throw new Error("Acesso não autorizado aos registros.");
   const base = collection(db, "users", uid, "health_records");
-  const constraints = [orderBy("created_at", "desc"), limit(maxItems)];
-  if (category) constraints.unshift(where("category", "==", category));
-  const snapshot = await getDocs(query(base, ...constraints));
-  return snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+  const snapshot = await getDocs(query(base, orderBy("created_at", "desc"), limit(maxItems)));
+  const records = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+  return category ? records.filter(item => item.category === category) : records;
 }
 
 export async function addHealthRecord(uid, category, payload) {

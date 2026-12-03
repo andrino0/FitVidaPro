@@ -1,0 +1,36 @@
+name: Validate offline improvements
+
+on:
+  push:
+    branches: [melhorias-offline]
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/validate-offline-improvements.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download source
+        run: |
+          mkdir source
+          curl -fL --retry 3 https://codeload.github.com/andrino0/FitVidaPro/tar.gz/refs/heads/melhorias-offline -o source.tar.gz
+          tar -xzf source.tar.gz -C source --strip-components=1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --prefer-online --no-audit --no-fund
+        working-directory: source/app
+
+      - name: Build web app
+        run: npm run build
+        working-directory: source/app

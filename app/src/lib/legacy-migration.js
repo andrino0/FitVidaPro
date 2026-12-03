@@ -70,6 +70,7 @@ export async function migrateSignedInLegacyAccount({ email, password }) {
 
     let offset = 0;
     let migratedCount = 0;
+    const migratedIds = new Set();
     const pageSize = 400;
     while (true) {
       const page = await supabase.from("health_records")
@@ -83,7 +84,9 @@ export async function migrateSignedInLegacyAccount({ email, password }) {
 
       const batch = writeBatch(db);
       for (const row of rows) {
-        batch.set(doc(db, "users", firebaseUser.uid, "health_records", String(row.id)), {
+        const recordId = String(row.id);
+        migratedIds.add(recordId);
+        batch.set(doc(db, "users", firebaseUser.uid, "health_records", recordId), {
           category: row.category,
           payload: row.payload || {},
           created_at: row.created_at || new Date().toISOString(),
@@ -98,8 +101,10 @@ export async function migrateSignedInLegacyAccount({ email, password }) {
     }
 
     const verify = await getDocs(query(collection(db, "users", firebaseUser.uid, "health_records")));
-    if (verify.size < migratedCount) {
-      throw new Error("A conferência encontrou menos registros no Firebase do que foram enviados. Os dados antigos continuam preservados.");
+    const verifiedIds = new Set(verify.docs.map(snapshot => snapshot.id));
+    const missingIds = [...migratedIds].filter(recordId => !verifiedIds.has(recordId));
+    if (missingIds.length > 0) {
+      throw new Error("A conferência não encontrou " + missingIds.length + " registro(s) no Firebase. Os dados antigos continuam preservados.");
     }
 
     // Mantém as chaves antigas; só preenche as novas quando ainda não existem.

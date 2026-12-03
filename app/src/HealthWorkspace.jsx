@@ -64,7 +64,13 @@ const MODULES = {
   }
 };
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return [now.getFullYear(), month, day].join("-");
+};
+const csvCell = value => '"' + String(value ?? "").replaceAll('"', '""') + '"';
 const number = value => Number(value || 0);
 const fmt = value => number(value).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 
@@ -168,9 +174,23 @@ export default function HealthWorkspace({ module, userId }) {
         <article><small>Proteínas registradas hoje</small><strong>{fmt(totals.protein)} g</strong></article>
       </div>
       <button className="health-secondary" onClick={() => {
-        const csv = ["data,categoria,dados", ...records.map(row => [row.payload?.data || row.created_at?.slice(0,10), row.category, JSON.stringify(row.payload).replaceAll('"','""')].join(","))].join("\n");
+        const rows = [
+          ["data", "categoria", "dados"],
+          ...records.map(row => [
+            row.payload?.data || row.created_at?.slice(0, 10) || "",
+            row.category || "",
+            JSON.stringify(row.payload || {})
+          ])
+        ];
+        const csv = rows.map(row => row.map(csvCell).join(";")).join("\r\n");
         const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
-        const a = document.createElement("a"); a.href = url; a.download = "fitvidapro-registros.csv"; a.click(); URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "fitvidapro-registros-" + today() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       }}>Exportar registros desta área (CSV)</button>
       <p className="health-note">Os relatórios consolidados entre todas as áreas serão ampliados conforme os demais módulos forem sendo preenchidos.</p>
     </section>;

@@ -4,13 +4,14 @@
 - Cliente Firebase para Authentication e Cloud Firestore preparado em `app/src/lib/firebase.js`.
 - Tela de cadastro, login e recuperação de senha Firebase preparada em `app/src/App.jsx`.
 - Migração individual assistida preparada em `app/src/lib/legacy-migration.js`.
-- Os registros `health_records` são copiados em lotes de 400, preservando o ID original, categoria, conteúdo e data.
-- A migração confere a presença de cada ID no Firestore antes de encerrar.
+- Os registros `health_records` são copiados em lotes de 400, preservando o ID original em `legacyRecordId`, além de categoria, conteúdo e data.
+- Os documentos importados recebem o prefixo `legacy_` no Firestore para evitar colisão com registros criados diretamente no Firebase; a operação é idempotente para os mesmos IDs legados.
+- A migração confere a presença de cada ID legado no Firestore antes de encerrar.
 - Dados locais conhecidos (resumo, notificações, preferências e versão avisada) são copiados para as chaves do novo UID sem apagar as chaves antigas.
 - Durante a migração, a sessão Firebase fica bloqueada para impedir a abertura antecipada do aplicativo.
 - O app publicado continua usando a versão de produção atual. Esta branch não altera o site nem o APK publicado.
 - Nenhuma migração real de usuário foi executada; não houve leitura ou cópia de dados pessoais de usuários nesta etapa.
-- Compilação web da branch passou no GitHub Actions.
+- A compilação da revisão anterior passou no GitHub Actions; a última correção de prevenção de colisões aguarda nova execução da validação.
 
 ## Projeto Firebase
 Projeto: `fitvidapro`

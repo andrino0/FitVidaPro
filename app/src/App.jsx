@@ -3,6 +3,7 @@ import { Capacitor } from "@capacitor/core";
 import appPackage from "../package.json";
 import HealthWorkspace from "./HealthWorkspace.jsx";
 import {
+  auth,
   getProfile,
   observeAuth,
   loginWithEmail,
@@ -167,14 +168,18 @@ export default function App() {
         if (published[0]?.tag_name) setLatestRelease(published[0]);
       })
       .catch(() => {});
-    const unsubscribe = observeAuth(nextUser => {
-      if (!alive) return;
+    const syncAuth = nextUser => {
+      if (!alive || localStorage.getItem("fitvidapro-migration-in-progress") === "true") return;
       setSession(nextUser ? { user: nextUser } : null);
       setAuthLoading(false);
-    });
+    };
+    const unsubscribe = observeAuth(syncAuth);
+    const handleMigrationAuthReady = () => syncAuth(auth.currentUser);
+    window.addEventListener("fitvidapro-auth-updated", handleMigrationAuthReady);
     return () => {
       alive = false;
       unsubscribe();
+      window.removeEventListener("fitvidapro-auth-updated", handleMigrationAuthReady);
     };
   }, []);
 

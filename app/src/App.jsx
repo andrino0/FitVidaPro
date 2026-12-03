@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Capacitor } from "@capacitor/core";
 import appPackage from "../package.json";
@@ -137,6 +137,8 @@ export default function App() {
   const [data, setData] = useState(initialData);
   const [active, setActive] = useState("inicio");
   const [profileName, setProfileName] = useState("");
+  const welcomeHeadingRef = useRef(null);
+  const [welcomeFontSize, setWelcomeFontSize] = useState(36);
   const [profileMessage, setProfileMessage] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
@@ -178,6 +180,31 @@ export default function App() {
       listener.subscription.unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    const heading = welcomeHeadingRef.current;
+    if (!heading) return;
+    const fitText = () => {
+      const parent = heading.parentElement;
+      if (!parent) return;
+      const parentStyle = window.getComputedStyle(parent);
+      const availableWidth = parent.clientWidth - parseFloat(parentStyle.paddingLeft || 0) - parseFloat(parentStyle.paddingRight || 0);
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      if (!context || availableWidth <= 0) return;
+      const headingStyle = window.getComputedStyle(heading);
+      context.font = `${headingStyle.fontWeight} 36px ${headingStyle.fontFamily}`;
+      const textWidth = context.measureText(heading.textContent || "").width;
+      const letterSpacing = parseFloat(headingStyle.letterSpacing) || 0;
+      const adjustedWidth = textWidth + Math.max(0, (heading.textContent || "").length - 1) * letterSpacing;
+      const fittedSize = adjustedWidth > 0 ? Math.min(36, 36 * availableWidth / adjustedWidth) : 36;
+      setWelcomeFontSize(Math.max(12, fittedSize));
+    };
+    fitText();
+    const observer = new ResizeObserver(fitText);
+    observer.observe(heading.parentElement);
+    return () => observer.disconnect();
+  }, [profileName]);
 
   useEffect(() => {
     if (!session?.user) return;
@@ -308,7 +335,7 @@ export default function App() {
           <section className="welcome">
   
             <span className="eyebrow">SEU ESPAÇO DE BEM-ESTAR</span>
-            <h1 style={{ fontSize: "clamp(21px, 6vw, 36px)", whiteSpace: "nowrap", maxWidth: "100%", letterSpacing: "-0.035em" }}>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos começar?</h1>
+            <h1 ref={welcomeHeadingRef} style={{ fontSize: `${welcomeFontSize}px`, whiteSpace: "nowrap", maxWidth: "100%", letterSpacing: "-0.035em" }}>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos começar?</h1>
             <p>Um passo de cada vez. Acompanhe seus hábitos e sua evolução.</p>
           </section>
           <section className="daily-card">

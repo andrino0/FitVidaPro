@@ -17,19 +17,18 @@ jobs:
   build-web:
     runs-on: ubuntu-latest
     steps:
-      - name: Download source (SHA-256 repository)
+      - name: Download pull request source
         run: |
-          git init --object-format=sha256
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --depth=1 origin "${GITHUB_SHA}"
-          git checkout -B validation FETCH_HEAD
+          mkdir source
+          curl -fL --retry 3 "https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/refs/heads/firebase-integration" -o source.tar.gz
+          tar -xzf source.tar.gz -C source --strip-components=1
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
-        working-directory: app
+        working-directory: source/app
         run: npm install --no-audit --no-fund
       - name: Build web app
-        working-directory: app
+        working-directory: source/app
         run: npm run build

@@ -177,8 +177,8 @@ export default function HealthWorkspace({ module, userId }) {
               row.category,
               JSON.stringify(row.payload || {})
             ].map(escapeCsv).join(","))
-          ].join("\\r\\n");
-          const file = new File(["\\uFEFF" + csv], "fitvidapro-registros.csv", { type: "text/csv;charset=utf-8" });
+          ].join("\r\n");
+          const file = new File(["\uFEFF" + csv], "fitvidapro-registros.csv", { type: "text/csv;charset=utf-8" });
           if (navigator.canShare?.({ files: [file] }) && navigator.share) {
             await navigator.share({ files: [file], title: "Relatório FitVidaPro", text: "Exportação dos meus registros de saúde." });
             setMessage("Arquivo preparado. Escolha onde salvar ou compartilhar o CSV.");

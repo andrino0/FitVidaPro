@@ -308,7 +308,7 @@ export default function App() {
           <section className="welcome">
   
             <span className="eyebrow">SEU ESPAÇO DE BEM-ESTAR</span>
-            <h1 style={{ fontSize: "clamp(19px, 5.2vw, 30px)", whiteSpace: "nowrap" }}>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos começar?</h1>
+            <h1 style={{ fontSize: "clamp(20px, 5.5vw, 32px)", whiteSpace: "nowrap" }}>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos começar?</h1>
             <p>Um passo de cada vez. Acompanhe seus hábitos e sua evolução.</p>
           </section>
           <section className="daily-card">

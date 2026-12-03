@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { supabase } from "./lib/supabase.js";
+import { addHealthRecord, listHealthRecords, removeHealthRecord } from "./lib/firebase.js";
 
 const MODULES = {
   alimentacao: {
@@ -80,13 +80,12 @@ export default function HealthWorkspace({ module, userId }) {
 
   async function load() {
     setBusy(true);
-    let query = supabase.from("health_records")
-      .select("id, category, payload, created_at")
-      .eq("user_id", userId);
-    if (module !== "relatorios") query = query.eq("category", module);
-    const { data, error } = await query.order("created_at", { ascending: false }).limit(500);
-    if (error) setMessage("Não foi possível carregar os registros. Confira se a atualização do banco foi aplicada.");
-    else setRecords(data || []);
+    try {
+      const data = await listHealthRecords(userId, module === "relatorios" ? null : module, 500);
+      setRecords(data);
+    } catch (error) {
+      setMessage("Não foi possível carregar os registros: " + error.message);
+    }
     setBusy(false);
   }
 
@@ -113,22 +112,24 @@ export default function HealthWorkspace({ module, userId }) {
     const payload = { ...form };
     if (module === "alimentacao" || module === "atividade" || module === "habitos") payload.tipo = payload.tipo || config.fields.find(field => field[0] === "tipo")?.[3]?.[0];
     Object.keys(payload).forEach(key => { if (payload[key] === "") delete payload[key]; });
-    const { data, error } = await supabase.from("health_records")
-      .insert({ user_id: userId, category: module, payload })
-      .select("id, category, payload, created_at").single();
-    if (error) setMessage("Erro ao salvar: " + error.message);
-    else {
+    try {
+      const data = await addHealthRecord(userId, module, payload);
       setRecords(current => [data, ...current]);
       setForm({ data: today() });
       setMessage("Registro salvo e sincronizado na sua conta.");
+    } catch (error) {
+      setMessage("Erro ao salvar: " + error.message);
     }
     setSaving(false);
   }
 
   async function remove(id) {
-    const { error } = await supabase.from("health_records").delete().eq("id", id).eq("user_id", userId);
-    if (error) setMessage("Não foi possível excluir: " + error.message);
-    else setRecords(current => current.filter(row => row.id !== id));
+    try {
+      await removeHealthRecord(userId, id);
+      setRecords(current => current.filter(row => row.id !== id));
+    } catch (error) {
+      setMessage("Não foi possível excluir: " + error.message);
+    }
   }
 
   async function lookupBarcode(event) {

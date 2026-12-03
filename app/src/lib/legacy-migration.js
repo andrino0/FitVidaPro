@@ -54,14 +54,24 @@ export async function migrateSignedInLegacyAccount({ email, password }) {
       }
     }
 
-    const profileResult = await supabase.from("profiles")
-      .select("display_name").eq("id", legacyUser.id).maybeSingle();
-    if (profileResult.error) {
-      throw new Error("Não foi possível ler o perfil antigo: " + profileResult.error.message);
+    // O esquema SQL versionado garante health_records, mas profiles pode não existir
+    // em instalações antigas. O nome é complementar; sua ausência não bloqueia o histórico.
+    let legacyDisplayName = legacyUser.user_metadata?.display_name
+      || legacyUser.user_metadata?.full_name
+      || firebaseUser.displayName
+      || "";
+    try {
+      const profileResult = await supabase.from("profiles")
+        .select("display_name").eq("id", legacyUser.id).maybeSingle();
+      if (!profileResult.error && profileResult.data?.display_name) {
+        legacyDisplayName = profileResult.data.display_name;
+      }
+    } catch {
+      // Perfil antigo é opcional; a migração dos registros deve continuar.
     }
 
     await setDoc(doc(db, "profiles", firebaseUser.uid), {
-      displayName: profileResult.data?.display_name || legacyUser.user_metadata?.display_name || firebaseUser.displayName || "",
+      displayName: legacyDisplayName,
       email: normalizedEmail,
       migratedFrom: "supabase",
       legacyUserId: legacyUser.id,

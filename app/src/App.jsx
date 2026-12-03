@@ -306,6 +306,7 @@ export default function App() {
       <main className="content">
         {active === "inicio" && <>
           <section className="welcome">
+            {latestRelease?.tag_name && isNewerVersion(latestRelease.tag_name.replace(/^v/, ""), appPackage.version) && <p style={{ margin: "0 0 14px" }}><a href="https://github.com/andrino0/FitVidaPro/releases/latest/download/FitVidaPro.apk" target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "11px 18px", borderRadius: "999px", background: "#176b55", color: "#ffffff", fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 12px rgba(23,107,85,.2)" }}>⬇ Ver atualização</a></p>}
             <span className="eyebrow">SEU ESPAÇO DE BEM-ESTAR</span>
             <h1>Olá{profileName ? ", " + profileName.split(" ")[0] : ""}! Vamos começar?</h1>
             <p>Um passo de cada vez. Acompanhe seus hábitos e sua evolução.</p>

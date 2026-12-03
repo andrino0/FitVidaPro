@@ -193,11 +193,12 @@ export default function App() {
       const context = canvas.getContext("2d");
       if (!context || availableWidth <= 0) return;
       const headingStyle = window.getComputedStyle(heading);
-      context.font = `${headingStyle.fontWeight} 36px ${headingStyle.fontFamily}`;
+      const maxFontSize = 44;
+      context.font = `${headingStyle.fontWeight} ${maxFontSize}px ${headingStyle.fontFamily}`;
       const textWidth = context.measureText(heading.textContent || "").width;
-      const letterSpacing = parseFloat(headingStyle.letterSpacing) || 0;
+      const letterSpacing = (parseFloat(headingStyle.letterSpacing) || 0) * (maxFontSize / 36);
       const adjustedWidth = textWidth + Math.max(0, (heading.textContent || "").length - 1) * letterSpacing;
-      const fittedSize = adjustedWidth > 0 ? Math.min(36, 36 * availableWidth / adjustedWidth) : 36;
+      const fittedSize = adjustedWidth > 0 ? Math.min(maxFontSize, maxFontSize * availableWidth / adjustedWidth) : maxFontSize;
       setWelcomeFontSize(Math.max(12, fittedSize));
     };
     fitText();

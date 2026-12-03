@@ -167,10 +167,36 @@ export default function HealthWorkspace({ module, userId }) {
         <article><small>Calorias registradas hoje</small><strong>{fmt(totals.calories)} kcal</strong></article>
         <article><small>Proteínas registradas hoje</small><strong>{fmt(totals.protein)} g</strong></article>
       </div>
-      <button className="health-secondary" onClick={() => {
-        const csv = ["data,categoria,dados", ...records.map(row => [row.payload?.data || row.created_at?.slice(0,10), row.category, JSON.stringify(row.payload).replaceAll('"','""')].join(","))].join("\n");
-        const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
-        const a = document.createElement("a"); a.href = url; a.download = "fitvidapro-registros.csv"; a.click(); URL.revokeObjectURL(url);
+      <button className="health-secondary" onClick={async () => {
+        try {
+          const escapeCsv = value => '"' + String(value ?? "").replaceAll('"', '""') + '"';
+          const csv = [
+            ["data", "categoria", "dados"].map(escapeCsv).join(","),
+            ...records.map(row => [
+              row.payload?.data || row.created_at?.slice(0, 10),
+              row.category,
+              JSON.stringify(row.payload || {})
+            ].map(escapeCsv).join(","))
+          ].join("\r\n");
+          const file = new File(["\uFEFF" + csv], "fitvidapro-registros.csv", { type: "text/csv;charset=utf-8" });
+          if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+            await navigator.share({ files: [file], title: "Relatório FitVidaPro", text: "Exportação dos meus registros de saúde." });
+            setMessage("Arquivo preparado. Escolha onde salvar ou compartilhar o CSV.");
+          } else {
+            const url = URL.createObjectURL(file);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = file.name;
+            link.style.display = "none";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+            setMessage("Exportação iniciada. Verifique a pasta Downloads do celular.");
+          }
+        } catch (error) {
+          if (error?.name !== "AbortError") setMessage("Não foi possível exportar o CSV: " + (error?.message || "tente novamente."));
+        }
       }}>Exportar registros desta área (CSV)</button>
       <p className="health-note">Os relatórios consolidados entre todas as áreas serão ampliados conforme os demais módulos forem sendo preenchidos.</p>
     </section>;

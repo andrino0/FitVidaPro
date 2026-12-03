@@ -11,7 +11,7 @@
 - Durante a migração, a sessão Firebase fica bloqueada para impedir a abertura antecipada do aplicativo.
 - O app publicado continua usando a versão de produção atual. Esta branch não altera o site nem o APK publicado.
 - Nenhuma migração real de usuário foi executada; não houve leitura ou cópia de dados pessoais de usuários nesta etapa.
-- A compilação da revisão anterior passou no GitHub Actions; a última correção de prevenção de colisões aguarda nova execução da validação.
+- A compilação da revisão com prevenção de colisões passou no GitHub Actions; a revisão seguinte com perfil legado opcional está em validação.
 
 ## Projeto Firebase
 Projeto: `fitvidapro`
@@ -21,7 +21,7 @@ Projeto: `fitvidapro`
 - Região: confirmar no Console antes de armazenar dados reais. A região do banco não pode ser alterada depois da criação.
 
 ## Estrutura Firestore
-- `profiles/{uid}`: nome de exibição, e-mail e referência de migração.
+- `profiles/{uid}`: nome de exibição, e-mail e referência de migração no Firebase. A tabela `profiles` do Supabase é consultada apenas como fonte opcional do nome; se não existir ou não estiver acessível, o nome vem dos metadados de autenticação e a migração do histórico continua.
 - `users/{uid}/health_records/{recordId}`: categoria, payload, data e ID legado.
 
 ## Como a migração individual funciona
@@ -39,13 +39,13 @@ Se o e-mail já existir no Firebase com outra senha, a migração para e pede re
 - O cliente usa somente a chave pública do Supabase e a configuração pública Web do Firebase.
 - Não há credenciais administrativas, service-role ou service-account no aplicativo.
 - O aplicativo não apaga registros do Supabase nem as chaves antigas do armazenamento local.
-- As regras ainda não foram implantadas no Firebase.
+- As regras ainda não foram implantadas no Firebase; o arquivo está versionado e `firebase.json` aponta para ele.
 - O teste com uma conta real ainda é necessário para validar permissões RLS do Supabase, migração de ponta a ponta e experiência de login.
 - Não mesclar esta branch nem substituir o APK de produção antes desses testes.
 
 ## Próximas etapas
-1. Confirmar a região do Firestore no Console.
-2. Conferir regras Firestore e acesso de leitura da conta legada no Supabase.
+1. Confirmar a região do Firestore no Console e publicar as regras `firestore.rules`.
+2. Confirmar a leitura de `health_records` pela própria conta legada (RLS).
 3. Testar com uma conta de teste autorizada, sem pedir ou compartilhar senha com terceiros.
 4. Conferir perfil, histórico, registros locais, cadastro, login, recuperação e isolamento entre duas contas.
-5. Só então aprovar a integração, preparar publicação web e gerar APK de teste.
+5. Atualizar o texto da revisão e só então aprovar a integração, preparar publicação web e gerar APK de teste.

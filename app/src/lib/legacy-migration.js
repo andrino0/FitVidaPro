@@ -87,7 +87,9 @@ export async function migrateSignedInLegacyAccount({ email, password }) {
       for (const row of rows) {
         const recordId = String(row.id);
         migratedIds.add(recordId);
-        batch.set(doc(db, "users", firebaseUser.uid, "health_records", recordId), {
+        // Prefixo evita colisão com documentos criados diretamente no Firebase.
+        const firebaseRecordId = `legacy_${encodeURIComponent(recordId)}`;
+        batch.set(doc(db, "users", firebaseUser.uid, "health_records", firebaseRecordId), {
           category: row.category,
           payload: row.payload || {},
           created_at: row.created_at || new Date().toISOString(),
@@ -102,7 +104,7 @@ export async function migrateSignedInLegacyAccount({ email, password }) {
     }
 
     const verify = await getDocs(query(collection(db, "users", firebaseUser.uid, "health_records")));
-    const verifiedIds = new Set(verify.docs.map(snapshot => snapshot.id));
+    const verifiedIds = new Set(verify.docs.map(snapshot => String(snapshot.data().legacyRecordId ?? "")));
     const missingIds = [...migratedIds].filter(recordId => !verifiedIds.has(recordId));
     if (missingIds.length > 0) {
       throw new Error("A conferência não encontrou " + missingIds.length + " registro(s) no Firebase. Os dados antigos continuam preservados.");

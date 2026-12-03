@@ -91,9 +91,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.15
-          name: FitVidaPro v1.0.15
-          body: "Versão Android 1.0.15: correção dos botões de atualização para baixar diretamente o APK oficial."
+          tag_name: v1.0.16
+          name: FitVidaPro v1.0.16
+          body: "Versão Android 1.0.16: ajusta a saudação personalizada para caber em uma única linha."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

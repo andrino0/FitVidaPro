@@ -13,6 +13,36 @@ import {
 } from "./lib/firebase.js";
 import { migrateSignedInLegacyAccount } from "./lib/legacy-migration.js";
 
+const initialData = { weight: "", water: 0, calories: "", goal: "" };
+const sections = [
+  { id: "inicio", label: "Início", icon: "⌂" },
+  { id: "alimentacao", label: "Alimentação", icon: "◉" },
+  { id: "atividade", label: "Atividade", icon: "✳" },
+  { id: "evolucao", label: "Evolução", icon: "↗" },
+  { id: "habitos", label: "Hábitos", icon: "♡" },
+  { id: "relatorios", label: "Relatórios", icon: "▤" },
+  { id: "perfil", label: "Perfil", icon: "○" }
+];
+
+function isNewerVersion(candidate, current) {
+  const parts = value => value.split(".").map(part => Number.parseInt(part, 10) || 0);
+  const a = parts(candidate);
+  const b = parts(current);
+  for (let index = 0; index < Math.max(a.length, b.length); index += 1) {
+    if ((a[index] || 0) > (b[index] || 0)) return true;
+    if ((a[index] || 0) < (b[index] || 0)) return false;
+  }
+  return false;
+}
+
+function readData(userId) {
+  try {
+    return { ...initialData, ...JSON.parse(localStorage.getItem(`fitvidapro-data-${userId}`) || "{}") };
+  } catch {
+    return { ...initialData };
+  }
+}
+
 function AuthScreen() {
   const [mode, setMode] = useState("login");
   const [legacyMode, setLegacyMode] = useState(false);

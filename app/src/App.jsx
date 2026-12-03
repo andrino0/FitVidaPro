@@ -54,7 +54,7 @@ export default function App() {
       .then(response=>response.ok?response.json():[])
       .then(releases=>{
         if(!alive||!Array.isArray(releases))return;
-        const published=releases.filter(r=>!r.draft&&!r.prerelease&&/^v?\\d+\\.\\d+\\.\\d+$/.test(r.tag_name||"")).sort((a,b)=>{
+        const published=releases.filter(r=>!r.draft&&!r.prerelease&&/^v?\d+\.\d+\.\d+$/.test(r.tag_name||"")).sort((a,b)=>{
           const av=(a.tag_name||"").replace(/^v/,"").split(".").map(Number),bv=(b.tag_name||"").replace(/^v/,"").split(".").map(Number);
           for(let i=0;i<3;i++)if(av[i]!==bv[i])return bv[i]-av[i];return 0;
         });

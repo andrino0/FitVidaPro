@@ -11,7 +11,7 @@
 - Durante a migração, a sessão Firebase fica bloqueada para impedir a abertura antecipada do aplicativo.
 - O app publicado continua usando a versão de produção atual. Esta branch não altera o site nem o APK publicado.
 - Nenhuma migração real de usuário foi executada; não houve leitura ou cópia de dados pessoais de usuários nesta etapa.
-- A compilação da revisão com prevenção de colisões passou no GitHub Actions; a revisão seguinte com perfil legado opcional está em validação.
+- A compilação web da revisão atual, incluindo o fallback para perfil legado opcional, passou no GitHub Actions.
 
 ## Projeto Firebase
 Projeto: `fitvidapro`

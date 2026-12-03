@@ -77,6 +77,7 @@ export async function migrateSignedInLegacyAccount({ email, password }) {
         .select("id, category, payload, created_at")
         .eq("user_id", legacyUser.id)
         .order("created_at", { ascending: true })
+        .order("id", { ascending: true })
         .range(offset, offset + pageSize - 1);
       if (page.error) throw new Error("Falha ao ler o histórico antigo. A origem foi mantida: " + page.error.message);
       const rows = page.data || [];

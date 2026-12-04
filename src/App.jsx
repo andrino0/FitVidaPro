@@ -113,7 +113,7 @@ function App() {
       <section className="download-section" id="download">
         <div className="eyebrow">APLICATIVO ANDROID</div>
         <h2>Leve o FitVidaPro com você, hoje mesmo.</h2>
-        <p className="download-version">Versão 1.0.14 para Android</p>
+        <p className="download-version">Versão 1.0.18 para Android</p>
         <a className="button-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">↓ Baixe o APP FitVidaPro Aqui!!!</a>
       </section>
 
@@ -123,6 +123,7 @@ function App() {
         <small>© 2026 FitVidaPro. Todos os direitos reservados.</small>
         <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>
         <small>Desenvolvido por Andrino Morales Botelho.</small>
+        <small className="app-version">FitVidaPro v1.0.18</small>
       </footer>
     </main>
   );

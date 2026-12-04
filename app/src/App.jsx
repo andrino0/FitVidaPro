@@ -263,7 +263,7 @@ export default function App() {
       const corrected = notifications.map(item => item.id === noticeId ? {
         ...item,
         title: "Atualização disponível",
-        body: "FitVidaPro ${latestVersion} já está disponível. Toque no botão abaixo para fazer o download do APP.",
+        body: `FitVidaPro ${latestVersion} já está disponível. Toque no botão abaixo para fazer o download do APP.`,
         url: downloadUrl,
         downloadUrl
       } : item);
@@ -277,7 +277,7 @@ export default function App() {
     const next = [{
       id: noticeId,
       title: "Atualização disponível",
-      body: "FitVidaPro ${latestVersion} já está disponível. Toque no botão abaixo para fazer o download do APP.",
+      body: `FitVidaPro ${latestVersion} já está disponível. Toque no botão abaixo para fazer o download do APP.`,
       category: "update",
       url: downloadUrl,
       downloadUrl,

@@ -176,3 +176,8 @@ button{cursor:pointer}
 
 /* Identificação discreta da versão instalada no rodapé do aplicativo */
 .app-site-footer .app-version{font-size:10px;letter-spacing:.04em;color:#8199aa;opacity:.95}
+
+
+/* Área segura superior: evita sobreposição com relógio, câmera e ícones do Android */
+.app-shell{padding-top:env(safe-area-inset-top,0px)}
+.topbar{top:env(safe-area-inset-top,0px)}

@@ -113,7 +113,7 @@ function App() {
       <section className="download-section" id="download">
         <div className="eyebrow">APLICATIVO ANDROID</div>
         <h2>Leve o FitVidaPro com você, hoje mesmo.</h2>
-        <p className="download-version">Versão 1.0.14 para Android</p>
+        <p className="download-version">Versão 1.0.21 para Android</p>
         <a className="button-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">↓ Baixe o APP FitVidaPro Aqui!!!</a>
       </section>
 

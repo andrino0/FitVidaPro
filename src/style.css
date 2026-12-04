@@ -731,7 +731,3 @@
 .download-section small{display:block;margin-top:13px;color:#91aaba;font-size:.72rem}
 @media(max-width:800px){.download-section{margin:0 20px 54px;padding:30px 22px}}
 @media(max-width:480px){.download-section{margin:0 18px 42px;padding:26px 18px}.download-section .button-download{width:100%;font-size:.82rem}}
-
-
-/* Identificação discreta da versão atual no rodapé */
-.site-footer .app-version{font-size:.72rem;letter-spacing:.04em;color:#91aaba;opacity:.9}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Capacitor } from "@capacitor/core";
+import { App as CapacitorApp } from "@capacitor/app";
 import appPackage from "../package.json";
 import HealthWorkspace from "./HealthWorkspace.jsx";
 
@@ -146,6 +147,26 @@ export default function App() {
   const [latestRelease, setLatestRelease] = useState(null);
   const [notificationsReady, setNotificationsReady] = useState(false);
   const [notificationsOwnerId, setNotificationsOwnerId] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    let backButtonListener;
+
+    CapacitorApp.addListener("backButton", () => {
+      setNotificationsOpen(false);
+      setActive("inicio");
+    }).then(listener => {
+      if (active) backButtonListener = listener;
+      else listener.remove();
+    }).catch(error => {
+      console.warn("Não foi possível registrar o botão Voltar do Android:", error);
+    });
+
+    return () => {
+      active = false;
+      backButtonListener?.remove();
+    };
+  }, []);
 
   useEffect(() => {
     let alive = true;

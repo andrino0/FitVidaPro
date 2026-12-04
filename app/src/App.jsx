@@ -406,10 +406,10 @@ export default function App() {
           <button className="back-button" onClick={() => setActive("inicio")}>Voltar ao início</button>
         </section>}
         <footer className="app-site-footer">
+          <small className="app-version">Versão instalada: {appPackage.version}</small>
           <small>© 2026 FitVidaPro. Todos os direitos reservados.</small>
           <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>
           <small>Desenvolvido por Andrino Morales Botelho.</small>
-          <small className="app-version">Versão instalada: {appPackage.version}</small>
         </footer>
       </main>
 

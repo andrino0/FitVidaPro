@@ -135,7 +135,7 @@ button{cursor:pointer}
 .notification-update{margin:14px 0;padding:14px;border:1px solid #b8ef3b66;border-radius:12px;background:#b8ef3b12}
 .notification-update strong{display:block;color:#dff7ae;font-size:13px}
 .notification-update p{margin:6px 0 10px;color:#b9cbd7;font-size:12px}
-.notification-update{display:flex;justify-content:center;align-items:center;width:100%;margin:12px 0 2px;padding:0;border:0;background:transparent}.notification-update a{display:block;width:min(100%,260px);text-align:center;color:#10200a;background:#b8ef3b;text-decoration:none;font-weight:800;font-size:12px;padding:11px 16px;border-radius:10px;box-shadow:0 5px 16px #0002}.notification-update a:active{transform:scale(.98)}
+.notification-update{display:flex;justify-content:center;align-items:center;width:100%;margin:12px 0 2px;padding:0;border:0;background:transparent;text-align:center}.notification-update a{display:flex;justify-content:center;align-items:center;width:min(100%,260px);min-height:42px;margin:0 auto;text-align:center;color:#10283b;background:#11bfe9;border:1px solid #62dcf5;text-decoration:none;font-weight:800;font-size:13px;padding:11px 16px;border-radius:10px;box-shadow:0 5px 16px #0002}.notification-update a:active{transform:scale(.98)}
 .app-version{margin:18px 0 0;text-align:center;color:#8ca6b8;font-size:11px}
 
 

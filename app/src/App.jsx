@@ -260,8 +260,14 @@ export default function App() {
     const lastNotified = localStorage.getItem(`fitvidapro-last-update-notified-${session.user.id}`);
     const existingNotice = notifications.find(item => item.id === noticeId);
     if (existingNotice) {
-      if (existingNotice.url !== downloadUrl || existingNotice.downloadUrl !== downloadUrl) {
-        const corrected = notifications.map(item => item.id === noticeId ? { ...item, url: downloadUrl, downloadUrl } : item);
+      const corrected = notifications.map(item => item.id === noticeId ? {
+        ...item,
+        title: "Atualização disponível",
+        body: "A versão mais recente do FitVidaPro já está disponível. Toque no botão abaixo para baixar a atualização do APP.",
+        url: downloadUrl,
+        downloadUrl
+      } : item);
+      if (JSON.stringify(corrected) !== JSON.stringify(notifications)) {
         setNotifications(corrected);
         localStorage.setItem(`fitvidapro-notifications-${session.user.id}`, JSON.stringify(corrected));
       }

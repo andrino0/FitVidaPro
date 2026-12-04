@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build disparado para publicar a versão 1.0.18 com navegação do botão Voltar.
+# Build da versão 1.0.19: corrige a área segura superior em aparelhos Android.
 
 on:
   push:
@@ -92,9 +92,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.18
-          name: FitVidaPro v1.0.18
-          body: "Versão Android 1.0.18: corrige a exportação CSV e faz o botão Voltar do Android retornar ao menu inicial sem fechar o aplicativo."
+          tag_name: v1.0.19
+          name: FitVidaPro v1.0.19
+          body: "Versão Android 1.0.19: corrige a área segura superior para evitar que o cabeçalho fique atrás do relógio, da câmera e dos ícones do sistema. Mantém os ajustes anteriores, incluindo o botão Voltar e a identificação da versão no rodapé."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

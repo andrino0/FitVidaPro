@@ -1,4 +1,5 @@
 name: FitVidaPro Android Release
+# Build disparado para publicar a versão 1.0.18 com navegação do botão Voltar.
 
 on:
   push:

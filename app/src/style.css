@@ -175,7 +175,7 @@ button{cursor:pointer}
 
 
 /* Identificação discreta da versão instalada no rodapé do aplicativo */
-.app-site-footer .app-version{font-size:10px;letter-spacing:.04em;color:#8199aa;opacity:.95}
+.app-site-footer .app-version{display:block;margin:2px auto 0;padding:7px 13px;border:1px solid #31516a;border-radius:20px;background:#10283b;font-size:11px;font-weight:700;letter-spacing:.04em;color:#c7e6f5;opacity:1;text-align:center}
 
 
 /* Área segura superior reforçada para Motorola e Android com edge-to-edge.

@@ -91,9 +91,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.17
-          name: FitVidaPro v1.0.17
-          body: "Versão Android 1.0.17: corrige a exportação e o compartilhamento de CSV no Android."
+          tag_name: v1.0.18
+          name: FitVidaPro v1.0.18
+          body: "Versão Android 1.0.18: corrige a exportação CSV e faz o botão Voltar do Android retornar ao menu inicial sem fechar o aplicativo."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

@@ -172,3 +172,7 @@ button{cursor:pointer}
 .health-stats small{font-size:10px;color:#91a9bb;line-height:1.4}.health-stats strong{font:800 21px Manrope;color:#c7f36a}
 .health-secondary{margin:8px 0 16px}
 @media(max-width:560px){.health-fields{grid-template-columns:1fr}.health-module{padding-top:4px}.health-form,.barcode-form{padding:14px}.health-stats{grid-template-columns:1fr}.bottom-nav{overflow-x:auto;justify-content:flex-start}.nav-item{min-width:58px}.nav-item small{font-size:8px}}
+
+
+/* Identificação discreta da versão instalada no rodapé do aplicativo */
+.app-site-footer .app-version{font-size:10px;letter-spacing:.04em;color:#8199aa;opacity:.95}

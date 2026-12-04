@@ -401,6 +401,7 @@ export default function App() {
           <small>© 2026 FitVidaPro. Todos os direitos reservados.</small>
           <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>
           <small>Desenvolvido por Andrino Morales Botelho.</small>
+          <small className="app-version">FitVidaPro v{appPackage.version}</small>
         </footer>
       </main>
 

@@ -178,6 +178,10 @@ button{cursor:pointer}
 .app-site-footer .app-version{font-size:10px;letter-spacing:.04em;color:#8199aa;opacity:.95}
 
 
-/* Área segura superior: evita sobreposição com relógio, câmera e ícones do Android */
-.app-shell{padding-top:env(safe-area-inset-top,0px)}
-.topbar{top:env(safe-area-inset-top,0px)}
+/* Área segura superior reforçada para Motorola e Android com edge-to-edge.
+   O fallback evita que o cabeçalho fique atrás do relógio, câmera e bateria
+   quando o WebView informa safe-area-inset-top como zero. */
+@media(max-width:700px){
+  .app-shell{padding-top:max(env(safe-area-inset-top,0px),32px)}
+  .topbar{top:max(env(safe-area-inset-top,0px),32px)}
+}

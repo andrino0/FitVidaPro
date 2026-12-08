@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build da versão 1.0.24 com suporte a atualizações OTA via Capgo.
+# Build da versão 1.0.25 com correção da limpeza do aviso de atualização.
 
 on:
   push:
@@ -92,9 +92,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.24
-          name: FitVidaPro v1.0.24
-          body: "FitVidaPro 1.0.24: aviso de atualização pelo sininho personalizado com o primeiro nome do usuário e o número da nova versão. Dados existentes preservados."
+          tag_name: v1.0.25
+          name: FitVidaPro v1.0.25
+          body: "FitVidaPro 1.0.25: corrige a remoção automática de avisos antigos do sininho quando o aplicativo já está atualizado. Dados existentes preservados."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

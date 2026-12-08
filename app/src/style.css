@@ -244,3 +244,33 @@ button{cursor:pointer}
 .health-cancel-edit{width:100%;padding:11px;border:1px solid #456175;border-radius:10px;background:transparent;color:#c4d5e0;font-weight:700}
 .health-records article{align-items:flex-start}
 @media(max-width:420px){.health-record-actions{gap:5px}.health-record-actions button{padding:7px 9px;font-size:11px}}
+
+/* Navegação inferior fixa: sete opções visíveis sem rolagem horizontal */
+@media(max-width:560px){
+  .bottom-nav{
+    overflow:hidden;
+    justify-content:space-between;
+    padding-left:2px;
+    padding-right:2px;
+  }
+  .bottom-nav .nav-item{
+    flex:1 1 0;
+    min-width:0;
+    max-width:none;
+    gap:3px;
+    padding:5px 1px;
+  }
+  .bottom-nav .nav-item span{
+    font-size:18px;
+    line-height:1;
+  }
+  .bottom-nav .nav-item small{
+    width:100%;
+    min-width:0;
+    font-size:clamp(6.5px,2.05vw,8px);
+    line-height:1.05;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:center;
+  }
+}

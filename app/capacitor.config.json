@@ -4,6 +4,12 @@
   "webDir": "dist",
   "bundledWebRuntime": false,
   "plugins": {
+    "CapacitorUpdater": {
+      "appId": "com.andrino.fitvidapro",
+      "autoUpdate": "atBackground",
+      "version": "1.0.23",
+      "resetWhenUpdate": false
+    },
     "SplashScreen": {
       "launchShowDuration": 1200,
       "launchAutoHide": true,

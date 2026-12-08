@@ -7,7 +7,7 @@
     "CapacitorUpdater": {
       "appId": "com.andrino.fitvidapro",
       "autoUpdate": "atBackground",
-      "version": "1.0.27",
+      "version": "1.1.0",
       "resetWhenUpdate": false
     },
     "SplashScreen": {

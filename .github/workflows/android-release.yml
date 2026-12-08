@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build da versão 1.0.26 com correção da limpeza do aviso de atualização.
+# Build da versão 1.0.27 com gráficos de evolução e lembretes diários de hidratação.
 
 on:
   push:
@@ -92,9 +92,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.26
-          name: FitVidaPro v1.0.26
-          body: "FitVidaPro 1.0.26: adiciona painel de evolução com gráficos de peso, cintura e IMC, além de metas pessoais. Dados existentes preservados."
+          tag_name: v1.0.27
+          name: FitVidaPro v1.0.27
+          body: "FitVidaPro 1.0.27: painel de evolução com gráficos de peso, cintura e IMC e lembretes diários de hidratação às 09:00, 14:00 e 19:00. Dados existentes preservados."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

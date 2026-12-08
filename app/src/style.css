@@ -233,3 +233,14 @@ button{cursor:pointer}
 .water-reminder-button{display:block;width:100%;margin:8px 0 6px;padding:11px 13px;border:1px solid #267b91;border-radius:10px;background:#10394a;color:#d8f7ff;font-weight:800}
 .water-reminder-button:active{transform:translateY(1px)}
 .water-reminder-message{margin:7px 0;color:#b9ed9a;font-size:11px;line-height:1.5}
+
+
+/* Ações de edição e exclusão do histórico */
+.health-record-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.health-record-actions button{padding:8px 11px;border-radius:9px;font-size:12px;font-weight:800}
+.health-edit-button{background:#153c50;color:#bceeff;border:1px solid #28617b}
+.health-delete-button{background:#3a2028;color:#ffc1c8;border:1px solid #74404a}
+.health-form-actions{display:grid;gap:8px}
+.health-cancel-edit{width:100%;padding:11px;border:1px solid #456175;border-radius:10px;background:transparent;color:#c4d5e0;font-weight:700}
+.health-records article{align-items:flex-start}
+@media(max-width:420px){.health-record-actions{gap:5px}.health-record-actions button{padding:7px 9px;font-size:11px}}

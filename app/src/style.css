@@ -320,3 +320,19 @@ button{cursor:pointer}
 .profile-notification-preferences .water-reminder-schedule{
   margin:5px 0 0;
 }
+
+
+/* Apoio voluntário — mesmo conteúdo do site, adaptado ao aplicativo */
+.app-support-section{max-width:820px;margin:28px auto 22px;padding:22px;border:1px solid #29465b;border-radius:18px;background:#0d2234;display:grid;gap:14px;text-align:center}
+.app-support-section .support-icon{width:46px;height:46px;margin:0 auto;display:grid;place-items:center;border:1px solid #b8ef3b55;border-radius:50%;background:#b8ef3b12;color:#c7f36a;font-size:28px;line-height:1}
+.app-support-section .support-copy .eyebrow{color:#b8ef3b;font-size:10px;font-weight:800;letter-spacing:.12em}
+.app-support-section .support-copy h2{margin:5px 0 8px;color:#eef6fb;font:800 21px Manrope,sans-serif}
+.app-support-section .support-copy p{max-width:620px;margin:0 auto;color:#a8bbc8;font-size:12px;line-height:1.65}
+.app-support-section .support-highlight{display:block;margin-top:12px;color:#d8f7a1;font-size:13px}
+.app-support-section .pix-card{display:grid;justify-items:center;gap:10px;padding:17px;border:1px solid #31516a;border-radius:14px;background:#081b2a}
+.app-support-section .pix-label{color:#91a9bb;font-size:10px;font-weight:800;letter-spacing:.1em}
+.app-support-section .pix-number{color:#f2f8fb;font:800 22px Manrope,sans-serif;letter-spacing:.04em}
+.app-support-section .pix-copy-button{width:min(100%,260px);min-height:42px;border:0;border-radius:10px;background:#b8ef3b;color:#10200a;font-size:12px;font-weight:800;padding:11px 16px}
+.app-support-section .pix-card small{max-width:540px;color:#8199aa;font-size:10px;line-height:1.6}
+.app-support-section .support-thanks{margin:0;color:#a9bdca;font-size:11px;line-height:1.5}
+@media(max-width:560px){.app-support-section{margin:24px 0 18px;padding:16px;gap:12px}.app-support-section .support-copy h2{font-size:19px}.app-support-section .pix-card{padding:14px}}

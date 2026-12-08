@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build oficial da versão 1.1.6 com integração OneSignal e Firebase FCM.
+# Build oficial da versão 1.1.7 com integração OneSignal e Firebase FCM.
 
 on:
   push:
@@ -62,8 +62,8 @@ jobs:
           npx cap sync android
           test -s android/app/google-services.json
           sed -i '/<manifest /a\    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />' android/app/src/main/AndroidManifest.xml
-          sed -i -E 's/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode 1106/' android/app/build.gradle
-          sed -i -E "s/^[[:space:]]*versionName[[:space:]]+['\"][^'\"]+['\"]/        versionName '1.1.6'/" android/app/build.gradle
+          sed -i -E 's/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode 1107/' android/app/build.gradle
+          sed -i -E "s/^[[:space:]]*versionName[[:space:]]+['\"][^'\"]+['\"]/        versionName '1.1.7'/" android/app/build.gradle
           grep -nE 'versionCode|versionName' android/app/build.gradle
 
       - name: Configurar assinatura permanente
@@ -89,7 +89,7 @@ jobs:
       - name: Disponibilizar APK de teste
         uses: actions/upload-artifact@v4
         with:
-          name: FitVidaPro-Android-1.1.6
+          name: FitVidaPro-Android-1.1.7
           path: app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -100,9 +100,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.1.6
-          name: FitVidaPro v1.1.6
-          body: "FitVidaPro 1.1.6: vinculação de cada aparelho à conta do usuário no OneSignal para notificações em múltiplos dispositivos. Dados existentes preservados."
+          tag_name: v1.1.7
+          name: FitVidaPro v1.1.7
+          body: "FitVidaPro 1.1.7: corrige a navegação do menu inferior para alinhar o início de cada seção abaixo do cabeçalho. Dados existentes preservados."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

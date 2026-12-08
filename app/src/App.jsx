@@ -151,6 +151,29 @@ export default function App() {
   }, []);
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+
+  // Vincula cada instalação à conta Supabase. O mesmo usuário pode ter vários aparelhos.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform() || authLoading) return;
+    let cancelled = false;
+    const syncOneSignalUser = async () => {
+      try {
+        if (fitvidaProOneSignalInit) await fitvidaProOneSignalInit;
+        if (cancelled) return;
+        if (session?.user?.id) {
+          await OneSignal.login(session.user.id);
+          console.info("FitVidaPro: aparelho associado à conta OneSignal.");
+        } else {
+          await OneSignal.logout();
+          console.info("FitVidaPro: associação OneSignal encerrada neste aparelho.");
+        }
+      } catch (error) {
+        console.warn("Não foi possível sincronizar a conta com o OneSignal:", error);
+      }
+    };
+    syncOneSignalUser();
+    return () => { cancelled = true; };
+  }, [session?.user?.id, authLoading]);
   const [data, setData] = useState(initialData);
   const [active, setActive] = useState("inicio");
   const [profileName, setProfileName] = useState("");

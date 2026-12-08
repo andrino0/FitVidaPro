@@ -94,7 +94,7 @@ jobs:
         with:
           tag_name: v1.0.24
           name: FitVidaPro v1.0.24
-          body: "FitVidaPro 1.0.24: inclui suporte ao atualizador OTA Capgo, mantendo o aviso de atualização pelo sininho e os dados existentes."
+          body: "FitVidaPro 1.0.24: aviso de atualização pelo sininho personalizado com o primeiro nome do usuário e o número da nova versão. Dados existentes preservados."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

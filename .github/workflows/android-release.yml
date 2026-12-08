@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build da versão 1.0.27 com gráficos de evolução e lembretes diários de hidratação.
+# Build oficial da versão 1.1.0 com correção do menu inferior.
 
 on:
   push:
@@ -58,6 +58,9 @@ jobs:
           node scripts/generate-android-icons.mjs
           npx cap sync android
           sed -i '/<manifest /a\    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />' android/app/src/main/AndroidManifest.xml
+          sed -i -E 's/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode 1100/' android/app/build.gradle
+          sed -i -E "s/^[[:space:]]*versionName[[:space:]]+['\"][^'\"]+['\"]/        versionName '1.1.0'/" android/app/build.gradle
+          grep -nE 'versionCode|versionName' android/app/build.gradle
 
       - name: Configurar assinatura permanente
         working-directory: app
@@ -82,7 +85,7 @@ jobs:
       - name: Disponibilizar APK de teste
         uses: actions/upload-artifact@v4
         with:
-          name: FitVidaPro-Android-release
+          name: FitVidaPro-Android-1.1.0
           path: app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -93,9 +96,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.27
-          name: FitVidaPro v1.0.27
-          body: "FitVidaPro 1.0.27: painel de evolução com gráficos de peso, cintura e IMC e lembretes diários de hidratação às 09:00, 14:00 e 19:00. Dados existentes preservados."
+          tag_name: v1.1.0
+          name: FitVidaPro v1.1.0
+          body: "FitVidaPro 1.1.0: correção do menu inferior para exibir os sete itens sem rolagem horizontal. Dados existentes preservados."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

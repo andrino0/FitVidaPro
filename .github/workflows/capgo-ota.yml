@@ -1,0 +1,58 @@
+name: FitVidaPro Capgo OTA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/**"
+      - "app/public/**"
+      - "app/package.json"
+      - "app/package-lock.json"
+      - "app/capacitor.config.json"
+      - ".github/workflows/capgo-ota.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fitvidapro-capgo-production
+  cancel-in-progress: true
+
+jobs:
+  publish-ota:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        working-directory: app
+        run: npm install --no-audit --no-fund
+
+      - name: Gerar pacote web
+        working-directory: app
+        run: npm run build
+
+      - name: Publicar atualização OTA no Capgo
+        working-directory: app
+        env:
+          CAPGO_TOKEN: ${{ secrets.CAPGO_TOKEN }}
+        run: |
+          if [ -z "$CAPGO_TOKEN" ]; then
+            echo "::error::Falta cadastrar o segredo CAPGO_TOKEN em Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npx --yes @capgo/cli@latest bundle upload \
+            --apikey "$CAPGO_TOKEN" \
+            --path ./dist \
+            --channel production \
+            --auto-bump patch \
+            --delta \
+            --fail-on-incompatible \
+            --comment "FitVidaPro OTA publicado pelo GitHub Actions"

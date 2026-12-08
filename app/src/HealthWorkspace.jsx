@@ -67,6 +67,43 @@ const MODULES = {
 const today = () => new Date().toISOString().slice(0, 10);
 const number = value => Number(value || 0);
 const fmt = value => number(value).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+const dateLabel = value => {
+  if (!value) return "—";
+  const [year, month, day] = String(value).slice(0, 10).split("-");
+  return day && month ? day + "/" + month : "—";
+};
+
+function TrendChart({ title, unit, points, color, emptyText }) {
+  const valid = points.filter(point => Number.isFinite(point.value));
+  if (!valid.length) return <article className="trend-card"><div className="trend-title"><strong>{title}</strong><span>—</span></div><p className="trend-empty">{emptyText}</p></article>;
+  const values = valid.map(point => point.value);
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const spread = high - low || Math.max(Math.abs(high) * 0.08, 1);
+  const min = low - spread * 0.18;
+  const max = high + spread * 0.18;
+  const coords = valid.map((point, index) => ({
+    ...point,
+    x: valid.length === 1 ? 160 : 16 + index * (288 / (valid.length - 1)),
+    y: 92 - ((point.value - min) / (max - min)) * 72
+  }));
+  const line = coords.map(point => point.x + "," + point.y).join(" ");
+  const latest = valid[valid.length - 1];
+  const first = valid[0];
+  const change = latest.value - first.value;
+  return <article className="trend-card">
+    <div className="trend-title"><strong>{title}</strong><span>{fmt(latest.value)} {unit}</span></div>
+    <svg className="trend-chart" viewBox="0 0 320 116" role="img" aria-label={title + ": " + valid.map(point => dateLabel(point.date) + " " + fmt(point.value) + " " + unit).join(", ")}>
+      <line x1="12" y1="100" x2="308" y2="100" stroke="#31516a" strokeWidth="1"/>
+      <polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+      {coords.map((point,index) => <circle key={point.id || index} cx={point.x} cy={point.y} r="4" fill={color} stroke="#0d2234" strokeWidth="2"><title>{dateLabel(point.date)}: {fmt(point.value)} {unit}</title></circle>)}
+      <text x="12" y="113" fill="#8199aa" fontSize="9">{dateLabel(first.date)}</text>
+      <text x="308" y="113" fill="#8199aa" fontSize="9" textAnchor="end">{dateLabel(latest.date)}</text>
+    </svg>
+    <small className="trend-change">{valid.length === 1 ? "Mais um registro para mostrar a tendência." : "Variação no período: " + (change > 0 ? "+" : "") + fmt(change) + " " + unit}</small>
+  </article>;
+}
+
 
 export default function HealthWorkspace({ module, userId }) {
   const config = MODULES[module];
@@ -102,6 +139,19 @@ export default function HealthWorkspace({ module, userId }) {
   const goal = goalRecord?.payload || null;
   const latestMeasurement = records.find(row => row.category === "evolucao" && row.payload?.peso && row.payload?.registro_tipo !== "meta");
   const currentWeight = number(latestMeasurement?.payload?.peso);
+  const measurementHistory = records
+    .filter(row => row.category === "evolucao" && row.payload?.registro_tipo !== "meta" && (number(row.payload?.peso) > 0 || number(row.payload?.cintura) > 0))
+    .map(row => ({ ...row, measurementDate: row.payload?.data || row.created_at?.slice(0, 10) }))
+    .sort((a, b) => String(a.measurementDate).localeCompare(String(b.measurementDate)));
+  const knownHeight = [...measurementHistory].reverse().find(row => number(row.payload?.altura) > 0)?.payload?.altura;
+  const weightPoints = measurementHistory.filter(row => number(row.payload?.peso) > 0).map(row => ({ id: row.id, date: row.measurementDate, value: number(row.payload.peso) }));
+  const waistPoints = measurementHistory.filter(row => number(row.payload?.cintura) > 0).map(row => ({ id: row.id, date: row.measurementDate, value: number(row.payload.cintura) }));
+  const bmiPoints = measurementHistory.filter(row => number(row.payload?.peso) > 0 && number(row.payload?.altura || knownHeight) > 0).map(row => ({
+    id: row.id,
+    date: row.measurementDate,
+    value: number(row.payload.peso) / Math.pow(number(row.payload.altura || knownHeight) / 100, 2)
+  }));
+
   const goalTarget = number(goal?.peso_meta);
   const goalStart = number(goal?.peso_inicial);
   const goalProgress = goal && currentWeight && goalStart !== goalTarget
@@ -260,6 +310,21 @@ export default function HealthWorkspace({ module, userId }) {
       <small>Consulta ao banco aberto Open Food Facts. Confira os dados do rótulo antes de registrar.</small>
     </form>}
     {module === "evolucao" && form.peso && form.altura && number(form.altura) > 0 && <div className="bmi-card"><span>IMC estimado para esta medição</span><strong>{fmt(number(form.peso) / Math.pow(number(form.altura) / 100, 2))}</strong><small>O IMC é uma referência de triagem e não avalia sozinho a saúde individual.</small></div>}
+
+    {module === "evolucao" && <section className="evolution-dashboard">
+      <div className="evolution-dashboard-heading"><span className="eyebrow">ACOMPANHAMENTO VISUAL</span><h2>Sua evolução em gráficos</h2><p>Os gráficos são montados com as medições já salvas na sua conta.</p></div>
+      <div className="evolution-summary">
+        <article><small>Último peso</small><strong>{weightPoints.length ? fmt(weightPoints[weightPoints.length - 1].value) + " kg" : "—"}</strong></article>
+        <article><small>Última cintura</small><strong>{waistPoints.length ? fmt(waistPoints[waistPoints.length - 1].value) + " cm" : "—"}</strong></article>
+        <article><small>Último IMC</small><strong>{bmiPoints.length ? fmt(bmiPoints[bmiPoints.length - 1].value) : "—"}</strong></article>
+      </div>
+      <div className="trend-grid">
+        <TrendChart title="Peso corporal" unit="kg" points={weightPoints} color="#b8ef3b" emptyText="Registre seu peso para iniciar este gráfico." />
+        <TrendChart title="Medida da cintura" unit="cm" points={waistPoints} color="#11bfe9" emptyText="Informe a cintura em uma medição para acompanhar." />
+        <TrendChart title="Índice de massa corporal (IMC)" unit="pontos" points={bmiPoints} color="#c39bff" emptyText="Informe peso e altura para calcular o IMC." />
+      </div>
+      <p className="evolution-footnote">O IMC é calculado com a altura informada nas medições (ou a última altura registrada). É um indicador geral, não um diagnóstico nem uma avaliação completa da saúde.</p>
+    </section>}
     {module === "evolucao" && <section className="goal-card">
       <div className="goal-heading"><span className="eyebrow">SEU OBJETIVO PESSOAL</span><h2>Defina sua meta</h2><p>Escolha o que deseja alcançar. O FitVidaPro acompanhará seu progresso junto com suas medições.</p></div>
       <form className="goal-form" onSubmit={saveGoal}>

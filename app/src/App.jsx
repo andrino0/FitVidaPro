@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Capacitor } from "@capacitor/core";
 import { App as CapacitorApp } from "@capacitor/app";
+import { LocalNotifications } from "@capacitor/local-notifications";
 import appPackage from "../package.json";
 import HealthWorkspace from "./HealthWorkspace.jsx";
 
@@ -147,6 +148,7 @@ export default function App() {
   const [latestRelease, setLatestRelease] = useState(null);
   const [notificationsReady, setNotificationsReady] = useState(false);
   const [notificationsOwnerId, setNotificationsOwnerId] = useState(null);
+  const [waterReminderMessage, setWaterReminderMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -299,6 +301,56 @@ export default function App() {
     localStorage.setItem(`fitvidapro-notifications-${session.user.id}`, JSON.stringify(next));
   }, [session?.user?.id, notificationsReady, notificationsOwnerId, latestRelease, notificationSettings.enabled, notificationSettings.updates, notifications]);
 
+
+  async function scheduleWaterReminders() {
+    if (!Capacitor.isNativePlatform()) return;
+    const permission = await LocalNotifications.checkPermissions();
+    if (permission.display !== "granted") return;
+    if (Capacitor.getPlatform() === "android") {
+      await LocalNotifications.createChannel({
+        id: "water-reminders",
+        name: "Lembretes de hidratação",
+        description: "Lembretes diários para beber água",
+        importance: 4,
+        visibility: 1,
+        vibration: true
+      });
+    }
+    await LocalNotifications.cancel({ notifications: [900, 1400, 1900].map(id => ({ id })) });
+    if (!notificationSettings.enabled || !notificationSettings.water) return;
+    await LocalNotifications.schedule({
+      notifications: [
+        { id: 900, title: "Hora de beber água! 💧", body: "Faça uma pausa para se hidratar. Registre sua água no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 9, minute: 0 }, every: "day", allowWhileIdle: true } },
+        { id: 1400, title: "Vamos beber água? 💧", body: "Sua hidratação merece atenção. Beba água e atualize seu registro no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 14, minute: 0 }, every: "day", allowWhileIdle: true } },
+        { id: 1900, title: "Feche o dia hidratado! 💧", body: "Lembre-se de beber água e registrar seu consumo no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 19, minute: 0 }, every: "day", allowWhileIdle: true } }
+      ]
+    });
+  }
+
+  async function enableWaterReminders() {
+    setWaterReminderMessage("");
+    if (!Capacitor.isNativePlatform()) {
+      setWaterReminderMessage("Os lembretes programados funcionam no aplicativo instalado no Android.");
+      return;
+    }
+    try {
+      let permission = await LocalNotifications.checkPermissions();
+      if (permission.display !== "granted") permission = await LocalNotifications.requestPermissions();
+      if (permission.display !== "granted") {
+        setWaterReminderMessage("Permita as notificações do FitVidaPro nas configurações do Android para receber os lembretes.");
+        return;
+      }
+      const next = { ...notificationSettings, enabled: true, water: true };
+      setNotificationSettings(next);
+      localStorage.setItem(`fitvidapro-notification-settings-${session.user.id}`, JSON.stringify(next));
+      await scheduleWaterReminders();
+      setWaterReminderMessage("Pronto! Lembretes diários programados para 09:00, 14:00 e 19:00.");
+    } catch (error) {
+      console.error("Falha ao programar lembretes de água:", error);
+      setWaterReminderMessage("Não foi possível programar os lembretes. Verifique a permissão de notificações do Android.");
+    }
+  }
+
   function update(patch) {
     if (!session?.user) return;
     setData(current => {
@@ -329,12 +381,29 @@ export default function App() {
 
   function clearNotifications() { saveNotifications([]); }
 
-  function changeNotificationSetting(key, value) {
+  async function changeNotificationSetting(key, value) {
     const next = { ...notificationSettings, [key]: value };
     setNotificationSettings(next);
     localStorage.setItem(`fitvidapro-notification-settings-${session.user.id}`, JSON.stringify(next));
+    if (key === "water" || key === "enabled") {
+      if (!next.enabled || !next.water) {
+        try { await LocalNotifications.cancel({ notifications: [900, 1400, 1900].map(id => ({ id })) }); } catch (error) { console.warn("Não foi possível cancelar lembretes de água:", error); }
+      } else {
+        try { await scheduleWaterReminders(); } catch (error) { console.warn("Não foi possível atualizar lembretes de água:", error); }
+      }
+    }
   }
 
+  useEffect(() => {
+    if (!session?.user?.id || !notificationsReady || notificationsOwnerId !== session.user.id || !Capacitor.isNativePlatform()) return;
+    if (!notificationSettings.enabled || !notificationSettings.water) {
+      LocalNotifications.cancel({ notifications: [900, 1400, 1900].map(id => ({ id })) }).catch(() => {});
+      return;
+    }
+    LocalNotifications.checkPermissions().then(permission => {
+      if (permission.display === "granted") return scheduleWaterReminders();
+    }).catch(error => console.warn("Não foi possível verificar permissão dos lembretes:", error));
+  }, [session?.user?.id, notificationsReady, notificationsOwnerId, notificationSettings.enabled, notificationSettings.water]);
   async function signOut() {
     await supabase.auth.signOut();
     setActive("inicio");
@@ -364,7 +433,7 @@ export default function App() {
           <div className="notification-tools"><button onClick={markAllRead}>Marcar todas como lidas</button><button onClick={clearNotifications}>Limpar histórico</button></div>
           
           {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p>{item.category === "update" && <div className="notification-update"><a href={item.downloadUrl || item.url} target="_blank" rel="noreferrer" download>Baixe aqui!!!</a></div>}</div></article>)}</div>}
-          <div className="notification-preferences"><h3>Preferências de avisos</h3><label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>
+          <div className="notification-preferences"><h3>Preferências de avisos</h3><p className="water-reminder-schedule">Hidratação diária: 09:00 • 14:00 • 19:00</p><button className="water-reminder-button" onClick={enableWaterReminders}>Programar lembretes de água</button>{waterReminderMessage && <p className="water-reminder-message" role="status">{waterReminderMessage}</p>}<label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>
           <p className="app-version">Versão instalada: {appPackage.version}</p>
         </section>
       </div>}

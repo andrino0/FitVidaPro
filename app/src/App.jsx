@@ -501,14 +501,18 @@ export default function App() {
   function navigateToSection(sectionId) {
     setActive(sectionId);
     setNotificationsOpen(false);
-    // Aguarda o React renderizar a seção escolhida e então posiciona o início
-    // do conteúdo no topo visível, inclusive no WebView Android.
+    // Aguarda a seção escolhida aparecer e a posiciona logo abaixo do cabeçalho fixo.
+    // Assim, o título e a primeira linha nunca ficam escondidos atrás da barra superior.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        const content = document.querySelector(".content");
-        if (!content) return;
-        const targetTop = content.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+        requestAnimationFrame(() => {
+          const target = document.querySelector(".health-module, .module-placeholder, .welcome");
+          if (!target) return;
+          const header = document.querySelector(".topbar");
+          const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+          const targetTop = window.scrollY + target.getBoundingClientRect().top - headerBottom;
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+        });
       });
     });
   }

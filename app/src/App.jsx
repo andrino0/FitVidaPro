@@ -570,7 +570,7 @@ export default function App() {
               <button className="quick-card" onClick={() => navigateToSection("alimentacao")}><span className="quick-icon food">◉</span><strong>Alimentação</strong><small>Refeições e nutrientes</small><b>→</b></button>
               <button className="quick-card" onClick={() => navigateToSection("atividade")}><span className="quick-icon move">✳</span><strong>Atividade física</strong><small>Exercícios e movimento</small><b>→</b></button>
               <button className="quick-card" onClick={() => navigateToSection("evolucao")}><span className="quick-icon progress">↗</span><strong>Minha evolução</strong><small>Peso e medidas</small><b>→</b></button>
-              <button className="quick-card" onClick={() => navigateToSection("habitos")><span className="quick-icon habits">♡</span><strong>Hábitos e bem-estar</strong><small>Água, sono e objetivos</small><b>→</b></button>
+              <button className="quick-card" onClick={() => navigateToSection("habitos")}><span className="quick-icon habits">♡</span><strong>Hábitos e bem-estar</strong><small>Água, sono e objetivos</small><b>→</b></button>
             </div>
           </section>
           <p className="privacy-note">Sua conta está conectada. Seus registros são vinculados à sua conta e sincronizados pelo FitVidaPro.</p>

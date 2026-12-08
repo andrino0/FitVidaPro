@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Capacitor } from "@capacitor/core";
 import { App as CapacitorApp } from "@capacitor/app";
@@ -498,23 +498,36 @@ export default function App() {
       if (permission.display === "granted") return scheduleWaterReminders();
     }).catch(error => console.warn("Não foi possível verificar permissão dos lembretes:", error));
   }, [session?.user?.id, notificationsReady, notificationsOwnerId, notificationSettings.enabled, notificationSettings.water]);
+  // Após cada troca de menu, alinha o começo exato da área escolhida abaixo do cabeçalho fixo.
+  // O efeito roda depois que o React já atualizou o conteúdo, evitando medir a seção anterior.
+  useLayoutEffect(() => {
+    if (!session?.user?.id) return undefined;
+    let firstFrame = 0;
+    let secondFrame = 0;
+    firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const selector = active === "inicio"
+          ? ".content .welcome"
+          : active === "perfil"
+            ? ".content .module-placeholder"
+            : ".content .health-module";
+        const target = document.querySelector(selector);
+        if (!target) return;
+        const header = document.querySelector(".topbar");
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+        const targetTop = window.scrollY + target.getBoundingClientRect().top - headerBottom - 8;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      });
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [active, session?.user?.id]);
+
   function navigateToSection(sectionId) {
     setActive(sectionId);
     setNotificationsOpen(false);
-    // Aguarda a seção escolhida aparecer e a posiciona logo abaixo do cabeçalho fixo.
-    // Assim, o título e a primeira linha nunca ficam escondidos atrás da barra superior.
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          const target = document.querySelector(".health-module, .module-placeholder, .welcome");
-          if (!target) return;
-          const header = document.querySelector(".topbar");
-          const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-          const targetTop = window.scrollY + target.getBoundingClientRect().top - headerBottom;
-          window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
-        });
-      });
-    });
   }
 
   async function signOut() {

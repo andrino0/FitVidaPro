@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 const PIX_KEY = "53991086944";
-const APP_DOWNLOAD_URL = "https://github.com/andrino0/FitVidaPro/releases/latest/download/FitVidaPro.apk";
+const APP_DOWNLOAD_URL = "https://is.gd/appfitvidapro";
 
 const features = [
   { icon: "▦", title: "Leitor de código de barras", tag: "Mais praticidade", text: "Registre alimentos industrializados com rapidez e consulte suas informações nutricionais." },
@@ -113,13 +113,14 @@ function App() {
       <section className="download-section" id="download">
         <div className="eyebrow">APLICATIVO ANDROID</div>
         <h2>Leve o FitVidaPro com você, hoje mesmo.</h2>
-        <p className="download-version">Versão 1.0.24 para Android</p>
+        <p className="download-version">Versão 1.1.1 para Android</p>
         <a className="button-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">↓ Baixe o APP FitVidaPro Aqui!!!</a>
       </section>
 
       <SupportSection />
 
       <footer className="site-footer" id="sobre">
+        <small>Versão disponível: 1.1.1</small>
         <small>© 2026 FitVidaPro. Todos os direitos reservados.</small>
         <small>Informações educativas. O aplicativo não substitui orientação médica, nutricional ou de outros profissionais de saúde.</small>
         <small>Desenvolvido por Andrino Morales Botelho.</small>

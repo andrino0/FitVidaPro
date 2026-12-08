@@ -23,10 +23,12 @@ jobs:
   publish-ota:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar código
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Baixar código sem Git (compatível com repositório SHA-256)
+        run: |
+          curl -fL https://codeload.github.com/andrino0/FitVidaPro/tar.gz/refs/heads/main -o source.tar.gz
+          mkdir source
+          tar -xzf source.tar.gz --strip-components=1 -C source
+          cp -a source/. .
 
       - name: Configurar Node.js
         uses: actions/setup-node@v4

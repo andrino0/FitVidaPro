@@ -289,3 +289,34 @@ button{cursor:pointer}
     text-align:center;
   }
 }
+
+
+/* Preferências de notificações dentro do menu Perfil */
+.profile-notification-preferences{
+  width:100%;
+  margin:22px 0 8px;
+  padding:18px;
+  border:1px solid #29465b;
+  border-radius:16px;
+  background:#0d2234;
+}
+.profile-notification-preferences h2{
+  margin:0;
+  color:#eef6fb;
+  font:800 17px Manrope,sans-serif;
+}
+.profile-notification-preferences>p:not(.water-reminder-schedule):not(.water-reminder-message){
+  margin:0;
+  color:#9db1c0;
+  font-size:12px;
+  line-height:1.5;
+}
+.profile-notification-preferences .water-reminder-button{
+  margin:5px 0;
+}
+.profile-notification-preferences label{
+  min-height:34px;
+}
+.profile-notification-preferences .water-reminder-schedule{
+  margin:5px 0 0;
+}

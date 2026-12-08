@@ -1,8 +1,18 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { SplashScreen } from "@capacitor/splash-screen";
+import { Capacitor } from "@capacitor/core";
+import { CapacitorUpdater } from "@capgo/capacitor-updater";
 import App from "./App.jsx";
 import "./style.css";
+
+// Confirma imediatamente que o JavaScript iniciou corretamente.
+// O Capgo usa essa confirmação para evitar manter uma atualização defeituosa.
+if (Capacitor.isNativePlatform()) {
+  CapacitorUpdater.notifyAppReady().catch(error => {
+    console.warn("Não foi possível confirmar a inicialização do atualizador:", error);
+  });
+}
 
 class AppErrorBoundary extends React.Component {
   constructor(props) {

@@ -320,9 +320,9 @@ export default function App() {
     if (!notificationSettings.enabled || !notificationSettings.water) return;
     await LocalNotifications.schedule({
       notifications: [
-        { id: 900, title: "Hora de beber água! 💧", body: "Faça uma pausa para se hidratar. Registre sua água no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 9, minute: 0 }, every: "day", allowWhileIdle: true } },
-        { id: 1400, title: "Vamos beber água? 💧", body: "Sua hidratação merece atenção. Beba água e atualize seu registro no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 14, minute: 0 }, every: "day", allowWhileIdle: true } },
-        { id: 1900, title: "Feche o dia hidratado! 💧", body: "Lembre-se de beber água e registrar seu consumo no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 19, minute: 0 }, every: "day", allowWhileIdle: true } }
+        { id: 900, title: "Hora de beber água! 💧", body: "Faça uma pausa para se hidratar. Registre sua água no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 9, minute: 0 }, allowWhileIdle: true } },
+        { id: 1400, title: "Vamos beber água? 💧", body: "Sua hidratação merece atenção. Beba água e atualize seu registro no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 14, minute: 0 }, allowWhileIdle: true } },
+        { id: 1900, title: "Feche o dia hidratado! 💧", body: "Lembre-se de beber água e registrar seu consumo no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 19, minute: 0 }, allowWhileIdle: true } }
       ]
     });
   }

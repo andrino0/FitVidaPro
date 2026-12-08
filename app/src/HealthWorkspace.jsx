@@ -77,6 +77,8 @@ export default function HealthWorkspace({ module, userId }) {
   const [message, setMessage] = useState("");
   const [barcode, setBarcode] = useState("");
   const [barcodeBusy, setBarcodeBusy] = useState(false);
+  const [goalForm, setGoalForm] = useState({ objetivo: "emagrecer", peso_inicial: "", peso_meta: "" });
+  const [goalSaving, setGoalSaving] = useState(false);
 
   async function load() {
     setBusy(true);
@@ -95,6 +97,23 @@ export default function HealthWorkspace({ module, userId }) {
     setMessage("");
     load();
   }, [module, userId]);
+
+  const goalRecord = records.find(row => row.category === "evolucao" && row.payload?.registro_tipo === "meta");
+  const goal = goalRecord?.payload || null;
+  const latestMeasurement = records.find(row => row.category === "evolucao" && row.payload?.peso && row.payload?.registro_tipo !== "meta");
+  const currentWeight = number(latestMeasurement?.payload?.peso);
+  const goalTarget = number(goal?.peso_meta);
+  const goalStart = number(goal?.peso_inicial);
+  const goalProgress = goal && currentWeight && goalStart !== goalTarget
+    ? Math.max(0, Math.min(100, Math.round((goal.objetivo === "ganhar" ? currentWeight - goalStart : goalStart - currentWeight) / (goal.objetivo === "ganhar" ? goalTarget - goalStart : goalStart - goalTarget) * 100)))
+    : goal && currentWeight && goal.objetivo === "manter" && goalTarget > 0
+      ? Math.max(0, 100 - Math.round(Math.abs(currentWeight - goalTarget) * 10))
+      : 0;
+
+  useEffect(() => {
+    if (module !== "evolucao" || !goal) return;
+    setGoalForm({ objetivo: goal.objetivo || "emagrecer", peso_inicial: String(goal.peso_inicial || ""), peso_meta: String(goal.peso_meta || "") });
+  }, [module, goalRecord?.id]);
 
   const totals = useMemo(() => {
     const day = today();
@@ -123,6 +142,36 @@ export default function HealthWorkspace({ module, userId }) {
       setMessage("Registro salvo e sincronizado na sua conta.");
     }
     setSaving(false);
+  }
+
+  async function saveGoal(event) {
+    event.preventDefault();
+    const start = number(goalForm.peso_inicial);
+    const target = number(goalForm.peso_meta);
+    if (start <= 0 || target <= 0) {
+      setMessage("Informe seu peso inicial e seu peso desejado para salvar a meta.");
+      return;
+    }
+    if (goalForm.objetivo === "emagrecer" && target >= start) {
+      setMessage("Para emagrecer, o peso desejado precisa ser menor que o peso inicial.");
+      return;
+    }
+    if (goalForm.objetivo === "ganhar" && target <= start) {
+      setMessage("Para ganhar massa, informe um peso desejado maior que o peso inicial.");
+      return;
+    }
+    setGoalSaving(true);
+    setMessage("");
+    const payload = { registro_tipo: "meta", objetivo: goalForm.objetivo, peso_inicial: String(start), peso_meta: String(target), data: today() };
+    const { data, error } = await supabase.from("health_records")
+      .insert({ user_id: userId, category: "evolucao", payload })
+      .select("id, category, payload, created_at").single();
+    if (error) setMessage("Não foi possível salvar sua meta: " + error.message);
+    else {
+      setRecords(current => [data, ...current]);
+      setMessage("Sua meta pessoal foi salva na sua conta e ficará disponível nos próximos acessos.");
+    }
+    setGoalSaving(false);
   }
 
   async function remove(id) {
@@ -211,6 +260,16 @@ export default function HealthWorkspace({ module, userId }) {
       <small>Consulta ao banco aberto Open Food Facts. Confira os dados do rótulo antes de registrar.</small>
     </form>}
     {module === "evolucao" && form.peso && form.altura && number(form.altura) > 0 && <div className="bmi-card"><span>IMC estimado para esta medição</span><strong>{fmt(number(form.peso) / Math.pow(number(form.altura) / 100, 2))}</strong><small>O IMC é uma referência de triagem e não avalia sozinho a saúde individual.</small></div>}
+    {module === "evolucao" && <section className="goal-card">
+      <div className="goal-heading"><span className="eyebrow">SEU OBJETIVO PESSOAL</span><h2>Defina sua meta</h2><p>Escolha o que deseja alcançar. O FitVidaPro acompanhará seu progresso junto com suas medições.</p></div>
+      <form className="goal-form" onSubmit={saveGoal}>
+        <label>Meu objetivo<select value={goalForm.objetivo} onChange={e => setGoalForm(current => ({ ...current, objetivo: e.target.value }))}><option value="emagrecer">Emagrecer</option><option value="manter">Manter o peso</option><option value="ganhar">Ganhar peso / massa muscular</option></select></label>
+        <div className="goal-fields"><label>Peso inicial (kg)<input type="number" min="1" step="0.1" value={goalForm.peso_inicial} onChange={e => setGoalForm(current => ({ ...current, peso_inicial: e.target.value }))} placeholder="Ex.: 90" required /></label><label>Peso desejado (kg)<input type="number" min="1" step="0.1" value={goalForm.peso_meta} onChange={e => setGoalForm(current => ({ ...current, peso_meta: e.target.value }))} placeholder="Ex.: 80" required /></label></div>
+        <button className="health-submit" disabled={goalSaving}>{goalSaving ? "Salvando meta..." : goal ? "Atualizar minha meta" : "Salvar minha meta"}</button>
+      </form>
+      {goal && <div className="goal-progress"><div className="goal-progress-heading"><strong>{goal.objetivo === "emagrecer" ? "Meta de emagrecimento" : goal.objetivo === "ganhar" ? "Meta de ganho de peso" : "Meta de manutenção"}</strong><span>{currentWeight ? fmt(currentWeight) + " kg atual" : "Registre seu peso"}</span></div><div className="goal-track"><span style={{ width: `${goalProgress}%` }} /></div><div className="goal-progress-footer"><span>Início: {fmt(goalStart)} kg</span><strong>{goalProgress}%</strong><span>Meta: {fmt(goalTarget)} kg</span></div><small>{currentWeight ? "Progresso calculado com base na última medição salva." : "Salve sua primeira medição de peso para acompanhar o progresso."}</small></div>}
+      <p className="goal-disclaimer">As metas são referências pessoais, não prescrições médicas. Escolha objetivos realistas e procure orientação profissional quando necessário.</p>
+    </section>}
     <form className="health-form" onSubmit={save}>
       <div className="health-fields">
         {config.fields.map(([key, label, type, options]) => <label key={key}>{label}

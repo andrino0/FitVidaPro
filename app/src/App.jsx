@@ -342,6 +342,26 @@ export default function App() {
     });
   }
 
+  async function requestNotificationPermission() {
+    setWaterReminderMessage("");
+    if (!Capacitor.isNativePlatform()) {
+      setWaterReminderMessage("A autorização de notificações está disponível no aplicativo instalado no Android.");
+      return;
+    }
+    try {
+      const pushGranted = await OneSignal.Notifications.requestPermission(false);
+      let localPermission = await LocalNotifications.checkPermissions();
+      if (localPermission.display !== "granted") localPermission = await LocalNotifications.requestPermissions();
+      const granted = Boolean(pushGranted) || localPermission.display === "granted";
+      setWaterReminderMessage(granted
+        ? "Permissão concedida! Você pode escolher abaixo quais avisos deseja receber."
+        : "A permissão não foi concedida. Ative as notificações nas configurações do Android: Apps > FitVidaPro > Notificações.");
+    } catch (error) {
+      console.warn("Não foi possível solicitar permissão de notificações:", error);
+      setWaterReminderMessage("Não foi possível solicitar a permissão. Verifique em Configurações do Android > Apps > FitVidaPro > Notificações.");
+    }
+  }
+
   async function enableWaterReminders() {
     setWaterReminderMessage("");
     if (!Capacitor.isNativePlatform()) {
@@ -448,7 +468,6 @@ export default function App() {
           <div className="notification-tools"><button onClick={markAllRead}>Marcar todas como lidas</button><button onClick={clearNotifications}>Limpar histórico</button></div>
           
           {notifications.length === 0 ? <p className="notification-empty">Você não tem notificações.</p> : <div className="notification-list">{notifications.map(item => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><span className="notification-dot"/><div><strong>{item.title}</strong><p>{item.body}</p>{item.category === "update" && <div className="notification-update"><a href={item.downloadUrl || item.url} target="_blank" rel="noreferrer" download>Baixe aqui!!!</a></div>}</div></article>)}</div>}
-          <div className="notification-preferences"><h3>Preferências de avisos</h3><p className="water-reminder-schedule">Hidratação diária: 09:00 • 14:00 • 19:00</p><button className="water-reminder-button" onClick={enableWaterReminders}>Programar lembretes de água</button>{waterReminderMessage && <p className="water-reminder-message" role="status">{waterReminderMessage}</p>}<label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>{[["water","Água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}</div>
           <p className="app-version">Versão instalada: {appPackage.version}</p>
         </section>
       </div>}
@@ -488,6 +507,16 @@ export default function App() {
           <div className="module-symbol">○</div>
           <h1>Meu perfil</h1>
           <p>Gerencie seu nome, seus objetivos e os dados básicos da sua conta.</p>
+          <section className="notification-preferences profile-notification-preferences">
+            <h2>Preferências de notificações</h2>
+            <p>Escolha quais avisos deseja receber no FitVidaPro.</p>
+            <button className="water-reminder-button" type="button" onClick={requestNotificationPermission}>Permitir notificações no celular</button>
+            {waterReminderMessage && <p className="water-reminder-message" role="status">{waterReminderMessage}</p>}
+            <label><input type="checkbox" checked={notificationSettings.enabled} onChange={e => changeNotificationSetting("enabled", e.target.checked)}/> Ativar notificações</label>
+            {[["water","Lembretes de água"],["meals","Alimentação"],["activity","Atividade física"],["sleep","Sono"],["updates","Novidades e atualizações"]].map(([key,label]) => <label key={key}><input type="checkbox" checked={notificationSettings[key]} disabled={!notificationSettings.enabled} onChange={e => changeNotificationSetting(key,e.target.checked)}/> {label}</label>)}
+            <p className="water-reminder-schedule">Lembretes de hidratação: 09:00 • 14:00 • 19:00</p>
+            <button className="water-reminder-button" type="button" onClick={enableWaterReminders}>Programar lembretes de água</button>
+          </section>
           <form className="profile-form" onSubmit={saveProfile}>
             <label>Nome de exibição<input value={profileName} onChange={e => setProfileName(e.target.value)} placeholder="Seu nome" /></label>
             <label>Objetivo pessoal<input placeholder="Ex.: melhorar minha saúde" value={data.goal} onChange={e => update({goal:e.target.value})}/></label>

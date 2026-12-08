@@ -185,3 +185,23 @@ button{cursor:pointer}
   .app-shell{padding-top:max(env(safe-area-inset-top,0px),32px)}
   .topbar{top:max(env(safe-area-inset-top,0px),32px)}
 }
+
+
+/* Metas pessoais e acompanhamento de evolução */
+.goal-card{margin:18px 0 24px;padding:18px;border:1px solid #b8ef3b55;border-radius:18px;background:linear-gradient(145deg,#142f3b,#0d2234)}
+.goal-heading h2{font:800 19px Manrope,sans-serif;margin:5px 0}
+.goal-heading p{font-size:12px;line-height:1.55;color:#a8bbc8;margin:0 0 15px}
+.goal-form{display:grid;gap:12px}
+.goal-form label{display:grid;gap:7px;color:#b8c9d5;font-size:12px}
+.goal-form input,.goal-form select{width:100%;min-width:0;border:1px solid #31516a;border-radius:9px;background:#081b2a;color:#f2f8fb;padding:11px;font:inherit;font-size:13px;outline:none}
+.goal-form input:focus,.goal-form select:focus{border-color:#b8ef3b}
+.goal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.goal-progress{margin-top:18px;padding:14px;border:1px solid #31516a;border-radius:13px;background:#081b2a}
+.goal-progress-heading,.goal-progress-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.goal-progress-heading strong{font-size:12px;color:#eaf5fb}.goal-progress-heading span,.goal-progress-footer span{font-size:10px;color:#91a9bb}
+.goal-track{height:9px;margin:13px 0 8px;border-radius:20px;background:#203a4c;overflow:hidden}
+.goal-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#11bfe9,#b8ef3b);transition:width .25s}
+.goal-progress-footer strong{font:800 13px Manrope;color:#c7f36a}
+.goal-progress>small{display:block;margin-top:10px;color:#8199aa;font-size:10px;line-height:1.5}
+.goal-disclaimer{margin:12px 0 0;color:#8199aa;font-size:10px;line-height:1.5}
+@media(max-width:480px){.goal-card{padding:14px}.goal-fields{grid-template-columns:1fr}}

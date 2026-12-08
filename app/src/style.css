@@ -205,3 +205,24 @@ button{cursor:pointer}
 .goal-progress>small{display:block;margin-top:10px;color:#8199aa;font-size:10px;line-height:1.5}
 .goal-disclaimer{margin:12px 0 0;color:#8199aa;font-size:10px;line-height:1.5}
 @media(max-width:480px){.goal-card{padding:14px}.goal-fields{grid-template-columns:1fr}}
+
+
+/* Painel visual de evolução — peso, cintura e IMC */
+.evolution-dashboard{margin:18px 0 22px;padding:17px;border:1px solid #29465b;border-radius:18px;background:#0b2031}
+.evolution-dashboard-heading h2{font:800 19px Manrope,sans-serif;margin:5px 0}
+.evolution-dashboard-heading p{font-size:12px;line-height:1.5;color:#9db1c0;margin:0 0 14px}
+.evolution-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.evolution-summary article{min-width:0;padding:11px;border:1px solid #29465b;border-radius:12px;background:#102b40;display:grid;gap:6px}
+.evolution-summary small{font-size:10px;color:#91a9bb}
+.evolution-summary strong{font:800 17px Manrope,sans-serif;color:#d8f7a1;overflow-wrap:anywhere}
+.trend-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.trend-card{min-width:0;padding:13px;border:1px solid #29465b;border-radius:13px;background:#0d2234}
+.trend-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.trend-title strong{font-size:12px;color:#eef6fb}
+.trend-title span{font:800 13px Manrope;color:#d8f7a1}
+.trend-chart{display:block;width:100%;height:auto;max-height:145px;margin-top:5px;overflow:visible}
+.trend-empty{font-size:11px;color:#8199aa;line-height:1.5;margin:14px 0 8px}
+.trend-change{display:block;color:#91a9bb;font-size:10px;line-height:1.5}
+.evolution-footnote{font-size:10px;line-height:1.55;color:#8199aa;margin:12px 2px 0}
+@media(min-width:700px){.trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trend-card:last-child{grid-column:1/-1}}
+@media(max-width:420px){.evolution-dashboard{padding:13px}.evolution-summary{gap:6px}.evolution-summary article{padding:9px}.evolution-summary strong{font-size:15px}.trend-title{align-items:flex-start;flex-direction:column;gap:4px}}

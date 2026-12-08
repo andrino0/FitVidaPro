@@ -57,6 +57,7 @@ jobs:
           npx cap add android
           node scripts/generate-android-icons.mjs
           npx cap sync android
+          sed -i '/<manifest /a\    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />' android/app/src/main/AndroidManifest.xml
 
       - name: Configurar assinatura permanente
         working-directory: app

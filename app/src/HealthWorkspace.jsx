@@ -231,12 +231,12 @@ export default function HealthWorkspace({ module, userId }) {
     setMessage("");
     const payload = { registro_tipo: "meta", objetivo: goalForm.objetivo, peso_inicial: String(start), peso_meta: String(target), data: today() };
     const { data, error } = await supabase.from("health_records")
-      .insert({ user_id: userId, category: "evolucao", payload })
+      .update({ payload }).eq("id", goalRecord?.id).eq("user_id", userId).eq("category", "evolucao")
       .select("id, category, payload, created_at").single();
     if (error) setMessage("Não foi possível salvar sua meta: " + error.message);
     else {
-      setRecords(current => [data, ...current]);
-      setMessage("Sua meta pessoal foi salva na sua conta e ficará disponível nos próximos acessos.");
+      setRecords(current => current.some(row => row.id === data.id) ? current.map(row => row.id === data.id ? data : row) : [data, ...current]);
+      setMessage("Sua meta pessoal foi atualizada e ficará disponível nos próximos acessos.");
     }
     setGoalSaving(false);
   }
@@ -367,11 +367,11 @@ export default function HealthWorkspace({ module, userId }) {
     <div className="health-history-heading"><h2>Histórico</h2><span>{records.length} registros</span></div>
     {busy ? <p>Carregando seus dados...</p> : records.length === 0 ? <p className="health-empty">Seus registros aparecerão aqui depois que você salvar o primeiro.</p> :
       <div className="health-records">{records.map(row => <article key={row.id}>
-        <div><strong>{row.payload?.nome || row.payload?.tipo || (row.payload?.peso ? row.payload.peso + " kg" : "Registro")}</strong>
+        <div><strong>{row.payload?.registro_tipo === "meta" ? "Meta pessoal" : row.payload?.nome || row.payload?.tipo || (row.payload?.peso ? row.payload.peso + " kg" : "Registro")}</strong>
           <small>{row.payload?.data || new Date(row.created_at).toLocaleDateString("pt-BR")} · {Object.entries(row.payload || {}).filter(([key,value]) => !["nome","tipo","data","observacoes"].includes(key) && value !== "").slice(0,5).map(([key,value]) => key + ": " + value).join(" · ")}</small>
           {row.payload?.observacoes && <p>{row.payload.observacoes}</p>}</div>
         <div className="health-record-actions">
-          <button type="button" className="health-edit-button" onClick={() => startEditing(row)} aria-label="Editar registro">Editar</button>
+          {row.payload?.registro_tipo !== "meta" && <button type="button" className="health-edit-button" onClick={() => startEditing(row)} aria-label="Editar registro">Editar</button>}
           <button type="button" className="health-delete-button" onClick={() => {
             if (window.confirm("Tem certeza de que deseja excluir este registro? Essa ação não poderá ser desfeita.")) remove(row.id);
           }} aria-label="Excluir registro">Excluir</button>

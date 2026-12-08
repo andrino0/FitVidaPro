@@ -116,6 +116,7 @@ export default function HealthWorkspace({ module, userId }) {
   const [barcodeBusy, setBarcodeBusy] = useState(false);
   const [goalForm, setGoalForm] = useState({ objetivo: "emagrecer", peso_inicial: "", peso_meta: "" });
   const [goalSaving, setGoalSaving] = useState(false);
+  const [editingId, setEditingId] = useState(null);
 
   async function load() {
     setBusy(true);
@@ -182,16 +183,32 @@ export default function HealthWorkspace({ module, userId }) {
     const payload = { ...form };
     if (module === "alimentacao" || module === "atividade" || module === "habitos") payload.tipo = payload.tipo || config.fields.find(field => field[0] === "tipo")?.[3]?.[0];
     Object.keys(payload).forEach(key => { if (payload[key] === "") delete payload[key]; });
-    const { data, error } = await supabase.from("health_records")
-      .insert({ user_id: userId, category: module, payload })
-      .select("id, category, payload, created_at").single();
-    if (error) setMessage("Erro ao salvar: " + error.message);
+    const request = editingId
+      ? supabase.from("health_records").update({ payload }).eq("id", editingId).eq("user_id", userId).eq("category", module)
+      : supabase.from("health_records").insert({ user_id: userId, category: module, payload });
+    const { data, error } = await request.select("id, category, payload, created_at").single();
+    if (error) setMessage("Erro ao " + (editingId ? "atualizar" : "salvar") + " registro: " + error.message);
     else {
-      setRecords(current => [data, ...current]);
+      setRecords(current => editingId ? current.map(row => row.id === editingId ? data : row) : [data, ...current]);
       setForm({ data: today() });
-      setMessage("Registro salvo e sincronizado na sua conta.");
+      setEditingId(null);
+      setMessage(editingId ? "Registro atualizado com sucesso." : "Registro salvo e sincronizado na sua conta.");
     }
     setSaving(false);
+  }
+
+  function startEditing(row) {
+    setEditingId(row.id);
+    const values = { data: today(), ...(row.payload || {}) };
+    setForm(Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value == null ? "" : String(value)])));
+    setMessage("Editando registro. Altere os campos e toque em Salvar alterações.");
+    document.querySelector(".health-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function cancelEditing() {
+    setEditingId(null);
+    setForm({ data: today() });
+    setMessage("Edição cancelada. Nenhum dado foi alterado.");
   }
 
   async function saveGoal(event) {
@@ -344,7 +361,7 @@ export default function HealthWorkspace({ module, userId }) {
         </label>)}
       </div>
       <label>Notas adicionais<textarea rows="3" value={form.observacoes || ""} onChange={e => setForm(current => ({ ...current, observacoes: e.target.value }))} placeholder={config.placeholder} /></label>
-      <button className="health-submit" disabled={saving}>{saving ? "Salvando..." : "Salvar registro"}</button>
+      <div className="health-form-actions"><button className="health-submit" disabled={saving}>{saving ? (editingId ? "Atualizando..." : "Salvando...") : (editingId ? "Salvar alterações" : "Salvar registro")}</button>{editingId && <button type="button" className="health-cancel-edit" onClick={cancelEditing}>Cancelar edição</button>}</div>
     </form>
     {message && <p className="health-message" role="status">{message}</p>}
     <div className="health-history-heading"><h2>Histórico</h2><span>{records.length} registros</span></div>
@@ -353,7 +370,12 @@ export default function HealthWorkspace({ module, userId }) {
         <div><strong>{row.payload?.nome || row.payload?.tipo || (row.payload?.peso ? row.payload.peso + " kg" : "Registro")}</strong>
           <small>{row.payload?.data || new Date(row.created_at).toLocaleDateString("pt-BR")} · {Object.entries(row.payload || {}).filter(([key,value]) => !["nome","tipo","data","observacoes"].includes(key) && value !== "").slice(0,5).map(([key,value]) => key + ": " + value).join(" · ")}</small>
           {row.payload?.observacoes && <p>{row.payload.observacoes}</p>}</div>
-        <button onClick={() => remove(row.id)} aria-label="Excluir registro">Excluir</button>
+        <div className="health-record-actions">
+          <button type="button" className="health-edit-button" onClick={() => startEditing(row)} aria-label="Editar registro">Editar</button>
+          <button type="button" className="health-delete-button" onClick={() => {
+            if (window.confirm("Tem certeza de que deseja excluir este registro? Essa ação não poderá ser desfeita.")) remove(row.id);
+          }} aria-label="Excluir registro">Excluir</button>
+        </div>
       </article>)}</div>}
     {module === "alimentacao" && <p className="health-note">Receitas e planejamento podem ser salvos escolhendo essas opções em “Tipo de registro”. As informações nutricionais variam conforme a porção e o produto.</p>}
   </section>;

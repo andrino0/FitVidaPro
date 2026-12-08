@@ -3,10 +3,13 @@ import { supabase } from "./lib/supabase.js";
 import { Capacitor } from "@capacitor/core";
 import { App as CapacitorApp } from "@capacitor/app";
 import { LocalNotifications } from "@capacitor/local-notifications";
+import OneSignal from "@onesignal/capacitor-plugin";
 import appPackage from "../package.json";
 import HealthWorkspace from "./HealthWorkspace.jsx";
 
 const initialData = { weight: "", water: 0, calories: "", goal: "" };
+let fitvidaProOneSignalInit = null;
+const FITVIDAPRO_ONESIGNAL_APP_ID = "e4c9cd48-a767-41df-9b81-fc2bb0dcb9ca";
 const sections = [
   { id: "inicio", label: "Início", icon: "⌂" },
   { id: "alimentacao", label: "Alimentação", icon: "◉" },
@@ -134,6 +137,18 @@ function AuthScreen() {
 }
 
 export default function App() {
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    if (!fitvidaProOneSignalInit) {
+      fitvidaProOneSignalInit = OneSignal.initialize(FITVIDAPRO_ONESIGNAL_APP_ID)
+        .then(() => OneSignal.Notifications.requestPermission(false))
+        .catch(error => {
+          fitvidaProOneSignalInit = null;
+          console.warn("Não foi possível ativar as notificações do FitVidaPro:", error);
+          return false;
+        });
+    }
+  }, []);
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [data, setData] = useState(initialData);

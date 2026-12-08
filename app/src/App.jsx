@@ -498,8 +498,8 @@ export default function App() {
       if (permission.display === "granted") return scheduleWaterReminders();
     }).catch(error => console.warn("Não foi possível verificar permissão dos lembretes:", error));
   }, [session?.user?.id, notificationsReady, notificationsOwnerId, notificationSettings.enabled, notificationSettings.water]);
-  // Após cada troca de menu, alinha o começo exato da área escolhida abaixo do cabeçalho fixo.
-  // O efeito roda depois que o React já atualizou o conteúdo, evitando medir a seção anterior.
+  // Após cada troca, leva o início da seção selecionada para a área visível.
+  // scrollIntoView + scroll-margin-top considera o cabeçalho sticky e a área segura do Android.
   useLayoutEffect(() => {
     if (!session?.user?.id) return undefined;
     let firstFrame = 0;
@@ -513,10 +513,7 @@ export default function App() {
             : ".content .health-module";
         const target = document.querySelector(selector);
         if (!target) return;
-        const header = document.querySelector(".topbar");
-        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-        const targetTop = window.scrollY + target.getBoundingClientRect().top - headerBottom - 8;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+        target.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
       });
     });
     return () => {

@@ -250,9 +250,18 @@ export default function App() {
 
   useEffect(() => {
     if (!session?.user?.id || !notificationsReady || notificationsOwnerId !== session.user.id || !latestRelease || !Capacitor.isNativePlatform()) return;
-    if (!notificationSettings.enabled || !notificationSettings.updates) return;
     const latestVersion = latestRelease.tag_name.replace(/^v/, "");
-    if (!isNewerVersion(latestVersion, appPackage.version)) return;
+    if (!isNewerVersion(latestVersion, appPackage.version)) {
+      const currentUserId = session.user.id;
+      const cleaned = notifications.filter(item => item.category !== "update" && !String(item.id || "").startsWith("update-"));
+      if (cleaned.length !== notifications.length) {
+        setNotifications(cleaned);
+        localStorage.setItem(`fitvidapro-notifications-${currentUserId}`, JSON.stringify(cleaned));
+      }
+      localStorage.removeItem(`fitvidapro-last-update-notified-${currentUserId}`);
+      return;
+    }
+    if (!notificationSettings.enabled || !notificationSettings.updates) return;
     const noticeId = `update-${latestVersion}`;
     const apkAsset = latestRelease?.assets?.find(asset => asset.name === "FitVidaPro.apk");
     if (!apkAsset?.browser_download_url) return;

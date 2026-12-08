@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build da versão 1.0.21 com correções de interface e notificações.
+# Build da versão 1.0.22 com correções de interface e notificações.
 
 on:
   push:
@@ -92,9 +92,9 @@ jobs:
       - name: Publicar APK oficial
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.21
-          name: FitVidaPro v1.0.21
-          body: "FitVidaPro 1.0.21: ajustes de notificações, botão de atualização centralizado e correções de interface e estabilidade."
+          tag_name: v1.0.22
+          name: FitVidaPro v1.0.22
+          body: "FitVidaPro 1.0.22: inclui metas pessoais para emagrecer, manter o peso ou ganhar massa, com acompanhamento do progresso."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

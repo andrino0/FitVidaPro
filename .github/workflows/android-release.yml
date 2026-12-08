@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build oficial da versão 1.1.1 com correção do menu inferior.
+# Build oficial da versão 1.1.1 com integração OneSignal e Firebase FCM.
 
 on:
   push:
@@ -65,7 +65,6 @@ jobs:
           sed -i -E 's/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode 1101/' android/app/build.gradle
           sed -i -E "s/^[[:space:]]*versionName[[:space:]]+['\"][^'\"]+['\"]/        versionName '1.1.1'/" android/app/build.gradle
           grep -nE 'versionCode|versionName' android/app/build.gradle
-          grep -q 'google-services' android/build.gradle || true
 
       - name: Configurar assinatura permanente
         working-directory: app
@@ -103,7 +102,7 @@ jobs:
         with:
           tag_name: v1.1.1
           name: FitVidaPro v1.1.1
-          body: "FitVidaPro 1.1.1: correção do menu inferior para exibir os sete itens sem rolagem horizontal. Dados existentes preservados."
+          body: "FitVidaPro 1.1.1: integração de notificações push OneSignal com Firebase FCM. Dados existentes preservados."
           files: FitVidaPro.apk
           fail_on_unmatched_files: true
           overwrite_files: true

@@ -136,6 +136,42 @@ function AuthScreen() {
   );
 }
 
+
+
+function SupportSection() {
+  const [copied, setCopied] = useState(false);
+
+  async function copyPixKey() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Área de transferência indisponível");
+      await navigator.clipboard.writeText("53991086944");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copie a chave Pix:", "53991086944");
+    }
+  }
+
+  return (
+    <section className="support-section app-support-section" aria-label="Apoio voluntário ao FitVidaPro">
+      <div className="support-icon" aria-hidden="true">♡</div>
+      <div className="support-copy">
+        <div className="eyebrow">APOIO VOLUNTÁRIO</div>
+        <h2>Apoie o FitVidaPro</h2>
+        <p>O FitVidaPro quer manter seus recursos acessíveis a todos, sem mensalidade e sem funções essenciais bloqueadas. Se você gosta da iniciativa, pode contribuir espontaneamente com qualquer valor.</p>
+        <strong className="support-highlight">Pix voluntário de qualquer valor!</strong>
+      </div>
+      <div className="pix-card">
+        <span className="pix-label">CHAVE PIX • CELULAR</span>
+        <strong className="pix-number">53 99108-6944</strong>
+        <button className="pix-copy-button" type="button" onClick={copyPixKey}>{copied ? "✓ Chave copiada!" : "▣ Copiar chave Pix"}</button>
+        <small>Abra o aplicativo do seu banco, escolha Pix e cole a chave. Confira os dados do destinatário antes de confirmar.</small>
+      </div>
+      <p className="support-thanks">Toda contribuição é opcional. Obrigado por ajudar a manter o projeto gratuito!</p>
+    </section>
+  );
+}
+
 export default function App() {
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -550,6 +586,7 @@ export default function App() {
           </form>
           <button className="back-button" onClick={() => setActive("inicio")}>Voltar ao início</button>
         </section>}
+        <SupportSection />
         <footer className="app-site-footer">
           <small className="app-version">Versão instalada: {appPackage.version}</small>
           <small>© 2026 FitVidaPro. Todos os direitos reservados.</small>

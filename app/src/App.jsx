@@ -498,9 +498,16 @@ export default function App() {
       if (permission.display === "granted") return scheduleWaterReminders();
     }).catch(error => console.warn("Não foi possível verificar permissão dos lembretes:", error));
   }, [session?.user?.id, notificationsReady, notificationsOwnerId, notificationSettings.enabled, notificationSettings.water]);
+  function navigateToSection(sectionId) {
+    setActive(sectionId);
+    setNotificationsOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   async function signOut() {
     await supabase.auth.signOut();
     setActive("inicio");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   if (authLoading) return <main className="auth-page"><p className="auth-loading">Carregando sua conta FitVidaPro...</p></main>;
@@ -596,7 +603,7 @@ export default function App() {
       </main>
 
       <nav className="bottom-nav" aria-label="Navegação principal">
-        {sections.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => setActive(item.id)}><span>{item.icon}</span><small>{item.label}</small></button>)}
+        {sections.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => navigateToSection(item.id)}><span>{item.icon}</span><small>{item.label}</small></button>)}
       </nav>
     </div>
   );

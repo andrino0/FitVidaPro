@@ -265,7 +265,7 @@ export default function App() {
     const noticeId = `update-${latestVersion}`;
     const apkAsset = latestRelease?.assets?.find(asset => asset.name === "FitVidaPro.apk");
     if (!apkAsset?.browser_download_url) return;
-    const downloadUrl = apkAsset.browser_download_url;
+    const downloadUrl = "https://is.gd/appfitvidapro";
     const lastNotified = localStorage.getItem(`fitvidapro-last-update-notified-${session.user.id}`);
     const existingNotice = notifications.find(item => item.id === noticeId);
     if (existingNotice) {

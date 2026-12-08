@@ -226,3 +226,10 @@ button{cursor:pointer}
 .evolution-footnote{font-size:10px;line-height:1.55;color:#8199aa;margin:12px 2px 0}
 @media(min-width:700px){.trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trend-card:last-child{grid-column:1/-1}}
 @media(max-width:420px){.evolution-dashboard{padding:13px}.evolution-summary{gap:6px}.evolution-summary article{padding:9px}.evolution-summary strong{font-size:15px}.trend-title{align-items:flex-start;flex-direction:column;gap:4px}}
+
+
+/* Lembretes diários de hidratação */
+.water-reminder-schedule{margin:8px 0;color:#a9c7d7;font-size:12px;line-height:1.5}
+.water-reminder-button{display:block;width:100%;margin:8px 0 6px;padding:11px 13px;border:1px solid #267b91;border-radius:10px;background:#10394a;color:#d8f7ff;font-weight:800}
+.water-reminder-button:active{transform:translateY(1px)}
+.water-reminder-message{margin:7px 0;color:#b9ed9a;font-size:11px;line-height:1.5}

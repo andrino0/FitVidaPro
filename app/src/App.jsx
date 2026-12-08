@@ -501,7 +501,16 @@ export default function App() {
   function navigateToSection(sectionId) {
     setActive(sectionId);
     setNotificationsOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Aguarda o React renderizar a seção escolhida e então posiciona o início
+    // do conteúdo no topo visível, inclusive no WebView Android.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const content = document.querySelector(".content");
+        if (!content) return;
+        const targetTop = content.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      });
+    });
   }
 
   async function signOut() {
@@ -558,10 +567,10 @@ export default function App() {
           <section className="quick-section">
             <div className="section-heading"><div><span className="eyebrow">ACESSO RÁPIDO</span><h2>O que vamos fazer hoje?</h2></div></div>
             <div className="quick-grid">
-              <button className="quick-card" onClick={() => setActive("alimentacao")}><span className="quick-icon food">◉</span><strong>Alimentação</strong><small>Refeições e nutrientes</small><b>→</b></button>
-              <button className="quick-card" onClick={() => setActive("atividade")}><span className="quick-icon move">✳</span><strong>Atividade física</strong><small>Exercícios e movimento</small><b>→</b></button>
-              <button className="quick-card" onClick={() => setActive("evolucao")}><span className="quick-icon progress">↗</span><strong>Minha evolução</strong><small>Peso e medidas</small><b>→</b></button>
-              <button className="quick-card" onClick={() => setActive("habitos")}><span className="quick-icon habits">♡</span><strong>Hábitos e bem-estar</strong><small>Água, sono e objetivos</small><b>→</b></button>
+              <button className="quick-card" onClick={() => navigateToSection("alimentacao")}><span className="quick-icon food">◉</span><strong>Alimentação</strong><small>Refeições e nutrientes</small><b>→</b></button>
+              <button className="quick-card" onClick={() => navigateToSection("atividade")}><span className="quick-icon move">✳</span><strong>Atividade física</strong><small>Exercícios e movimento</small><b>→</b></button>
+              <button className="quick-card" onClick={() => navigateToSection("evolucao")}><span className="quick-icon progress">↗</span><strong>Minha evolução</strong><small>Peso e medidas</small><b>→</b></button>
+              <button className="quick-card" onClick={() => navigateToSection("habitos")><span className="quick-icon habits">♡</span><strong>Hábitos e bem-estar</strong><small>Água, sono e objetivos</small><b>→</b></button>
             </div>
           </section>
           <p className="privacy-note">Sua conta está conectada. Seus registros são vinculados à sua conta e sincronizados pelo FitVidaPro.</p>

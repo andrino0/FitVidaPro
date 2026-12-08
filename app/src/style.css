@@ -336,3 +336,18 @@ button{cursor:pointer}
 .app-support-section .pix-card small{max-width:540px;color:#8199aa;font-size:10px;line-height:1.6}
 .app-support-section .support-thanks{margin:0;color:#a9bdca;font-size:11px;line-height:1.5}
 @media(max-width:560px){.app-support-section{margin:24px 0 18px;padding:16px;gap:12px}.app-support-section .support-copy h2{font-size:19px}.app-support-section .pix-card{padding:14px}}
+
+
+/* Alinhamento consistente das seções ao navegar pelo menu inferior */
+.welcome,
+.health-module,
+.module-placeholder{
+  scroll-margin-top:124px;
+}
+@media(max-width:700px){
+  .welcome,
+  .health-module,
+  .module-placeholder{
+    scroll-margin-top:calc(max(env(safe-area-inset-top, 0px), 32px) + 104px);
+  }
+}

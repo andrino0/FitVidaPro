@@ -481,7 +481,7 @@ export default function App() {
     localStorage.setItem(`fitvidapro-notification-settings-${session.user.id}`, JSON.stringify(next));
     if (key === "water" || key === "enabled") {
       if (!next.enabled || !next.water) {
-        try { await LocalNotifications.cancel({ notifications: [900, 1400, 1900].map(id => ({ id })) }); } catch (error) { console.warn("Não foi possível cancelar lembretes de água:", error); }
+        try { await LocalNotifications.cancel({ notifications: [800, 1400, 1900].map(id => ({ id })) }); } catch (error) { console.warn("Não foi possível cancelar lembretes de água:", error); }
       } else {
         try { await scheduleWaterReminders(); } catch (error) { console.warn("Não foi possível atualizar lembretes de água:", error); }
       }
@@ -491,7 +491,7 @@ export default function App() {
   useEffect(() => {
     if (!session?.user?.id || !notificationsReady || notificationsOwnerId !== session.user.id || !Capacitor.isNativePlatform()) return;
     if (!notificationSettings.enabled || !notificationSettings.water) {
-      LocalNotifications.cancel({ notifications: [900, 1400, 1900].map(id => ({ id })) }).catch(() => {});
+      LocalNotifications.cancel({ notifications: [800, 1400, 1900].map(id => ({ id })) }).catch(() => {});
       return;
     }
     LocalNotifications.checkPermissions().then(permission => {

@@ -390,11 +390,11 @@ export default function App() {
         vibration: true
       });
     }
-    await LocalNotifications.cancel({ notifications: [900, 1400, 1900].map(id => ({ id })) });
+    await LocalNotifications.cancel({ notifications: [800, 1400, 1900].map(id => ({ id })) });
     if (!notificationSettings.enabled || !notificationSettings.water) return;
     await LocalNotifications.schedule({
       notifications: [
-        { id: 900, title: "Hora de beber água! 💧", body: "Faça uma pausa para se hidratar. Registre sua água no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 9, minute: 0 }, allowWhileIdle: true } },
+        { id: 800, title: "Hora de beber água! 💧", body: "Faça uma pausa para se hidratar. Registre sua água no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 8, minute: 0 }, allowWhileIdle: true } },
         { id: 1400, title: "Vamos beber água? 💧", body: "Sua hidratação merece atenção. Beba água e atualize seu registro no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 14, minute: 0 }, allowWhileIdle: true } },
         { id: 1900, title: "Feche o dia hidratado! 💧", body: "Lembre-se de beber água e registrar seu consumo no FitVidaPro.", channelId: "water-reminders", schedule: { on: { hour: 19, minute: 0 }, allowWhileIdle: true } }
       ]
@@ -438,7 +438,7 @@ export default function App() {
       setNotificationSettings(next);
       localStorage.setItem(`fitvidapro-notification-settings-${session.user.id}`, JSON.stringify(next));
       await scheduleWaterReminders();
-      setWaterReminderMessage("Pronto! Lembretes diários programados para 09:00, 14:00 e 19:00.");
+      setWaterReminderMessage("Pronto! Lembretes diários programados para 08:00, 14:00 e 19:00.");
     } catch (error) {
       console.error("Falha ao programar lembretes de água:", error);
       setWaterReminderMessage("Não foi possível programar os lembretes. Verifique a permissão de notificações do Android.");

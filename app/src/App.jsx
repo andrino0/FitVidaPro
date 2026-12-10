@@ -558,6 +558,10 @@ export default function App() {
         </div>
       </header>
 
+      <nav className="top-nav" aria-label="Navegação principal">
+        {sections.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => navigateToSection(item.id)}><span>{item.icon}</span><small>{item.label}</small></button>)}
+      </nav>
+
       {notificationsOpen && <div className="notification-backdrop" onClick={() => setNotificationsOpen(false)}>
         <section className="notification-panel" onClick={event => event.stopPropagation()} aria-label="Central de notificações">
           <div className="notification-heading"><div><span className="eyebrow">FITVIDAPRO</span><h2>Notificações</h2></div><button onClick={() => setNotificationsOpen(false)} aria-label="Fechar">×</button></div>
@@ -635,9 +639,7 @@ export default function App() {
         </footer>
       </main>
 
-      <nav className="bottom-nav" aria-label="Navegação principal">
-        {sections.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => navigateToSection(item.id)}><span>{item.icon}</span><small>{item.label}</small></button>)}
-      </nav>
+
     </div>
   );
 }

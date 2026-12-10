@@ -1,5 +1,5 @@
 name: FitVidaPro Android Release
-# Build oficial da versão 1.2.0 com integração OneSignal e Firebase FCM.
+# Build oficial da versão 1.2.1 com integração OneSignal e Firebase FCM.
 
 on:
   push:
@@ -38,10 +38,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Validar versão final 1.2.0
+      - name: Validar versão final 1.2.1
         working-directory: app
         run: |
-          node -e 'const p=require("./package.json"); if(p.version!=="1.2.0") throw new Error("Versao divergente"); console.log("FitVidaPro "+p.version+" validado")'
+          node -e 'const p=require("./package.json"); if(p.version!=="1.2.1") throw new Error("Versao divergente"); console.log("FitVidaPro "+p.version+" validado")'
 
       - name: Instalar dependências
         working-directory: app
@@ -67,8 +67,8 @@ jobs:
           npx cap sync android
           test -s android/app/google-services.json
           sed -i '/<manifest /a\\    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />' android/app/src/main/AndroidManifest.xml
-          sed -i -E 's/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode 1200/' android/app/build.gradle
-          sed -i -E "s/^[[:space:]]*versionName[[:space:]]+['\\"][^'\\"]+['\\"]/        versionName '1.2.0'/" android/app/build.gradle
+          sed -i -E 's/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode 1201/' android/app/build.gradle
+          sed -i -E "s/^[[:space:]]*versionName[[:space:]]+['\\"][^'\\"]+['\\"]/        versionName '1.2.1'/" android/app/build.gradle
           grep -nE 'versionCode|versionName' android/app/build.gradle
 
       - name: Configurar assinatura permanente
@@ -94,7 +94,7 @@ jobs:
       - name: Disponibilizar APK de teste
         uses: actions/upload-artifact@v4
         with:
-          name: FitVidaPro-Android-1.2.0
+          name: FitVidaPro-Android-1.2.1
           path: app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -107,9 +107,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG="v1.2.0"
-          TITLE="FitVidaPro 1.2.0"
-          NOTES="FitVidaPro 1.2.0: corrige o posicionamento do cabeçalho e do menu superior em Android, preserva o botão redondo flutuante e mantém os dados existentes."
+          TAG="v1.2.1"
+          TITLE="FitVidaPro 1.2.1"
+          NOTES="FitVidaPro 1.2.1: corrige o posicionamento do cabeçalho e do menu superior em Android, preserva o botão redondo flutuante e mantém os dados existentes."
           if gh release view "$TAG" >/dev/null 2>&1; then
             RELEASE_ID="$(gh release view "$TAG" --json databaseId --jq .databaseId)"
             gh release upload "$TAG" FitVidaPro.apk --clobber

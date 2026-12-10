@@ -184,6 +184,7 @@ button{cursor:pointer}
 @media(max-width:700px){
   .app-shell{padding-top:max(env(safe-area-inset-top,0px),32px)}
   .topbar{top:max(env(safe-area-inset-top,0px),32px)}
+  .top-nav{top:calc(76px + max(env(safe-area-inset-top,0px),32px))}
 }
 
 
@@ -247,7 +248,7 @@ button{cursor:pointer}
 
 /* Menu principal no topo: rolagem horizontal em telas estreitas */
 @media(max-width:560px){
-  .top-nav{top:76px;justify-content:flex-start;padding:7px 8px;gap:4px}
+  .top-nav{top:calc(76px + max(env(safe-area-inset-top,0px),32px));justify-content:flex-start;padding:7px 8px;gap:4px}
   .top-nav .nav-item{flex:0 0 76px;min-width:76px;padding:6px 3px}
   .top-nav .nav-item span{font-size:18px}
   .top-nav .nav-item small{font-size:8px}

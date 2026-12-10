@@ -106,8 +106,11 @@ jobs:
           TITLE="FitVidaPro 1.1.9"
           NOTES="FitVidaPro 1.1.9: corrige a navegação do menu inferior para alinhar o início de cada seção abaixo do cabeçalho. Dados existentes preservados."
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --latest
+            RELEASE_ID="$(gh release view "$TAG" --json databaseId --jq .databaseId)"
             gh release upload "$TAG" FitVidaPro.apk --clobber
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" \
+              -F draft=false -F prerelease=false -F make_latest=true \
+              -f name="$TITLE" -f body="$NOTES"
           else
             gh release create "$TAG" FitVidaPro.apk --title "$TITLE" --notes "$NOTES" --latest
           fi

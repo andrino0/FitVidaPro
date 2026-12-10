@@ -6,6 +6,7 @@ body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellips
 button,input{font:inherit}
 button{cursor:pointer}
 .app-shell{min-height:100vh;padding-bottom:94px}
+.app-top-shell{position:sticky;top:0;z-index:10;isolation:isolate}
 .topbar{height:76px;padding:0 max(22px,calc((100% - 980px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#071525;backdrop-filter:none;position:relative;top:auto;z-index:1}
 .brand{display:flex;align-items:center;gap:11px}.brand-mark{width:39px;height:39px;border:2px solid #11bfe9;border-radius:13px;display:grid;place-items:center;position:relative;color:#b6f52a;font-size:20px}.brand-mark i{position:absolute;font-style:normal;font-size:11px;right:4px;top:1px;color:#11c9ec}
 .brand strong{font:800 20px Manrope,sans-serif;letter-spacing:-.8px}.brand strong span{color:#b5ef32}.brand small{display:block;font-size:8px;letter-spacing:1.25px;color:#91a9bb;margin-top:2px}

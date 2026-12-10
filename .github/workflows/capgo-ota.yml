@@ -56,7 +56,7 @@ jobs:
             --apikey "$CAPGO_TOKEN" \
             --path ./dist \
             --channel production \
-            --auto-bump patch \
+            --auto-bump minor \
             --delta \
             --fail-on-incompatible \
-            --comment "FitVidaPro OTA publicado pelo GitHub Actions"
+            --comment "FitVidaPro 1.2.0 — correção geral de layout e navegação"

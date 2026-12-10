@@ -314,7 +314,7 @@ export default function App() {
       const savedNotices = JSON.parse(localStorage.getItem(`fitvidapro-notifications-${userId}`) || "null");
       setNotifications(savedNotices || [{ id: "welcome", title: "Bem-vindo ao FitVidaPro!", body: "Sua jornada de saúde e bem-estar começa aqui. Configure seus lembretes quando essa função estiver disponível.", category: "system", createdAt: new Date().toISOString(), read: false }]);
       const savedSettings = JSON.parse(localStorage.getItem(`fitvidapro-notification-settings-${userId}`) || "null");
-      if (savedSettings) setNotificationSettings({ enabled: true, water: true, meals: true, activity: true, sleep: true, updates: true, reminderTimes: { morning: true, afternoon: true, evening: true }, ...savedSettings, reminderTimes: { morning: true, afternoon: true, evening: true, ...(savedSettings.reminderTimes || {}) } });
+      if (savedSettings) setNotificationSettings({ enabled: true, water: true, meals: true, activity: true, sleep: true, updates: true, ...savedSettings, reminderTimes: { morning: true, afternoon: true, evening: true, ...(savedSettings.reminderTimes || {}) } });
     } catch { setNotifications([]); }
     setNotificationsOwnerId(userId);
     setNotificationsReady(true);

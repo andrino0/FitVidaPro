@@ -506,28 +506,11 @@ export default function App() {
       if (permission.display === "granted") return scheduleWaterReminders();
     }).catch(error => console.warn("Não foi possível verificar permissão dos lembretes:", error));
   }, [session?.user?.id, notificationsReady, notificationsOwnerId, notificationSettings.enabled, notificationSettings.water, notificationSettings.reminderTimes]);
-  // Ao trocar de seção, rola a página até o início do conteúdo.
-  // O cabeçalho e o menu superior permanecem no fluxo normal e saem da tela junto com a rolagem.
+  // Ao selecionar uma seção, volta ao topo da página.
+  // Cabeçalho, menu superior e conteúdo permanecem no mesmo fluxo de rolagem.
   useLayoutEffect(() => {
-    if (!session?.user?.id) return undefined;
-    let firstFrame = 0;
-    let secondFrame = 0;
-    firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(() => {
-        const selector = active === "inicio"
-          ? ".content .welcome"
-          : active === "perfil"
-            ? ".content .module-placeholder"
-            : ".content .health-module";
-        const target = document.querySelector(selector);
-        if (!target) return;
-        target.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
-      });
-    });
-    return () => {
-      cancelAnimationFrame(firstFrame);
-      cancelAnimationFrame(secondFrame);
-    };
+    if (!session?.user?.id) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [active, session?.user?.id]);
 
   function navigateToSection(sectionId) {

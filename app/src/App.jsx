@@ -533,6 +533,7 @@ export default function App() {
   function navigateToSection(sectionId) {
     setActive(sectionId);
     setNotificationsOpen(false);
+    setFloatingMenuOpen(false);
   }
 
   async function signOut() {

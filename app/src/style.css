@@ -184,7 +184,7 @@ button{cursor:pointer}
 @media(max-width:700px){
   .app-shell{padding-top:max(env(safe-area-inset-top,0px),32px)}
   .topbar{top:max(env(safe-area-inset-top,0px),32px)}
-  .top-nav{top:calc(76px + max(env(safe-area-inset-top,0px),32px))}
+  .top-nav{top:calc(max(env(safe-area-inset-top,0px),32px) + 94px)}
 }
 
 

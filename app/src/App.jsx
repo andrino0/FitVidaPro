@@ -549,6 +549,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <div className="app-top-shell">
       <header className="topbar">
         <div className="app-header-branding">
           <img className="app-header-logo" src="./fitvidapro-logo-final.png" alt="Logomarca FitVidaPro" />
@@ -563,6 +564,7 @@ export default function App() {
       <nav className="top-nav" aria-label="Navegação principal">
         {sections.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => navigateToSection(item.id)}><span>{item.icon}</span><small>{item.label}</small></button>)}
       </nav>
+      </div>
 
       {floatingMenuOpen && <div className="floating-menu-backdrop" onClick={() => setFloatingMenuOpen(false)} aria-hidden="true" />}
       <div className="floating-menu" aria-label="Menu flutuante">

@@ -30,7 +30,7 @@ jobs:
             "https://is.gd/appfitvidapro" \
             --output /tmp/FitVidaPro.apk
           test -s /tmp/FitVidaPro.apk
-          echo "APK oficial FitVidaPro 1.1.9 confirmado pelo link fixo."
+          echo "APK oficial FitVidaPro 1.2.0 confirmado pelo link fixo."
 
       - name: Enviar notificação pelo OneSignal
         env:
@@ -47,7 +47,7 @@ jobs:
                 pt:"A versão mais recente do FitVidaPro já está disponível. Toque no botão abaixo para baixar e atualizar o aplicativo. Seus dados serão preservados.",
                 en:"The latest FitVidaPro version is now available. Tap the button below to download and update the app. Your data will be preserved."
               },
-              data: {type:"app_update",version:"1.1.9"},
+              data: {type:"app_update",version:"1.2.0"},
               url:"https://is.gd/appfitvidapro",
               included_segments: ["Subscribed Users"]
             }' > payload.json

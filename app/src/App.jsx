@@ -212,6 +212,7 @@ export default function App() {
   }, [session?.user?.id, authLoading]);
   const [data, setData] = useState(initialData);
   const [active, setActive] = useState("inicio");
+  const [floatingMenuOpen, setFloatingMenuOpen] = useState(false);
   const [profileName, setProfileName] = useState("");
   const welcomeHeadingRef = useRef(null);
   const [welcomeFontSize, setWelcomeFontSize] = useState(36);
@@ -561,6 +562,17 @@ export default function App() {
       <nav className="top-nav" aria-label="Navegação principal">
         {sections.map(item => <button key={item.id} className={active === item.id ? "nav-item active" : "nav-item"} onClick={() => navigateToSection(item.id)}><span>{item.icon}</span><small>{item.label}</small></button>)}
       </nav>
+
+      {floatingMenuOpen && <div className="floating-menu-backdrop" onClick={() => setFloatingMenuOpen(false)} aria-hidden="true" />}
+      <div className="floating-menu" aria-label="Menu flutuante">
+        {floatingMenuOpen && <div className="floating-menu-panel" onClick={event => event.stopPropagation()}>
+          <div className="floating-menu-heading"><span>ACESSO RÁPIDO</span><small>FitVidaPro</small></div>
+          {sections.map(item => <button key={item.id} className={active === item.id ? "floating-menu-item active" : "floating-menu-item"} onClick={() => navigateToSection(item.id)}><span>{item.icon}</span>{item.label}</button>)}
+        </div>}
+        <button className={floatingMenuOpen ? "floating-menu-toggle open" : "floating-menu-toggle"} type="button" onClick={() => setFloatingMenuOpen(value => !value)} aria-label={floatingMenuOpen ? "Fechar menu flutuante" : "Abrir menu flutuante"} aria-expanded={floatingMenuOpen} title={floatingMenuOpen ? "Fechar menu" : "Abrir menu"}>
+          {floatingMenuOpen ? "×" : "☰"}
+        </button>
+      </div>
 
       {notificationsOpen && <div className="notification-backdrop" onClick={() => setNotificationsOpen(false)}>
         <section className="notification-panel" onClick={event => event.stopPropagation()} aria-label="Central de notificações">

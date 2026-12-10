@@ -1,0 +1,66 @@
+name: Enviar aviso de atualização do FitVidaPro
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_send:
+        description: "Digite ENVIAR para disparar a notificação aos inscritos no FitVidaPro"
+        required: true
+        default: "NAO"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  notify-users:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar autorização e APK oficial
+        env:
+          CONFIRM_SEND: ${{ inputs.confirm_send }}
+        run: |
+          set -euo pipefail
+          if [ "$CONFIRM_SEND" != "ENVIAR" ]; then
+            echo "Envio não autorizado. Nenhuma notificação foi enviada."
+            exit 0
+          fi
+          curl --fail --location --silent --show-error --max-time 120 \
+            "https://github.com/andrino0/FitVidaPro/releases/download/v1.1.8/FitVidaPro.apk" \
+            --output /tmp/FitVidaPro.apk
+          test -s /tmp/FitVidaPro.apk
+          echo "APK oficial FitVidaPro 1.1.8 confirmado."
+
+      - name: Enviar notificação pelo OneSignal
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$ONESIGNAL_REST_API_KEY"
+          jq -n \
+            --arg app_id "e4c9cd48-a767-41df-9b81-fc2bb0dcb9ca" \
+            '{
+              app_id: $app_id,
+              target_channel: "push",
+              headings: {pt:"Atualização do FitVidaPro disponível",en:"FitVidaPro update available"},
+              contents: {
+                pt:"A nova versão 1.1.8 do FitVidaPro já está disponível. Toque para baixar e atualizar o aplicativo. Seus dados serão preservados.",
+                en:"FitVidaPro version 1.1.8 is now available. Tap to download and update the app. Your data will be preserved."
+              },
+              data: {type:"app_update",version:"1.1.8"},
+              url:"https://is.gd/appfitvidapro"
+            }' > payload.json
+
+          HTTP_STATUS="$(curl --silent --show-error --output response.json --write-out '%{http_code}' \
+            --request POST --url "https://api.onesignal.com/notifications" \
+            --header "Authorization: Key $ONESIGNAL_REST_API_KEY" \
+            --header "Content-Type: application/json" \
+            --data-binary @payload.json)"
+          cat response.json
+          if [[ ! "$HTTP_STATUS" =~ ^2 ]]; then
+            echo "OneSignal retornou HTTP $HTTP_STATUS."
+            exit 1
+          fi
+          jq -e '.id and ((.errors // []) | length == 0)' response.json >/dev/null
+          echo "Push aceito pelo OneSignal. ID: $(jq -r '.id' response.json)"
+          echo "Destinatários: $(jq -r '.recipients // "não informado"' response.json)"

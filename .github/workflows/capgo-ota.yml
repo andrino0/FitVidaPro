@@ -59,4 +59,4 @@ jobs:
             --auto-bump minor \
             --delta \
             --fail-on-incompatible \
-            --comment "FitVidaPro 1.2.0 — correção geral de layout e navegação"
+            --comment "FitVidaPro 1.2.1 — correção geral de layout e navegação"

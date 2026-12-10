@@ -83,6 +83,7 @@ button{cursor:pointer}
   line-height:1.5;
 }
 @media(max-width:480px){
+  .app-shell{--fit-header-height:94px}
   .topbar{min-height:94px;padding:6px 10px}
   .app-header-branding{grid-template-columns:78px minmax(0,1fr);gap:4px}
   .app-header-logo{height:76px}
@@ -182,9 +183,9 @@ button{cursor:pointer}
    O fallback evita que o cabeçalho fique atrás do relógio, câmera e bateria
    quando o WebView informa safe-area-inset-top como zero. */
 @media(max-width:700px){
-  .app-shell{padding-top:max(env(safe-area-inset-top,0px),32px)}
-  .topbar{top:max(env(safe-area-inset-top,0px),32px)}
-  .top-nav{top:calc(max(env(safe-area-inset-top,0px),32px) + 94px)}
+  .app-shell{--fit-safe-top:max(env(safe-area-inset-top,0px),32px);--fit-header-height:116px;padding-top:var(--fit-safe-top)}
+  .topbar{top:var(--fit-safe-top)}
+  .top-nav{top:calc(var(--fit-safe-top) + var(--fit-header-height))}
 }
 
 
@@ -248,7 +249,7 @@ button{cursor:pointer}
 
 /* Menu principal no topo: rolagem horizontal em telas estreitas */
 @media(max-width:560px){
-  .top-nav{top:calc(76px + max(env(safe-area-inset-top,0px),32px));justify-content:flex-start;padding:7px 8px;gap:4px}
+  .top-nav{justify-content:flex-start;padding:7px 8px;gap:4px}
   .top-nav .nav-item{flex:0 0 76px;min-width:76px;padding:6px 3px}
   .top-nav .nav-item span{font-size:18px}
   .top-nav .nav-item small{font-size:8px}

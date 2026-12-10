@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_send:
-        description: "Digite ENVIAR para disparar a notificação aos inscritos no FitVidaPro"
+        description: "Digite exatamente ENVIAR para disparar a notificação aos inscritos no FitVidaPro"
         required: true
         default: "NAO"
         type: string
@@ -14,16 +14,17 @@ permissions:
 
 jobs:
   notify-users:
+    if: inputs.confirm_send == 'ENVIAR'
     runs-on: ubuntu-latest
     steps:
-      - name: Validar autorização e APK oficial
+      - name: Validar chave do OneSignal e APK oficial
         env:
-          CONFIRM_SEND: ${{ inputs.confirm_send }}
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: |
           set -euo pipefail
-          if [ "$CONFIRM_SEND" != "ENVIAR" ]; then
-            echo "Envio não autorizado. Nenhuma notificação foi enviada."
-            exit 0
+          if [ -z "$ONESIGNAL_REST_API_KEY" ]; then
+            echo "::error::O segredo ONESIGNAL_REST_API_KEY não está configurado em Settings > Secrets and variables > Actions."
+            exit 1
           fi
           curl --fail --location --silent --show-error --max-time 120 \
             "https://is.gd/appfitvidapro" \
@@ -36,7 +37,6 @@ jobs:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: |
           set -euo pipefail
-          test -n "$ONESIGNAL_REST_API_KEY"
           jq -n \
             --arg app_id "e4c9cd48-a767-41df-9b81-fc2bb0dcb9ca" \
             '{

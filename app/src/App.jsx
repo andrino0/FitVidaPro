@@ -506,8 +506,8 @@ export default function App() {
       if (permission.display === "granted") return scheduleWaterReminders();
     }).catch(error => console.warn("Não foi possível verificar permissão dos lembretes:", error));
   }, [session?.user?.id, notificationsReady, notificationsOwnerId, notificationSettings.enabled, notificationSettings.water, notificationSettings.reminderTimes]);
-  // Após cada troca, leva o início da seção selecionada para a área visível.
-  // scrollIntoView + scroll-margin-top considera o cabeçalho sticky e a área segura do Android.
+  // Ao trocar de seção, rola a página até o início do conteúdo.
+  // O cabeçalho e o menu superior permanecem no fluxo normal e saem da tela junto com a rolagem.
   useLayoutEffect(() => {
     if (!session?.user?.id) return undefined;
     let firstFrame = 0;

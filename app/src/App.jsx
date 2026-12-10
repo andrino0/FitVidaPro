@@ -1,3 +1,4 @@
+// FitVidaPro 1.2.1: navegação mantém cabeçalho e menu no fluxo da página.
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 import { Capacitor } from "@capacitor/core";
